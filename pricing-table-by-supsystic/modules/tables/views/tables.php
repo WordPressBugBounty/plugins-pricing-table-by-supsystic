@@ -353,7 +353,10 @@ class tablesViewPts extends viewPts
     if ($isPro && framePts::_()->getModule('tablepro') && is_admin()) {
       framePts::_()->addScript('admin.tablesPro', framePts::_()->getModule('tablepro')->getModPath() . 'js/admin.pro.tables.js', ['jquery'], false, true);
     } elseif ($isPro && framePts::_()->getModule('tablepro')) {
-      framePts::_()->addScript('frontend.tablesPro', framePts::_()->getModule('tablepro')->getModPath() . 'js/frontend.pro.tables.js', ['jquery'], false, true);
+      // The file's time in the version: a PRO update reaches browsers even when this plugin's version stays the same
+      $proJs = framePts::_()->getModule('tablepro')->getModDir() . 'js' . DS . 'frontend.pro.tables.js';
+      $proJsVersion = PTS_VERSION . (is_file($proJs) ? '-' . filemtime($proJs) : '');
+      framePts::_()->addScript('frontend.tablesPro', framePts::_()->getModule('tablepro')->getModPath() . 'js/frontend.pro.tables.js', ['jquery'], $proJsVersion, true);
     }
     framePts::_()->addJSVar('frontend.pts.base', 'ptsBuildConst', [
       'standardFonts' => utilsPts::getStandardFontsList(),

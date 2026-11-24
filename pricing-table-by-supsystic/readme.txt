@@ -4,7 +4,7 @@ Tags: pricing table, comparison table, price table, pricing plans, pricing
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.3
-Stable tag: 1.13.0
+Stable tag: 1.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,14 @@ Start from a ready-made template – flat, gradient, colourful or minimal – an
 * Export a table and import it on another site
 * Right-to-left language support
 
+= Works with Gutenberg, Elementor and widgets =
+
+* **Gutenberg block "Classic Pricing Table"**: pick a table in the sidebar and see it live in the editor, with links to edit it or create a new one. You'll find it in the "Supsystic" block category.
+* **Block widget editor**: add the same block to a sidebar or footer under Appearance → Widgets.
+* **Classic WordPress widget "Classic Pricing Table by Supsystic"** for themes and sites that use classic widgets.
+* **Elementor widget "Classic Pricing Table"**: live preview right in Elementor, with the table picker and Edit / Create links in the panel.
+* **Classic editor**: the "Insert a Classic Pricing Table" toolbar button adds the shortcode for you, or paste `[supsystic-price-table id=1]` anywhere.
+
 = For developers =
 
 * Custom CSS for every table in a built-in code editor
@@ -75,7 +83,7 @@ Pro adds premium designs and switches for bigger pricing pages:
 * Monthly/annual switch toggle, plus switches by button, radio button or dropdown
 * Tooltips and popups that explain features right in the table
 * Tables loaded on demand by AJAX
-* Advanced styling and priority support
+* Priority support
 
 = Learn more =
 
@@ -160,6 +168,15 @@ Please report security issues through the [Patchstack Vulnerability Disclosure P
 == Changelog ==
 
 = 2026 =
+
+= 1.14.0 — November 21, 2026 =
+
+* New: "Classic Pricing Table" block for Gutenberg: pick a table in the sidebar and see it live in the editor, with links to edit it or create a new one. You'll find it in the new "Supsystic" category.
+* New: "Classic Pricing Table" widget for Elementor with a live preview and the table picker in the panel.
+* New: "Classic Pricing Table by Supsystic" widget for sidebars and footers.
+* New: "Insert a Classic Pricing Table" button in the classic editor toolbar: pick a table from a list.
+* Improved: the Supsystic icon in the admin menu and in "+ New", so your Classic tables are easy to find.
+* Your tables and settings stay exactly as they were, so updating is safe.
 
 = 1.13.0 — November 16, 2026 =
 
