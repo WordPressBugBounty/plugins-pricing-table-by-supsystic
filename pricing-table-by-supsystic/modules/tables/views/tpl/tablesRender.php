@@ -4,7 +4,7 @@ if ($this->table && $this->table['params'] && isset($this->table['params']['alig
   $alignClass = 'ptsAlign_' . $this->table['params']['align']['val'];
 }
 ?>
-<div id="{{table.view_id}}" data-original-id="{{table.original_id}}" class="ptsBlock <?php echo $alignClass; ?>" data-id="<?php echo $this->table ? $this->table['id'] : 0; ?>">
+<div id="{{table.view_id}}" pts-rendered="1" data-original-id="{{table.original_id}}" class="ptsBlock <?php echo $alignClass; ?>" data-id="<?php echo $this->table ? $this->table['id'] : 0; ?>">
 	<?php if (!$this->table || (isset($this->table['css']) && !empty($this->table['css']))) { ?>
 		<style type="text/css" class="ptsBlockStyle"><?php echo $this->table ? $this->table['css'] : ''; ?></style>
 	<?php } ?>

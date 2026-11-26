@@ -117,7 +117,8 @@ class tablesViewPts extends viewPts
     framePts::_()->getModule('templates')->loadCoreJs();
     $this->connectFrontendAssets($table);
     if ($isPro && !empty($table['params']['ajax']['val']) && $table['params']['ajax']['val'] == 'toggle_by_header' && empty($forceRender)) {
-      $title = empty($params['title']) ? $table['label'] : $params['title'];
+      // The attribute comes from a post, the label from the table
+      $title = empty($params['title']) ? $table['label'] : wp_kses_post($params['title']);
       $this->pushRenderedTable($table);
       $this->addPtsNonce();
       $this->assign('table', $table);

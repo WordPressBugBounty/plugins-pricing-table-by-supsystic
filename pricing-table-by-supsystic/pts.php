@@ -4,7 +4,7 @@
  * Plugin Name: Pricing Table by Supsystic
  * Plugin URI: https://supsystic.com/plugins/pricing-tables/
  * Description: Responsive pricing tables and comparison tables with a drag-and-drop builder. Templates, badges, icons and buttons included.
- * Version: 1.14.0
+ * Version: 1.14.1
  * Author: supsystic.com
  * Author URI: http://supsystic.com/
  * Text Domain: pricing-table-by-supsystic
@@ -42,10 +42,9 @@ importClassPts('modInstallerPts');
 importClassPts('installerDbUpdaterPts');
 importClassPts('datePts');
 /**
- * Check plugin version - maybe we need to update database, and check global errors in request
+ * Check plugin version - maybe we need to update database
  */
 installerPts::update();
-errorsPts::init();
 /**
  * Start application
  */

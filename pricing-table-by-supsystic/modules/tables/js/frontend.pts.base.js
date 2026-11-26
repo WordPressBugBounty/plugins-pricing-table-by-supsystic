@@ -932,9 +932,12 @@ ptsElementBase.prototype._init = function () {
 ptsElementBase.prototype._beforeInit = function () {};
 ptsElementBase.prototype.destroy = function () {};
 ptsElementBase.prototype.get = function (opt) {
-  return jQuery('<div/>')
-    .html(this._$.attr('data-' + opt))
-    .text(); // not .data() - as it should be saved even after page reload, .data() will not create element attribute
+  var value = this._$.attr('data-' + opt);
+  if (value === undefined) {
+    return '';
+  }
+  // A document of its own decodes the value: nothing in it loads or runs
+  return /[<&]/.test(value) ? new DOMParser().parseFromString('<!doctype html><body>' + value, 'text/html').body.textContent : value; // not .data() - as it should be saved even after page reload, .data() will not create element attribute
 };
 ptsElementBase.prototype.set = function (opt, val) {
   this._$.attr('data-' + opt, jQuery('<div/>').text(val).html()); // not .data() - as it should be saved even after page reload, .data() will not create element attribute

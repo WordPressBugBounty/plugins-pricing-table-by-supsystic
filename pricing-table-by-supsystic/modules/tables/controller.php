@@ -193,9 +193,9 @@ class tablesControllerPts extends controllerPts
   public function renderAjaxTable()
   {
     $res = new responsePts();
-    $ptsId = wp_kses_post($_POST['id']);
-    $tableShortCode = '[supsystic-price-table render="1" id=' . $ptsId . ']';
-    $data = do_shortcode(wp_kses_post($tableShortCode));
+    // A number only: the value goes into a shortcode, so any other text could add shortcodes of its own
+    $ptsId = isset($_POST['id']) && is_scalar($_POST['id']) ? (int) $_POST['id'] : 0;
+    $data = do_shortcode('[' . PTS_SHORTCODE . ' render="1" id="' . $ptsId . '"]');
     $res->addData('data', $data);
     return $res->ajaxExec();
   }

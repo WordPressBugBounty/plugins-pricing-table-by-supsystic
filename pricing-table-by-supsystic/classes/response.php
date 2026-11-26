@@ -31,15 +31,8 @@ class responsePts
   }
   public function mainRedirect($redirectUrl = '')
   {
-    $redirectUrl = empty($redirectUrl) ? PTS_SITE_URL : $redirectUrl;
-    $redirectData = [];
-    if (!empty($this->errors)) {
-      $redirectData['ptsErrors'] = $this->errors;
-    }
-    if (!empty($this->messages)) {
-      $redirectData['ptsMsgs'] = $this->messages;
-    }
-    return redirectPts($redirectUrl . (strpos($redirectUrl, '?') ? '&' : '?') . http_build_query($redirectData));
+    // Message texts never travel in the URL: nothing reads them from a request
+    return redirectPts(empty($redirectUrl) ? PTS_SITE_URL : $redirectUrl);
   }
   public function error()
   {

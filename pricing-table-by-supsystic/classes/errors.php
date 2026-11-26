@@ -6,8 +6,6 @@ class errorsPts
   const MOD_INSTALL = 'mod_install';
   private static $errors = [];
   private static $haveErrors = false;
-  public static $current = [];
-  public static $displayed = false;
   public static function push($error, $type = 'common')
   {
     if (!isset(self::$errors[$type])) {
@@ -35,42 +33,6 @@ class errorsPts
       $sesErrors[] = $error;
     }
     reqPts::setVar('sesErrors', $sesErrors, 'session');
-  }
-  public static function init()
-  {
-    $ptsErrors = reqPts::getVar('ptsErrors');
-    if (!empty($ptsErrors)) {
-      if (!is_array($ptsErrors)) {
-        $ptsErrors = [$ptsErrors];
-      }
-      $ptsErrors = array_map('htmlspecialchars', array_map('stripslashes', array_map('trim', $ptsErrors)));
-      if (!empty($ptsErrors)) {
-        self::$current = $ptsErrors;
-        if (is_admin()) {
-          add_action('admin_notices', ['errorsPts', 'showAdminErrors']);
-        } else {
-          add_filter('the_content', ['errorsPts', 'appendErrorsContent'], 99999);
-        }
-      }
-    }
-  }
-  public static function showAdminErrors()
-  {
-    if (self::$current) {
-      $html = '';
-      foreach (self::$current as $error) {
-        $html .= '<div class="error"><p><strong style="font-size: 15px;">' . $error . '</strong></p></div>';
-      }
-      echo $html;
-    }
-  }
-  public static function appendErrorsContent($content)
-  {
-    if (!self::$displayed && !empty(self::$current)) {
-      $content = '<div class="toeErrorMsg">' . implode('<br />', self::$current) . '</div>' . $content;
-      self::$displayed = true;
-    }
-    return $content;
   }
   public static function getSession()
   {
