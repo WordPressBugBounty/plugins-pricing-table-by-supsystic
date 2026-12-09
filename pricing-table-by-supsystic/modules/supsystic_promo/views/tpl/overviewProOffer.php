@@ -16,10 +16,7 @@ $discount = $coupon ? (int) $dt['discount'] : 0;
 $buy = function ($pid) use ($coupon) {
   return 'https://supsystic.com/?mod=user&addQty=1&goto=checkout&lang=en&action=addToCart&pid=' . (int) $pid . ($coupon ? '&coupon=' . rawurlencode($coupon) : '') . '&utm_source=plugin&utm_medium=overview_prices&utm_campaign=pricing_table';
 };
-// '$1,199' -> 1199.0; the price after the discount comes from the upsell module (rounded up: $49 -50% -> $25)
-$amount = function ($price) {
-  return (float) preg_replace('/[^0-9.]/', '', $price);
-};
+// The price after the discount comes from the upsell module (rounded up: $49 -50% -> $25)
 $withDiscount = function ($price) use ($upsell, $discount) {
   return $upsell->getDtDiscountPrice($price, $discount);
 };
@@ -36,11 +33,6 @@ $compare = [
   ['Data tables, WooCommerce product tables, charts', $no, $yes],
   ['Monthly / yearly switch, scheduled plans, load on click', $ptProActive ? 'Yes, in your PRO' : 'Pricing Table PRO', 'Data Tables Pro'],
   ['New features', 'Maintenance only', 'Active development'],
-];
-$licences = [
-  'single' => ['name' => 'Personal', 'sites' => '1 site', 'note' => '1 Site License', 'terms' => [['1 Year', '$49', '/ year', '', 3443], ['3 Years', '$129', '/ 3 years', '', 22663], ['Lifetime', '$199', 'Pay once, use forever', '', 24158]]],
-  'dev' => ['name' => 'Multi-site', 'sites' => 'Up to 5 sites', 'note' => 'Up to 5 Sites', 'terms' => [['1 Year', '$119', '/ year', '', 5890], ['3 Years', '$299', '/ 3 years', 'That\'s only $99/year', 22664], ['Lifetime', '$599', 'Pay once, use forever', '', 24159]]],
-  'enterprise' => ['name' => 'Agency', 'sites' => 'Unlimited sites', 'note' => 'Unlimited Sites', 'terms' => [['1 Year', '$229', '/ year', '', 5907], ['3 Years', '$569', '/ 3 years', 'That\'s only $189/year', 22666], ['Lifetime', '$1,199', 'Pay once, use forever', '', 24188]]],
 ];
 ?>
 <div id="pts-compare" class="pts-offer">
@@ -91,10 +83,10 @@ $licences = [
 		<div class="pts-offer-card is-pro">
 			<div class="pts-offer-card-head"><b>Data Tables Pro</b>
 					<?php if ($coupon) { ?>
-						<span>from <s>$49</s> <?php echo esc_html($withDiscount('$49')); ?>/year · or <s>$199</s> <?php echo esc_html($withDiscount('$199')); ?> lifetime</span>
+						<span>from <s>$49</s> <?php echo esc_html($withDiscount('$49')); ?>/year · or <s>$129</s> <?php echo esc_html($withDiscount('$129')); ?> lifetime</span>
 						<em class="pts-offer-deal"><?php echo esc_html($deal); ?></em>
 					<?php } else { ?>
-						<span>from $49/year · or $199 lifetime</span>
+						<span>from $49/year · or $129 lifetime</span>
 					<?php } ?>
 				</div>
 			<p class="pts-offer-plus">Everything in Free, plus:</p>
@@ -119,42 +111,14 @@ $licences = [
 		<?php if ($coupon) { ?>
 			<?php echo $upsell->getDtCoupon('pts-prices-coupon'); ?>
 		<?php } ?>
-		<div class="pts-prices-tabs" role="tablist">
-			<?php $first = true; foreach ($licences as $key => $lic) { ?>
-				<button type="button" role="tab" class="pts-prices-tab<?php echo $first ? ' is-active' : ''; ?>" aria-selected="<?php echo $first ? 'true' : 'false'; ?>" data-licence="<?php echo esc_attr($key); ?>"><b><?php echo esc_html($lic['name']); ?></b><span><?php echo esc_html($lic['sites']); ?></span></button>
-			<?php $first = false; } ?>
-		</div>
-		<?php $first = true; foreach ($licences as $key => $lic) { ?>
-			<div class="pts-prices-panel" role="tabpanel" data-licence="<?php echo esc_attr($key); ?>"<?php echo $first ? '' : ' hidden'; ?>>
-				<?php foreach ($lic['terms'] as $i => $term) { ?>
-					<div class="pts-price-card is-term-<?php echo (int) $i; ?><?php echo $coupon ? ' has-deal' : ''; ?>">
-						<div class="pts-price-head"><?php echo esc_html($term[0]); ?></div>
-						<div class="pts-price-body">
-							<?php if ($coupon) { ?>
-								<span class="pts-price-deal"><?php echo esc_html($deal); ?></span>
-								<s class="pts-price-was"><?php echo esc_html($term[1]); ?></s>
-								<strong><?php echo esc_html($withDiscount($term[1])); ?></strong>
-							<?php } else { ?>
-								<strong><?php echo esc_html($term[1]); ?></strong>
-							<?php } ?>
-							<span><?php echo esc_html($term[2]); ?></span>
-							<?php if ($term[3]) { ?>
-								<small><?php echo esc_html($coupon ? sprintf('That\'s only $%s/year', number_format(ceil($amount($withDiscount($term[1])) / 3))) : $term[3]); ?></small>
-							<?php } ?>
-							<ul>
-								<li><?php echo esc_html($lic['note']); ?></li>
-								<li>All Pro Features</li>
-								<li>Premium Support</li>
-							</ul>
-						</div>
-						<a class="pts-price-buy" href="<?php echo esc_url($buy($term[4])); ?>" target="_blank" rel="noopener">Buy Now</a>
-						<?php if ($coupon) { ?>
-							<span class="pts-price-coupon"><?php echo esc_html(sprintf('−%d%% with %s at checkout', $discount, $coupon)); ?></span>
-						<?php } ?>
-						<span class="pts-price-note">30-Day Money Back Guarantee</span>
-					</div>
-				<?php } ?>
-			</div>
-		<?php $first = false; } ?>
+		<?php
+		$pricingDir = framePts::_()->getModule('supsystic_promo')->getModDir() . 'pricing-component';
+		if (!function_exists('sup_pr_render_file')) {
+			require_once $pricingDir . '/sup-pricing.php';
+		}
+		// The shared Supsystic pricing component (Data Tables Pro with the code of the user, Pricing Table marked in the Bundle)
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the component escapes its values.
+		echo function_exists('sup_pr_render_file') ? sup_pr_render_file($pricingDir . '/configs/pt.json', ['tier' => 1, 'heading' => false, 'coupon' => (string) $coupon, 'badge' => $coupon ? sprintf('%d%% off with code %s', $discount, $coupon) : '']) : '';
+		?>
 	</div>
 </div>

@@ -64,6 +64,17 @@ class reqPts
         $str,
       );
 
+      // Request data comes slashed (class=\"a b\"). Up to WordPress 7.1 kses took \" out of every tag
+      // (wp_kses_stripslashes() in wp_kses_split2()); 7.2 no longer does and reads \" as a part of an unquoted attribute
+      // value, so every class after the first and the styles were lost on each save. Done here, as before, on every
+      // version: inside tags \" becomes ", the text between tags stays as it is.
+      $str = preg_replace_callback(
+        '/<[^>]*>/',
+        function ($m) {
+          return preg_replace('%\\\\"%', '"', $m[0]);
+        },
+        $str,
+      );
       $str = wp_kses($str, $allowedHtml);
     }
     return $str;

@@ -2,9 +2,9 @@
 Contributors: supsysticcom
 Tags: pricing table, comparison table, price table, pricing plans, pricing
 Requires at least: 5.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.3
-Stable tag: 1.14.1
+Stable tag: 1.14.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -168,6 +168,13 @@ Please report security issues through the [Patchstack Vulnerability Disclosure P
 == Changelog ==
 
 = 2026 =
+
+= 1.14.2 — December 9, 2026 =
+
+* Tested up to WordPress 7.2.
+* Fixed: on WordPress 7.2 saving a pricing table no longer breaks its design (classes, styles and the monthly/yearly values are kept).
+* Updated: the Data Tables Pro offer: 1 year or Lifetime for 1, 5 or 100 sites with the renewal price on every plan, and the Supsystic Bundle with all PRO plugins.
+* General code improvements and bug fixes.
 
 = 1.14.1 — November 25, 2026 =
 

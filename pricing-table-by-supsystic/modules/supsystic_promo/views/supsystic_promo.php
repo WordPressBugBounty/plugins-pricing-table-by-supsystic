@@ -19,6 +19,9 @@ class supsystic_promoViewPts extends viewPts
     framePts::_()->getModule('templates')->loadSlimscroll();
     framePts::_()->addScript('admin.overview', $this->getModule()->getModPath() . 'js/admin.overview.js', [], PTS_VERSION . '-ov-9');
     framePts::_()->addStyle('admin.overview', $this->getModule()->getModPath() . 'css/admin.overview.css', [], PTS_VERSION . '-ov-9');
+    // The price matrix of supsystic.com: licence switch, 1 Year and Lifetime with renewal, the Bundle under them
+    framePts::_()->addStyle('pts-sup-pricing', $this->getModule()->getModPath() . 'pricing-component/sup-pricing.css', [], '2026.12.02-2');
+    framePts::_()->addScript('pts-sup-pricing', $this->getModule()->getModPath() . 'pricing-component/sup-pricing.js', [], '2026.12.02', true);
     $this->assign('mainLink', $this->getModule()->getMainLink());
     $this->assign('faqList', $this->getFaqList());
     $this->assign('serverSettings', $this->getServerSettings());
