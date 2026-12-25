@@ -1078,7 +1078,7 @@ class htmlPts
     ]);
     $onChange = isset($params['onChange']) ? $params['onChange'] : '';
     $buttonParams = $params;
-    $buttonParams['value'] = isset($params['btnVal']) ? $params['btnVal'] : sprintf(__('Select %s', PTS_LANG_CODE), strFirstUp($galleryType));
+    $buttonParams['value'] = isset($params['btnVal']) ? $params['btnVal'] : sprintf(__('Select %s', 'pricing-table-by-supsystic'), strFirstUp($galleryType));
     $out .= self::button($buttonParams);
     $out .=
       '<script type="text/javascript">

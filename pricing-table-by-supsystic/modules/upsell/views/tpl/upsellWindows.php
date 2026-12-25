@@ -19,24 +19,24 @@ $ptsUpMiniCol = function ($name, $price, $isAccent = false, $extra = '') {
 };
 ?>
 <dialog class="pts-up" data-pts-up aria-labelledby="pts-up-title">
-	<button type="button" class="pts-up-close" data-pts-up-close aria-label="<?php echo esc_attr__('Close', PTS_LANG_CODE); ?>">&times;</button>
+	<button type="button" class="pts-up-close" data-pts-up-close aria-label="<?php echo esc_attr__('Close', 'pricing-table-by-supsystic'); ?>">&times;</button>
 	<div class="pts-up-body" data-pts-up-body></div>
 </dialog>
 <?php foreach ($features as $key => $f) { ?>
 <template id="pts-up-<?php echo esc_attr($key); ?>">
 	<div class="pts-up-hero">
-		<span class="pts-up-eyebrow"><i class="fa fa-diamond" aria-hidden="true"></i><?php esc_html_e('PRO feature', PTS_LANG_CODE); ?></span>
+		<span class="pts-up-eyebrow"><i class="fa fa-diamond" aria-hidden="true"></i><?php esc_html_e('PRO feature', 'pricing-table-by-supsystic'); ?></span>
 		<div class="pts-up-head">
 			<div>
 				<h2 id="pts-up-title"><?php echo esc_html($f['title']); ?></h2>
 				<p><?php echo esc_html($f['text']); ?></p>
 			</div>
-			<?php echo $upsell->getDtButton('pts-up-cta'); ?>
+			<a class="pts-up-cta pts-up-get" href="<?php echo esc_url($upsell->getProUrl('upsell_' . $key)); ?>" target="_blank" rel="noopener"><i class="fa fa-star" aria-hidden="true"></i><?php esc_html_e('Get Pricing Tables PRO', 'pricing-table-by-supsystic'); ?></a>
 		</div>
 	</div>
 	<div class="pts-up-main">
 		<div class="pts-up-demo" aria-hidden="true">
-			<div class="pts-up-demo-bar"><i></i><i></i><i></i><span><?php esc_html_e('On your page', PTS_LANG_CODE); ?></span></div>
+			<div class="pts-up-demo-bar"><i></i><i></i><i></i><span><?php esc_html_e('On your page', 'pricing-table-by-supsystic'); ?></span></div>
 			<div class="pts-up-stage pts-up-stage-<?php echo esc_attr($key); ?>">
 				<?php if ($key === 'templates') { ?>
 					<span class="pts-up-tpls">
@@ -46,9 +46,9 @@ $ptsUpMiniCol = function ($name, $price, $isAccent = false, $extra = '') {
 							</span>
 						<?php } ?>
 					</span>
-					<span class="pts-up-badge"><i class="fa fa-diamond"></i> +37</span>
+					<span class="pts-up-badge"><i class="fa fa-diamond"></i> 35+</span>
 				<?php } elseif ($key === 'toggle') { ?>
-					<span class="pts-up-switch"><span class="pts-up-switch-knob"></span><b><?php esc_html_e('Monthly', PTS_LANG_CODE); ?></b><b><?php esc_html_e('Yearly', PTS_LANG_CODE); ?></b></span>
+					<span class="pts-up-switch"><span class="pts-up-switch-knob"></span><b><?php esc_html_e('Monthly', 'pricing-table-by-supsystic'); ?></b><b><?php esc_html_e('Yearly', 'pricing-table-by-supsystic'); ?></b></span>
 					<span class="pts-up-pt">
 						<?php
       echo $ptsUpMiniCol('Basic', '<span class="pts-up-m">$9</span><span class="pts-up-y">$90</span>');
@@ -57,7 +57,7 @@ $ptsUpMiniCol = function ($name, $price, $isAccent = false, $extra = '') {
       ?>
 					</span>
 				<?php } elseif ($key === 'schedule') { ?>
-					<span class="pts-up-date"><i class="fa fa-calendar"></i> <?php esc_html_e('Nov 24 – Nov 30', PTS_LANG_CODE); ?></span>
+					<span class="pts-up-date"><i class="fa fa-calendar"></i> <?php esc_html_e('Nov 24 – Nov 30', 'pricing-table-by-supsystic'); ?></span>
 					<span class="pts-up-pt">
 						<?php
       echo $ptsUpMiniCol('Basic', '$9');
@@ -69,7 +69,7 @@ $ptsUpMiniCol = function ($name, $price, $isAccent = false, $extra = '') {
 					<span class="pts-up-page">
 						<span class="pts-up-line is-wide"></span>
 						<span class="pts-up-line"></span>
-						<span class="pts-up-load"><i class="fa fa-chevron-right"></i><?php esc_html_e('Our plans', PTS_LANG_CODE); ?><span class="pts-up-spin"></span></span>
+						<span class="pts-up-load"><i class="fa fa-chevron-right"></i><?php esc_html_e('Our plans', 'pricing-table-by-supsystic'); ?><span class="pts-up-spin"></span></span>
 						<span class="pts-up-reveal">
 							<span class="pts-up-pt">
 								<?php
@@ -82,7 +82,7 @@ $ptsUpMiniCol = function ($name, $price, $isAccent = false, $extra = '') {
 					</span>
 				<?php } elseif ($key === 'access') { ?>
 					<span class="pts-up-roles">
-						<?php foreach ([[__('Administrator', PTS_LANG_CODE), 'is-on'], [__('Editor', PTS_LANG_CODE), 'is-turn'], [__('Shop manager', PTS_LANG_CODE), 'is-turn is-late'], [__('Author', PTS_LANG_CODE), '']] as $role) { ?>
+						<?php foreach ([[__('Administrator', 'pricing-table-by-supsystic'), 'is-on'], [__('Editor', 'pricing-table-by-supsystic'), 'is-turn'], [__('Shop manager', 'pricing-table-by-supsystic'), 'is-turn is-late'], [__('Author', 'pricing-table-by-supsystic'), '']] as $role) { ?>
 							<span class="pts-up-role <?php echo esc_attr($role[1]); ?>"><i class="fa fa-user"></i><b><?php echo esc_html($role[0]); ?></b><span class="pts-up-role-sw"></span></span>
 						<?php } ?>
 					</span>
@@ -92,26 +92,18 @@ $ptsUpMiniCol = function ($name, $price, $isAccent = false, $extra = '') {
 			</div>
 		</div>
 		<div class="pts-up-info">
-			<h3><?php esc_html_e('What you get', PTS_LANG_CODE); ?></h3>
+			<h3><?php esc_html_e('What you get', 'pricing-table-by-supsystic'); ?></h3>
 			<ul>
 				<?php foreach ($f['points'] as $point) { ?><li><?php echo esc_html($point); ?></li><?php } ?>
 			</ul>
-			<h3><?php esc_html_e('Great for', PTS_LANG_CODE); ?></h3>
+			<h3><?php esc_html_e('Great for', 'pricing-table-by-supsystic'); ?></h3>
 			<div class="pts-up-uses">
 				<?php foreach ($f['uses'] as $use) { ?><span><?php echo esc_html($use); ?></span><?php } ?>
 			</div>
 		</div>
 	</div>
-	<div class="pts-up-dt">
-		<span class="pts-up-dt-icon" aria-hidden="true"><i class="fa fa-table"></i></span>
-		<div class="pts-up-dt-text">
-			<b><?php esc_html_e('In Data Tables', PTS_LANG_CODE); ?></b>
-			<span><?php echo esc_html($f['dt']); ?> <?php esc_html_e('Pricing tables, data tables and charts in one plugin; your tables move in one click.', PTS_LANG_CODE); ?></span>
-		</div>
-	</div>
-	<?php echo $upsell->getDtCoupon('pts-up-coupon'); ?>
 	<div class="pts-up-more">
-		<span class="pts-up-more-label"><?php esc_html_e('Also in PRO', PTS_LANG_CODE); ?></span>
+		<span class="pts-up-more-label"><?php esc_html_e('Also in PRO', 'pricing-table-by-supsystic'); ?></span>
 		<?php foreach ($features as $otherKey => $other) { ?>
 			<?php if ($otherKey !== $key) { ?>
 				<button type="button" data-pts-upsell="<?php echo esc_attr($otherKey); ?>"><i class="fa <?php echo esc_attr($other['icon']); ?>" aria-hidden="true"></i> <?php echo esc_html($other['chip']); ?></button>

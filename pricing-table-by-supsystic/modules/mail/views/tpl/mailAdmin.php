@@ -7,26 +7,26 @@
 	<?php echo htmlPts::hidden('action', ['value' => 'testEmail']); ?>
 	<button class="button button-primary">
 		<i class="fa fa-paper-plane"></i>
-		<?php _e('Send test', PTS_LANG_CODE); ?>
+		<?php _e('Send test', 'pricing-table-by-supsystic'); ?>
 	</button><br />
-	<i><?php _e('This option allow you to check your server mail functionality', PTS_LANG_CODE); ?></i>
+	<i><?php _e('This option allow you to check your server mail functionality', 'pricing-table-by-supsystic'); ?></i>
 </form>
 <div id="ptsMailTestResShell" style="display: none;">
-	<?php _e('Did you received test email?', PTS_LANG_CODE); ?><br />
+	<?php _e('Did you received test email?', 'pricing-table-by-supsystic'); ?><br />
 	<button class="ptsMailTestResBtn button button-primary" data-res="1">
 		<i class="fa fa-check-square-o"></i>
-		<?php _e('Yes! It work!', PTS_LANG_CODE); ?>
+		<?php _e('Yes! It work!', 'pricing-table-by-supsystic'); ?>
 	</button>
 	<button class="ptsMailTestResBtn button button-primary" data-res="0">
 		<i class="fa fa-exclamation-triangle"></i>
-		<?php _e('No, I need to contact my hosting provider with mail function issue.', PTS_LANG_CODE); ?>
+		<?php _e('No, I need to contact my hosting provider with mail function issue.', 'pricing-table-by-supsystic'); ?>
 	</button>
 </div>
 <div id="ptsMailTestResSuccess" style="display: none;">
-	<?php _e('Great! Mail function was tested and working fine.', PTS_LANG_CODE); ?>
+	<?php _e('Great! Mail function was tested and working fine.', 'pricing-table-by-supsystic'); ?>
 </div>
 <div id="ptsMailTestResFail" style="display: none;">
-	<?php _e('Bad, please contact your hosting provider and ask them to setup mail functionality on your server.', PTS_LANG_CODE); ?>
+	<?php _e('Bad, please contact your hosting provider and ask them to setup mail functionality on your server.', 'pricing-table-by-supsystic'); ?>
 </div>
 <div style="clear: both;"></div>
 <form id="ptsMailSettingsForm">
@@ -44,7 +44,7 @@
 					<?php if (!empty($opt['changed_on'])) { ?>
 						<br />
 						<span class="description">
-							<?php $opt['value'] ? printf(__('Turned On %s', PTS_LANG_CODE), datePts::_($opt['changed_on'])) : printf(__('Turned Off %s', PTS_LANG_CODE), datePts::_($opt['changed_on'])); ?>
+							<?php $opt['value'] ? printf(__('Turned On %s', 'pricing-table-by-supsystic'), datePts::_($opt['changed_on'])) : printf(__('Turned Off %s', 'pricing-table-by-supsystic'), datePts::_($opt['changed_on'])); ?>
 						</span>
 					<?php } ?>
 				</th>
@@ -64,7 +64,7 @@
 	<?php echo htmlPts::hidden('action', ['value' => 'saveOptions']); ?>
 	<button class="button button-primary">
 		<i class="fa fa-fw fa-save"></i>
-		<?php _e('Save', PTS_LANG_CODE); ?>
+		<?php _e('Save', 'pricing-table-by-supsystic'); ?>
 	</button>
 </form>
 

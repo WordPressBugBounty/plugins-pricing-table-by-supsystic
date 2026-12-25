@@ -5,7 +5,7 @@ class tablesControllerPts extends controllerPts
   {
     $res = new responsePts();
     if (($id = $this->getModel()->createFromTpl(reqPts::get('post'))) != false) {
-      $res->addMessage(__('Done', PTS_LANG_CODE));
+      $res->addMessage(__('Done', 'pricing-table-by-supsystic'));
       $res->addData('edit_link', $this->getModule()->getEditLink($id));
     } else {
       $res->pushError($this->getModel()->getErrors());
@@ -29,7 +29,7 @@ class tablesControllerPts extends controllerPts
               strpos($data[$i]['label'], 'window') !== false ||
               strpos($data[$i]['label'], 'document') !== false)
           ) {
-            $data[$i]['label'] = 'Corrupted Table (Please delete)';
+            $data[$i]['label'] = __('Corrupted Table (Please delete)', 'pricing-table-by-supsystic');
           }
         }
         $data[$i]['label'] = '<a class="" href="' . $this->getModule()->getEditLink($data[$i]['id']) . '">' . $data[$i]['label'] . '&nbsp;<i class="fa fa-fw fa-pencil" style="margin-top: 2px;"></i></a>';
@@ -45,7 +45,7 @@ class tablesControllerPts extends controllerPts
     $tables = [];
     $requiredFields = ['css', 'html', 'img', 'img_url', 'is_base', 'is_pro', 'original_id', 'params', 'label'];
     if (!count($data)) {
-      $res->pushError('List is empty');
+      $res->pushError(__('List is empty', 'pricing-table-by-supsystic'));
     } else {
       foreach ($data as $table) {
         $issetRequiredField = true;
@@ -69,7 +69,7 @@ class tablesControllerPts extends controllerPts
         $tables[] = $table;
       }
       if (!count($tables)) {
-        $res->pushError('List of invalid');
+        $res->pushError(__('No valid tables in the list', 'pricing-table-by-supsystic'));
       } else {
         foreach ($tables as $table) {
           if ($updateWithSameId && isset($table['id']) && $this->getModel()->supGetById($table['id']) !== false) {
@@ -88,7 +88,7 @@ class tablesControllerPts extends controllerPts
     $res = new responsePts();
     $tableIDList = reqPts::getVar('tables');
     if (!count($tableIDList)) {
-      $res->pushError('List is empty');
+      $res->pushError(__('List is empty', 'pricing-table-by-supsystic'));
     } else {
       $tables = [];
       foreach ($tableIDList as $value) {
@@ -98,7 +98,7 @@ class tablesControllerPts extends controllerPts
         }
       }
       if (!count($tables)) {
-        $res->pushError('List of invalid');
+        $res->pushError(__('No valid tables in the list', 'pricing-table-by-supsystic'));
       } else {
         $tableData = $this->getModel()->getFullByIdList($tables);
         $res->addData('exportData', $tableData);
@@ -110,28 +110,150 @@ class tablesControllerPts extends controllerPts
   {
     $res = new responsePts();
     if ($this->getModel()->remove(reqPts::getVar('id', 'post'))) {
-      $res->addMessage(__('Done', PTS_LANG_CODE));
+      $res->addMessage(__('Done', 'pricing-table-by-supsystic'));
     } else {
       $res->pushError($this->getModel()->getErrors());
     }
     $res->ajaxExec();
   }
-  public function save()
+  /**
+   * Save of the new builder: the table HTML, and when sent its settings (params, JSON) and its css (Twig source).
+   * The request is unslashed; the HTML is filtered by reqPts::sanitizeBuilderHtml (entities stay entities), the
+   * params like the old editor's save, the css by reqPts::sanitizeBuilderCss. Nothing else of the table is rewritten.
+   */
+  public function builderSave()
   {
     $res = new responsePts();
-    $data = reqPts::getVar('data', 'post');
-    if ($this->getModel()->save($data)) {
-      $res->addMessage(__('Done', PTS_LANG_CODE));
+    $id = (int) reqPts::getVar('id', 'post');
+    $html = isset($_POST['html']) && is_string($_POST['html']) ? wp_unslash($_POST['html']) : null;
+    $params = $this->_builderParams();
+    $css = isset($_POST['css']) && is_string($_POST['css']) ? reqPts::sanitizeBuilderCss(wp_unslash($_POST['css'])) : null;
+    // the template the table was changed to in the builder (Design tab)
+    $originalId = isset($_POST['original_id']) ? (int) $_POST['original_id'] : null;
+    if ($id && $html !== null && $this->getModel()->builderSave($id, $html, $params, $css, $originalId)) {
+      $res->addMessage(__('Done', 'pricing-table-by-supsystic'));
     } else {
-      $res->pushError($this->getModel()->getErrors());
+      $res->pushError($this->getModel()->getErrors() ? $this->getModel()->getErrors() : __('The table was not saved.', 'pricing-table-by-supsystic'));
     }
+    $res->ajaxExec();
+  }
+  /**
+   * Builder canvas: the table css (Twig source) rendered for the settings of the canvas, with the same Twig as the
+   * site. Nothing is saved.
+   */
+  public function builderCss()
+  {
+    $res = new responsePts();
+    $id = (int) reqPts::getVar('id', 'post');
+    $table = $id ? $this->getModel()->supGetById($id) : null;
+    if (!$table) {
+      $res->pushError(__('Cannot find required Table', 'pricing-table-by-supsystic'));
+      $res->ajaxExec();
+      return;
+    }
+    $params = $this->_builderParams();
+    if ($params !== null) {
+      $table['params'] = $params;
+    }
+    if (isset($_POST['css']) && is_string($_POST['css'])) {
+      $table['css'] = reqPts::sanitizeBuilderCss(wp_unslash($_POST['css']));
+    }
+    $viewId = isset($_POST['view_id']) && is_string($_POST['view_id']) ? preg_replace('/[^\w-]/', '', wp_unslash($_POST['view_id'])) : '';
+    if ($viewId !== '') {
+      $table['view_id'] = $viewId;
+    }
+    $res->addData('css', $this->getView()->renderCssForBuilder($table));
+    $res->ajaxExec();
+  }
+  /** params of the builder request (JSON of key => [val => …]), filtered like the old editor's save; null if none */
+  private function _builderParams()
+  {
+    if (!isset($_POST['params']) || !is_string($_POST['params'])) {
+      return null;
+    }
+    $params = json_decode(wp_unslash($_POST['params']), true);
+    return is_array($params) ? reqPts::sanitizeBuilderParams($params) : null;
+  }
+  /**
+   * Builder, Design tab: the html, css and settings of a template, for the builder to put the table's content into
+   * (nothing is saved here; the table changes when the builder saves). PRO templates only with PRO.
+   */
+  /** Builder, B6 (PRO): save the (saved) table as a template of the user */
+  public function builderSaveTpl()
+  {
+    $res = new responsePts();
+    if (!framePts::_()->getModule('supsystic_promo')->isPro()) {
+      $res->pushError(__('Your own templates work with PRO.', 'pricing-table-by-supsystic'));
+      return $res->ajaxExec();
+    }
+    $id = (int) reqPts::getVar('id', 'post');
+    $label = isset($_POST['label']) && is_string($_POST['label']) ? mb_substr(sanitize_text_field(wp_unslash($_POST['label'])), 0, 120) : '';
+    if ($label === '') {
+      $res->pushError(__('Please enter a name for the template.', 'pricing-table-by-supsystic'));
+      return $res->ajaxExec();
+    }
+    $tplId = $id ? $this->getModel()->saveAsMyTemplate($id, $label) : false;
+    if (!$tplId) {
+      $res->pushError(__('The template could not be saved.', 'pricing-table-by-supsystic'));
+      return $res->ajaxExec();
+    }
+    $res->addData('template', ['id' => $tplId, 'label' => $label, 'img' => '', 'pro' => false, 'locked' => false, 'link' => '', 'mine' => true]);
+    $res->ajaxExec();
+  }
+  /** Builder, B6 (PRO): delete a template of the user */
+  public function builderDeleteTpl()
+  {
+    $res = new responsePts();
+    if (!framePts::_()->getModule('supsystic_promo')->isPro()) {
+      $res->pushError(__('Your own templates work with PRO.', 'pricing-table-by-supsystic'));
+      return $res->ajaxExec();
+    }
+    $id = (int) reqPts::getVar('tpl_id', 'post');
+    if (!$id || !$this->getModel()->deleteMyTemplate($id)) {
+      $res->pushError(__('The template could not be deleted.', 'pricing-table-by-supsystic'));
+    }
+    $res->ajaxExec();
+  }
+  public function builderTpl()
+  {
+    $res = new responsePts();
+    $tplId = (int) reqPts::getVar('tpl_id', 'post');
+    $tpl = $tplId ? $this->getModel()->supGetById($tplId) : null;
+    $allowed = false;
+    if ($tpl && (int) $tpl['original_id'] === 0) {
+      foreach (dispatcherPts::applyFilters('showTplsList', $this->getModel()->getTplsList()) as $t) {
+        if ((int) $t['id'] === $tplId) {
+          $allowed = empty($t['promo']);
+        }
+      }
+    }
+    if (!$allowed) {
+      $res->pushError(__('This template is not available.', 'pricing-table-by-supsystic'));
+      $res->ajaxExec();
+      return;
+    }
+    $res->addData('table', [
+      'id' => (int) $tpl['id'],
+      'label' => $tpl['label'],
+      'html' => $tpl['html'],
+      'css' => $tpl['css'],
+      'params' => $tpl['params'],
+    ]);
+    // the template drawn as the builder draws a table on open (edit mode, its template tags done), for the view of
+    // the table being edited
+    $viewId = isset($_POST['view_id']) && is_string($_POST['view_id']) ? preg_replace('/[^\w-]/', '', wp_unslash($_POST['view_id'])) : '';
+    if ($viewId !== '') {
+      $tpl['view_id'] = $viewId;
+    }
+    importClassPts('tplPts');
+    $res->addData('renderEdit', $this->getView()->renderTable($tpl, true));
     $res->ajaxExec();
   }
   public function changeTpl()
   {
     $res = new responsePts();
     if ($this->getModel()->changeTpl(reqPts::get('post'))) {
-      $res->addMessage(__('Done', PTS_LANG_CODE));
+      $res->addMessage(__('Done', 'pricing-table-by-supsystic'));
       $id = (int) reqPts::getVar('id', 'post');
       $res->addData('edit_link', $this->getModule()->getEditLink($id));
     } else {
@@ -143,7 +265,7 @@ class tablesControllerPts extends controllerPts
   {
     $res = new responsePts();
     if (($id = $this->getModel()->saveAsCopy(reqPts::get('post'))) != false) {
-      $res->addMessage(__('Done, redirecting to new Table...', PTS_LANG_CODE));
+      $res->addMessage(__('Done, redirecting to new Table...', 'pricing-table-by-supsystic'));
       $res->addData('edit_link', $this->getModule()->getEditLink($id));
     } else {
       $res->pushError($this->getModel()->getErrors());
@@ -154,7 +276,7 @@ class tablesControllerPts extends controllerPts
   {
     $res = new responsePts();
     if ($this->getModel()->updateLabel(reqPts::get('post'))) {
-      $res->addMessage(__('Done', PTS_LANG_CODE));
+      $res->addMessage(__('Done', 'pricing-table-by-supsystic'));
     } else {
       $res->pushError($this->getModel()->getErrors());
     }
@@ -203,7 +325,7 @@ class tablesControllerPts extends controllerPts
   {
     return [
       PTS_USERLEVELS => [
-        PTS_ADMIN => ['getListForTbl', 'remove', 'removeGroup', 'clear', 'save', 'exportForDb', 'updateLabel', 'changeTpl', 'saveAsCopy', 'getJSONExportTable', 'importJSONTable', 'createFromTpl'],
+        PTS_ADMIN => ['getListForTbl', 'remove', 'removeGroup', 'clear', 'builderSave', 'builderCss', 'builderTpl', 'builderSaveTpl', 'builderDeleteTpl', 'exportForDb', 'updateLabel', 'changeTpl', 'saveAsCopy', 'getJSONExportTable', 'importJSONTable', 'createFromTpl'],
       ],
     ];
   }

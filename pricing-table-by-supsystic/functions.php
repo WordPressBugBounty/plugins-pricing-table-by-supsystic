@@ -395,15 +395,8 @@ if (!function_exists('ctype_alpha')) {
     return (bool) preg_match('/[^\pL]+/', $text);
   }
 }
-add_filter('safe_style_css', function ($styles) {
-  $styles[] = 'display';
-  $styles[] = 'position';
-  $styles[] = 'left';
-  $styles[] = 'top';
-  $styles[] = 'right';
-  $styles[] = 'bottom';
-  return $styles;
-});
+// The style properties the tables need are allowed only while the plugin sanitizes them (reqPts::kses()): the filter
+// that was here widened kses for every post, comment and plugin of the site.
 /*****/
 
 if (!function_exists('supLogParam')) {

@@ -43,11 +43,11 @@ class modulesModelPts extends modelPts
         if ($tableErrors = framePts::_()->getTable('modules')->getErrors()) {
           $res->errors = array_merge($res->errors, $tableErrors);
         } else {
-          $res->errors[] = __('Module Update Failed', PTS_LANG_CODE);
+          $res->errors[] = __('Module Update Failed', 'pricing-table-by-supsystic');
         }
       }
     } else {
-      $res->errors[] = __('Error module ID', PTS_LANG_CODE);
+      $res->errors[] = __('Error module ID', 'pricing-table-by-supsystic');
     }
     return $res;
   }

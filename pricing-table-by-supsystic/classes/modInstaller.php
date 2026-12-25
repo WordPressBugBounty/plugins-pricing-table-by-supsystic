@@ -72,7 +72,7 @@ class modInstallerPts
         utilsPts::copyDirectories($path, PTS_MODULES_DIR . $code);
         return true;
       } else {
-        errorsPts::push(__('Can not create module directory. Try to set permission to ' . PTS_MODULES_DIR . ' directory 755 or 777', PTS_LANG_CODE), errorsPts::MOD_INSTALL);
+        errorsPts::push(__('Can not create module directory. Try to set permission to ' . PTS_MODULES_DIR . ' directory 755 or 777', 'pricing-table-by-supsystic'), errorsPts::MOD_INSTALL);
       }
     } else {
       return true;
@@ -104,15 +104,15 @@ class modInstallerPts
           $modules[] = $mod;
         }
         if (empty($modules)) {
-          errorsPts::push(__('No modules were found in XML file', PTS_LANG_CODE), errorsPts::MOD_INSTALL);
+          errorsPts::push(__('No modules were found in XML file', 'pricing-table-by-supsystic'), errorsPts::MOD_INSTALL);
         } else {
           return $modules;
         }
       } else {
-        errorsPts::push(__('Invalid XML file', PTS_LANG_CODE), errorsPts::MOD_INSTALL);
+        errorsPts::push(__('Invalid XML file', 'pricing-table-by-supsystic'), errorsPts::MOD_INSTALL);
       }
     } else {
-      errorsPts::push(__('No XML file were found', PTS_LANG_CODE), errorsPts::MOD_INSTALL);
+      errorsPts::push(__('No XML file were found', 'pricing-table-by-supsystic'), errorsPts::MOD_INSTALL);
     }
     return false;
   }
@@ -127,12 +127,12 @@ class modInstallerPts
         array_push($modules, $modData);
       }
       if (empty($modules)) {
-        errorsPts::push(__('No modules were found in installation file', PTS_LANG_CODE), errorsPts::MOD_INSTALL);
+        errorsPts::push(__('No modules were found in installation file', 'pricing-table-by-supsystic'), errorsPts::MOD_INSTALL);
       } else {
         return $modules;
       }
     } else {
-      errorsPts::push(__('No installation file were found', PTS_LANG_CODE), errorsPts::MOD_INSTALL);
+      errorsPts::push(__('No installation file were found', 'pricing-table-by-supsystic'), errorsPts::MOD_INSTALL);
     }
     return false;
   }
@@ -162,7 +162,7 @@ class modInstallerPts
         }
       }
     } else {
-      errorsPts::push(__('Error Activate module', PTS_LANG_CODE), errorsPts::MOD_INSTALL);
+      errorsPts::push(__('Error Activate module', 'pricing-table-by-supsystic'), errorsPts::MOD_INSTALL);
     }
     if (errorsPts::haveErrors(errorsPts::MOD_INSTALL)) {
       self::displayErrors();
@@ -208,7 +208,7 @@ class modInstallerPts
           // had active = 0 - only `false` means the query itself failed.
           $res = $wpdb->update($tableName, $data, $data_where);
           if ($res === false) {
-            errorsPts::push(__('Error Deactivation module', PTS_LANG_CODE), errorsPts::MOD_INSTALL);
+            errorsPts::push(__('Error Deactivation module', 'pricing-table-by-supsystic'), errorsPts::MOD_INSTALL);
           }
         }
       }
@@ -234,7 +234,7 @@ class modInstallerPts
         // 'options' is a core module of the base plugin; without it we can't
         // reach the modules table model at all. Bail instead of fataling on a
         // null method call.
-        errorsPts::push(__('Core "options" module is not active, cannot activate modules', PTS_LANG_CODE), errorsPts::MOD_INSTALL);
+        errorsPts::push(__('Core "options" module is not active, cannot activate modules', 'pricing-table-by-supsystic'), errorsPts::MOD_INSTALL);
         return;
       }
       $res = framePts::_()
@@ -245,7 +245,7 @@ class modInstallerPts
           'active' => 1,
         ]);
       if (!$res) {
-        errorsPts::push(__('Error Activating module', PTS_LANG_CODE), errorsPts::MOD_INSTALL);
+        errorsPts::push(__('Error Activating module', 'pricing-table-by-supsystic'), errorsPts::MOD_INSTALL);
       } else {
         $dbModData = framePts::_()
           ->getModule('options')

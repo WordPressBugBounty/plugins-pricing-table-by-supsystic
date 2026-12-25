@@ -187,9 +187,18 @@ class installerPts
     $wpdb->query("DROP TABLE IF EXISTS {$wpdb->prefix}pts_usage_stat");
     delete_option("{$wpdb->prefix}pts_db_version");
     delete_option("{$wpdb->prefix}pts_db_installed");
+    // the copy of the tables made before the new builder goes with the plugin
+    if (class_exists('backupPts')) {
+      backupPts::drop();
+    }
   }
   public static function deactivate()
   {
+  }
+  /** The copy of every table before the update to the new builder (classes/backup.php) */
+  public static function backupTables($from = '')
+  {
+    return class_exists('backupPts') ? backupPts::make($from) : false;
   }
   public static function update()
   {
@@ -197,7 +206,13 @@ class installerPts
     $wpPrefix = $wpdb->prefix; /* add to 0.0.3 Versiom */
     $currentVersion = get_option($wpPrefix . PTS_DB_PREF . 'db_version', 0);
     if (!$currentVersion || version_compare(PTS_VERSION, $currentVersion, '>')) {
+      // an update from a version before the new builder: the copy of every table first
+      if ($currentVersion && version_compare($currentVersion, '1.15.0', '<')) {
+        self::backupTables($currentVersion);
+      }
       self::init();
+      // As 1.14.2: no links to supsystic.com in the tables of a site (the user, 11-15: no backlinks); the copy made
+      // above (backupTables) keeps the tables as they were
       $wpdb->query("UPDATE {$wpdb->prefix}pts_tables set html = replace(html, 'https://supsystic.com/', '#')");
       update_option($wpPrefix . PTS_DB_PREF . 'db_version', PTS_VERSION);
     }

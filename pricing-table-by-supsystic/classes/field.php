@@ -133,7 +133,7 @@ class fieldPts
         $optionsFromDb = framePts::_()->getModule('optionsPts')->getHelper()->getOptions($id);
         if (!empty($optionsFromDb)) {
           $options = [
-            0 => __('Select', PTS_LANG_CODE),
+            0 => __('Select', 'pricing-table-by-supsystic'),
           ];
           foreach ($optionsFromDb as $k => $v) {
             $options[$k] = $v;
@@ -176,7 +176,7 @@ class fieldPts
           }
         }
         if (empty($value)) {
-          $value = __('N/A', PTS_LANG_CODE);
+          $value = __('N/A', 'pricing-table-by-supsystic');
         } else {
           $value = implode('<br />', $value);
         }
@@ -187,12 +187,12 @@ class fieldPts
         if (!empty($options) && !empty($options[$this->value])) {
           $value = $options[$this->value];
         } else {
-          $value = __('N/A', PTS_LANG_CODE);
+          $value = __('N/A', 'pricing-table-by-supsystic');
         }
         break;
       default:
         if ($this->value == '') {
-          $value = __('N/A', PTS_LANG_CODE);
+          $value = __('N/A', 'pricing-table-by-supsystic');
         } else {
           if (is_array($this->value)) {
             $options = $this->getHtmlParam('optionsPts');
@@ -288,23 +288,23 @@ class fieldPts
       $add_option = '';
       switch ($tag) {
         case 5:
-          $add_option = __('Add Checkbox', PTS_LANG_CODE);
+          $add_option = __('Add Checkbox', 'pricing-table-by-supsystic');
           $options_tag = '';
           $image_tag = ' style="display:none"';
           break;
         case 9:
-          $add_option = __('Add Item', PTS_LANG_CODE);
+          $add_option = __('Add Item', 'pricing-table-by-supsystic');
           $options_tag = '';
           $image_tag = ' style="display:none"';
           break;
         case 12:
-          $add_option = __('Add Item', PTS_LANG_CODE);
+          $add_option = __('Add Item', 'pricing-table-by-supsystic');
           $options_tag = '';
           $image_tag = ' style="display:none"';
           break;
         case 10:
           $options_tag = '';
-          $add_option = __('Add Radio Button', PTS_LANG_CODE);
+          $add_option = __('Add Radio Button', 'pricing-table-by-supsystic');
           $image_tag = ' style="display:none"';
           break;
         case 8:
@@ -322,15 +322,15 @@ class fieldPts
         $output .= fieldAdapterPts::_($id, 'getExtraFieldOptions', fieldAdapterPts::STR);
         $output .= '</div>';
 
-        $output .= '<div class="options image_tag"' . $image_tag . '>' . __('Dimensions', PTS_LANG_CODE) . ':<br />';
+        $output .= '<div class="options image_tag"' . $image_tag . '>' . __('Dimensions', 'pricing-table-by-supsystic') . ':<br />';
         $params->width ? ($width = $params->width) : '';
         $params->height ? ($height = $params->height) : '';
-        $output .= __('width', PTS_LANG_CODE) . ':<br />';
+        $output .= __('width', 'pricing-table-by-supsystic') . ':<br />';
         $output .=
           htmlPts::text('params[width]', [
             'value' => $width,
           ]) . '<br />';
-        $output .= __('height', PTS_LANG_CODE) . ':<br />';
+        $output .= __('height', 'pricing-table-by-supsystic') . ':<br />';
         $output .=
           htmlPts::text('params[height]', [
             'value' => $height,
@@ -340,8 +340,8 @@ class fieldPts
       if ($this->adapt['htmlParams']) {
         $output .= fieldAdapterPts::_($this, $this->adapt['htmlParams'], fieldAdapterPts::STR);
       } else {
-        $output .= '<a href="javascript:void(0);" class="set_properties">' . __('Click to set field "id" and "class"', PTS_LANG_CODE) . '</a>';
-        $output .= '<div class="attributes" style="display:none;">' . __('Attributes', PTS_LANG_CODE) . ':<br />';
+        $output .= '<a href="javascript:void(0);" class="set_properties">' . __('Click to set field "id" and "class"', 'pricing-table-by-supsystic') . '</a>';
+        $output .= '<div class="attributes" style="display:none;">' . __('Attributes', 'pricing-table-by-supsystic') . ':<br />';
         $output .= fieldAdapterPts::_($params, 'getFieldAttributes', fieldAdapterPts::STR);
         $output .= '</div>';
       }
@@ -400,7 +400,7 @@ class fieldPts
     }
 
     if (!file_exists($config_xml)) {
-      return __('There are no configuration options for this module', PTS_LANG_CODE);
+      return __('There are no configuration options for this module', 'pricing-table-by-supsystic');
     }
     $output = '';
     $configOptions = $this->prepareConfigOptions($config_xml);

@@ -5,7 +5,7 @@ class optionsControllerPts extends controllerPts
   {
     $res = new responsePts();
     if ($this->getModel()->saveGroup(reqPts::get('post'))) {
-      $res->addMessage(__('Done', PTS_LANG_CODE));
+      $res->addMessage(__('Done', 'pricing-table-by-supsystic'));
     } else {
       $res->pushError($this->getModel('options')->getErrors());
     }

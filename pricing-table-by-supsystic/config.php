@@ -52,7 +52,7 @@ define('PTS_CURRENT', 'current');
 define('PTS_EOL', "\n");
 
 define('PTS_PLUGIN_INSTALLED', true);
-define('PTS_VERSION', '1.14.2');
+define('PTS_VERSION', '1.15.0');
 define('PTS_USER', 'user');
 
 define('PTS_CLASS_PREFIX', 'ptsc');
@@ -80,7 +80,7 @@ define('PTS_LANG_CODE', 'pricing-table-by-supsystic');
 /**
  * Plugin name
  */
-define('PTS_WP_PLUGIN_NAME', 'Pricing Table by Supsystic');
+define('PTS_WP_PLUGIN_NAME', 'Pricing Tables by Supsystic');
 /**
  * Custom defined for plugin
  */
@@ -92,7 +92,7 @@ define('PTS_HOME_PAGE_ID', 0);
 /**
  * Our product name
  */
-define('PTS_OUR_NAME', 'Pricing Table');
+define('PTS_OUR_NAME', 'Pricing Tables');
 /**
  * Shortcode name
  */

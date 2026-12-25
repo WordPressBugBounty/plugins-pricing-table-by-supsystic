@@ -48,15 +48,15 @@ class mailPts extends modulePts
   public function addOptions($opts)
   {
     $opts[$this->getCode()] = [
-      'label' => __('Mail', PTS_LANG_CODE),
+      'label' => __('Mail', 'pricing-table-by-supsystic'),
       'opts' => [
         'mail_function_work' => [
-          'label' => __('Mail function tested and work', PTS_LANG_CODE),
+          'label' => __('Mail function tested and work', 'pricing-table-by-supsystic'),
           'desc' => '',
         ],
         'notify_email' => [
-          'label' => __('Notify Email', PTS_LANG_CODE),
-          'desc' => __('Email address used for all email notifications from plugin', PTS_LANG_CODE),
+          'label' => __('Notify Email', 'pricing-table-by-supsystic'),
+          'desc' => __('Email address used for all email notifications from plugin', 'pricing-table-by-supsystic'),
           'html' => 'text',
           'def' => get_option('admin_email'),
         ],

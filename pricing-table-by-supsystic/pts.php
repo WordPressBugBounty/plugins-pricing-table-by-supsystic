@@ -4,7 +4,7 @@
  * Plugin Name: Pricing Table by Supsystic
  * Plugin URI: https://supsystic.com/plugins/pricing-tables/
  * Description: Responsive pricing tables and comparison tables with a drag-and-drop builder. Templates, badges, icons and buttons included.
- * Version: 1.14.2
+ * Version: 1.15.0
  * Author: supsystic.com
  * Author URI: http://supsystic.com/
  * Text Domain: pricing-table-by-supsystic
@@ -41,6 +41,10 @@ importClassPts('utilsPts');
 importClassPts('modInstallerPts');
 importClassPts('installerDbUpdaterPts');
 importClassPts('datePts');
+// The plugin's languages: its own files first, the WordPress.org pack only for what they lack (classes/i18n.php)
+importClassPts('i18nPts');
+// The copy of every table kept before the update to the new builder, Restore / Delete in Settings (classes/backup.php)
+importClassPts('backupPts');
 /**
  * Check plugin version - maybe we need to update database
  */
@@ -53,7 +57,7 @@ framePts::_()->init();
 framePts::_()->exec();
 
 /**
- * WordPress widget "Classic Pricing Table by Supsystic" (modules/tables/widget.php). Registered here: the plugin's
+ * WordPress widget "Pricing Tables by Supsystic" (modules/tables/widget.php). Registered here: the plugin's
  * modules start on init (priority 5), after widgets_init (init, priority 1) has already run.
  */
 add_action('widgets_init', function () {

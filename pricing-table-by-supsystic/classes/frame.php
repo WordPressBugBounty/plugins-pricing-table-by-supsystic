@@ -116,18 +116,18 @@ class framePts
     register_activation_hook(PTS_DIR . DS . PTS_MAIN_FILE, ['utilsPts', 'activatePlugin']);
     register_uninstall_hook(PTS_DIR . DS . PTS_MAIN_FILE, ['utilsPts', 'deletePlugin']);
     register_deactivation_hook(PTS_DIR . DS . PTS_MAIN_FILE, ['utilsPts', 'deactivatePlugin']);
-    add_action('init', [$this, 'connectLang']);
+    // the languages are loaded by i18nPts (classes/i18n.php) on init, priority 0
   }
   public function connectLang()
   {
-    load_plugin_textdomain(PTS_LANG_CODE, false, PTS_PLUG_NAME . '/languages/');
+    i18nPts::load();
   }
   public function checkPermissions($code, $action)
   {
     if ($this->havePermissions($code, $action)) {
       return true;
     } else {
-      exit(_e('You have no permissions to view this page', PTS_LANG_CODE));
+      exit(_e('You have no permissions to view this page', 'pricing-table-by-supsystic'));
     }
   }
   public function havePermissions($code, $action)

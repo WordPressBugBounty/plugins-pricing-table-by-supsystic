@@ -1,4 +1,4 @@
-/* Overview in the look of the Data Tables and Photo Gallery overviews (from Photo Gallery overview-styles.css). */
+/* Overview in the look of the other Supsystic overviews (from Photo Gallery overview-styles.css). */
 .pts-overview {
   box-sizing: border-box;
   width: calc(100% - 20px);
@@ -390,7 +390,8 @@
   justify-self: start;
 }
 
-.pts-overview-pro-panel .pts-overview-upgrade-cta {
+.pts-overview-pro-panel .pts-overview-upgrade-cta,
+.pts-offer .pts-overview-upgrade-cta {
   position: relative;
   z-index: 1;
   border-color: #4ae8ea !important;
@@ -402,16 +403,20 @@
   filter: drop-shadow(0 12px 20px rgba(74, 232, 234, 0.18));
 }
 
-.pts-overview-pro-panel .pts-overview-upgrade-cta i {
+.pts-overview-pro-panel .pts-overview-upgrade-cta i,
+.pts-offer .pts-overview-upgrade-cta i {
   color: #ffffff;
 }
 
-.supsystic-plugin .pts-overview .pts-overview-pro-panel .pts-overview-upgrade-cta {
+.supsystic-plugin .pts-overview .pts-overview-pro-panel .pts-overview-upgrade-cta,
+.supsystic-plugin .pts-overview .pts-offer .pts-overview-upgrade-cta {
   text-shadow: 0 1px 1px rgba(4, 68, 70, 0.34) !important;
 }
 
 .pts-overview-pro-panel .pts-overview-upgrade-cta:hover,
-.pts-overview-pro-panel .pts-overview-upgrade-cta:focus {
+.pts-overview-pro-panel .pts-overview-upgrade-cta:focus,
+.pts-offer .pts-overview-upgrade-cta:hover,
+.pts-offer .pts-overview-upgrade-cta:focus {
   border-color: #ffffff !important;
   background: linear-gradient(135deg, #ffffff 0%, #dff7f5 100%) !important;
   color: #13202a !important;
@@ -794,7 +799,7 @@
   color: #047471;
 }
 
-/* Photo Gallery product overview: the same layout as the Data Tables overview */
+/* Product overview: the same layout as the other Supsystic overviews */
 .pts-overview {
   --pts-navy: #263546;
   --pts-cyan: #4ae8ea;
@@ -1397,7 +1402,7 @@
 .pts-overview-promo-shot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; }
 .pts-overview-promo-shot img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 22px 44px -18px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 255, 255, .12); }
 
-/* The types and the plans, before the columns: the whole width (as in the Data Tables overview) */
+/* The types and the plans, before the columns: the whole width (as in the other Supsystic overviews) */
 .pts-overview-wide { margin-top: 24px; }
 .pts-overview-main > :first-child { margin-top: 0; }
 .pts-overview .pts-overview-section-heading h2 { color: #152532; font-weight: 800; }
@@ -1407,7 +1412,7 @@
 .pts-overview .pts-overview-pro-panel h2,
 .pts-overview .pts-overview-license-banner h2 { font-weight: 800; }
 
-/* ---------- Pricing Table: the hero picture is a small pricing table drawn in CSS ---------- */
+/* ---------- Pricing Tables: the hero picture is a small pricing table drawn in CSS ---------- */
 .pts-overview-hero-media.is-pricing {
   display: flex;
   align-items: center;
@@ -1673,7 +1678,7 @@
   }
 }
 
-/* ---------- The way to Data Tables (Pricing Table is the classic plugin) ---------- */
+/* ---------- The hero ---------- */
 .pts-overview-hero h1 em {
   background: linear-gradient(90deg, #0e8a93, #377dff);
   -webkit-background-clip: text;
@@ -1684,37 +1689,7 @@
 .pts-overview-hero-media.is-pricing {
   position: relative;
 }
-.pts-ov-dt-badge {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: #26384c;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-}
-.pts-ov-dt-badge .fa {
-  color: #7ff8ef;
-}
-.pts-overview a.pts-dt-btn.is-hero {
-  min-height: 46px;
-  padding: 0 22px;
-  font-size: 15px;
-}
-.pts-overview a.pts-dt-btn.is-block {
-  width: 100%;
-  white-space: normal;
-}
-.pts-overview .pts-overview-coupon {
-  margin: 0 0 22px;
-}
-/* Owners of Pricing Table PRO: a small card */
+/* Owners of Pricing Tables PRO: a small card */
 .pts-ov-soft {
   display: flex;
   flex-wrap: wrap;
@@ -1755,7 +1730,7 @@
   font-size: 13px;
   line-height: 1.5;
 }
-/* Pricing Table or Data Tables */
+/* Pricing Tables Free vs PRO (the PRO column has the class is-dt) */
 .pts-cmp {
   max-width: 920px;
   margin: 0 auto;
@@ -1828,195 +1803,7 @@
   padding-top: 28px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
-.pts-offer-card .pts-dt-btn {
-  align-self: flex-start;
-}
-/* Licenses of Data Tables Pro */
-.pts-prices .pts-prices-coupon {
-  max-width: 920px;
-  margin: 0 auto 16px;
-}
-.pts-prices-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin: 0 auto 16px;
-}
-.pts-prices-tab {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 150px;
-  margin: 0;
-  padding: 9px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  color: #dbe5ef;
-  text-align: left;
-  cursor: pointer;
-}
-.pts-prices-tab b {
-  color: #fff;
-  font-size: 14px;
-}
-.pts-prices-tab span {
-  color: #9fb3c8;
-  font-size: 12px;
-}
-.pts-prices-tab:hover,
-.pts-prices-tab:focus-visible {
-  border-color: rgba(127, 248, 239, 0.5);
-  outline: none;
-}
-.pts-prices-tab.is-active {
-  border-color: #7ff8ef;
-  background: rgba(74, 232, 234, 0.14);
-}
-.pts-prices-tab.is-active span {
-  color: #7ff8ef;
-}
-.pts-prices-panel {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  max-width: 920px;
-  margin: 0 auto;
-}
-.pts-prices-panel[hidden] {
-  display: none;
-}
-.pts-price-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 16px 34px -24px rgba(0, 0, 0, 0.6);
-  text-align: center;
-}
-.pts-price-head {
-  padding: 9px 10px;
-  background: #2b72c6;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 700;
-}
-.pts-price-card.is-term-1 .pts-price-head {
-  background: #4a8d22;
-}
-.pts-price-card.is-term-2 .pts-price-head {
-  background: #e58b07;
-}
-.pts-price-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 16px 14px 8px;
-}
-.pts-price-body strong {
-  color: #111827;
-  font-size: 38px;
-  font-weight: 800;
-  line-height: 1.1;
-}
-.pts-price-body > span {
-  color: #6b7385;
-  font-size: 14px;
-}
-.pts-price-body small {
-  color: #3f7f1d;
-  font-size: 12px;
-  font-weight: 700;
-}
-.pts-price-body ul {
-  width: 100%;
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-  text-align: left;
-}
-.pts-price-body li {
-  position: relative;
-  margin: 0;
-  padding: 6px 4px 6px 22px;
-  border-bottom: 1px solid #eef1f5;
-  color: #1f2a44;
-  font-size: 13px;
-}
-.pts-price-body li:last-child {
-  border-bottom: 0;
-}
-.pts-price-body li:before {
-  position: absolute;
-  left: 2px;
-  color: #3a8a1c;
-  font: normal 12px/18px FontAwesome;
-  content: '\f00c';
-}
-.supsystic-plugin .pts-overview a.pts-price-buy {
-  display: block;
-  margin: 6px 14px 4px;
-  padding: 9px 10px;
-  border-radius: 8px;
-  background: #2b72c6;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-}
-.supsystic-plugin .pts-overview .pts-price-card.is-term-1 a.pts-price-buy {
-  background: #4a8d22;
-}
-.supsystic-plugin .pts-overview .pts-price-card.is-term-2 a.pts-price-buy {
-  background: #e58b07;
-}
-.supsystic-plugin .pts-overview a.pts-price-buy:hover,
-.supsystic-plugin .pts-overview a.pts-price-buy:focus {
-  filter: brightness(1.08);
-  color: #fff;
-}
-.pts-price-note {
-  padding: 2px 10px 12px;
-  color: #6b7385;
-  font-size: 11.5px;
-}
-/* Your classic Pricing Table */
-.pts-ov-classic-list {
-  margin: 0 0 16px;
-  padding: 0;
-  list-style: none;
-}
-.pts-ov-classic-list li {
-  display: flex;
-  gap: 10px;
-  margin: 0 0 9px;
-  color: #334155;
-  font-size: 14px;
-  line-height: 1.5;
-}
-.pts-ov-classic-list .fa {
-  flex: none;
-  margin-top: 3px;
-  color: #0e8a93;
-}
-.pts-ov-classic-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.pts-ov-dt-card p {
-  color: #526271;
-  font-size: 13px;
-  line-height: 1.5;
-}
 @media (max-width: 900px) {
-  .pts-prices-panel {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .pts-cmp-row {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
   }
@@ -2040,117 +1827,65 @@
   }
 }
 
-/* Pricing Table: one column of 1200px in the middle of the content area, as the Data Tables Overview (the frame of
-   the container gives 20px under the breadcrumbs and 34px above the footer) */
+/* Pricing Tables: one column of 1200px in the middle of the content area, as the other Supsystic overviews (the
+   frame of the container gives 20px under the breadcrumbs and 34px above the footer) */
 .supsystic-plugin .pts-overview {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
 }
 
-/* ---------- The code of Pricing Table users on Data Tables Pro (PTPRO50 -50% with Pricing Table PRO, PTFREE20 -20%
-   without): the price of the page struck through, the price with the discount, the code on every card and next to
-   every Buy button. Nothing of it with a licensed Data Tables Pro. ---------- */
-.pts-offer-card-head s {
-  color: #9fb3c8;
-  font-weight: 600;
-  text-decoration-thickness: 2px;
+/* Get PRO on the dark cards: brighter than the navy of .supsystic-plugin .button.button-primary (design module) */
+.supsystic-plugin .pts-overview .pts-offer a.pts-overview-upgrade-cta,
+.supsystic-plugin .pts-overview .pts-overview-pro-panel a.pts-overview-upgrade-cta {
+  border-color: #4ae8ea !important;
+  background: linear-gradient(135deg, #4ae8ea 0%, #149b93 100%) !important;
+  color: #ffffff !important;
 }
-.pts-offer-deal,
-.pts-price-deal {
-  display: inline-flex;
-  align-self: flex-start;
-  align-items: center;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: #ffbe2b;
-  color: #1d2b3c;
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
+.supsystic-plugin .pts-overview .pts-offer a.pts-overview-upgrade-cta:hover,
+.supsystic-plugin .pts-overview .pts-offer a.pts-overview-upgrade-cta:focus,
+.supsystic-plugin .pts-overview .pts-overview-pro-panel a.pts-overview-upgrade-cta:hover,
+.supsystic-plugin .pts-overview .pts-overview-pro-panel a.pts-overview-upgrade-cta:focus {
+  border-color: #ffffff !important;
+  background: linear-gradient(135deg, #ffffff 0%, #dff7f5 100%) !important;
+  color: #13202a !important;
 }
-.pts-price-deal {
-  align-self: center;
-  margin: 0 0 6px;
-}
-.pts-price-was {
-  color: #8a94a6;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1;
-  text-decoration: line-through;
-  text-decoration-color: #e0455d;
-  text-decoration-thickness: 2px;
-}
-.pts-price-card.has-deal .pts-price-body strong {
-  color: #0e8a93;
-}
-.pts-price-coupon {
-  margin: 2px 14px 0;
-  padding: 5px 8px;
-  border: 1px dashed #e5b34a;
-  border-radius: 8px;
-  background: #fff8e6;
-  color: #8a5a00;
-  font-size: 12px;
-  font-weight: 700;
-}
-/* The code block itself: large enough to be seen at once */
-.pts-overview .pts-coupon.pts-overview-coupon,
-.pts-prices .pts-coupon.pts-prices-coupon {
-  gap: 12px 16px;
-  padding: 14px 18px;
-  border: 2px dashed #e5b34a;
-  background: #fff8e6;
-  color: #5c4100;
-  font-size: 15px;
-}
-.pts-overview .pts-coupon.pts-overview-coupon .pts-coupon-badge,
-.pts-prices .pts-coupon.pts-prices-coupon .pts-coupon-badge {
-  padding: 5px 12px;
-  background: #ffbe2b;
-  color: #1d2b3c;
-  font-size: 16px;
-}
-.pts-overview .pts-coupon.pts-overview-coupon .pts-coupon-code,
-.pts-prices .pts-coupon.pts-prices-coupon .pts-coupon-code {
-  border-color: #e5b34a;
-}
-.pts-overview .pts-coupon.pts-overview-coupon .pts-coupon-code code,
-.pts-prices .pts-coupon.pts-prices-coupon .pts-coupon-code code {
-  padding: 8px 14px;
-  color: #8a5a00;
-  font-size: 17px;
-}
-.pts-overview .pts-coupon.pts-overview-coupon .pts-coupon-code button,
-.pts-prices .pts-coupon.pts-prices-coupon .pts-coupon-code button {
-  min-height: 38px;
-  border-left-color: #e5b34a;
-  background: #ffefc2;
-  color: #8a5a00;
-  font-size: 13px;
-}
-.pts-overview .pts-coupon.pts-overview-coupon .pts-coupon-code button:hover,
-.pts-prices .pts-coupon.pts-prices-coupon .pts-coupon-code button:hover,
-.pts-overview .pts-coupon.pts-overview-coupon .pts-coupon-code button.is-copied,
-.pts-prices .pts-coupon.pts-prices-coupon .pts-coupon-code button.is-copied {
-  background: #ffbe2b;
-  color: #1d2b3c;
-}
-.supsystic-plugin .pts-overview .pts-coupon.pts-overview-coupon a.pts-coupon-buy,
-.supsystic-plugin .pts-overview .pts-prices .pts-coupon.pts-prices-coupon a.pts-coupon-buy {
-  color: #8a5a00 !important;
-  font-size: 14px;
-}
-.pts-coupon-code code {
-  white-space: nowrap;
-}
-@media screen and (max-width: 600px) {
-  .pts-overview .pts-coupon.pts-overview-coupon .pts-coupon-code code,
-  .pts-prices .pts-coupon.pts-prices-coupon .pts-coupon-code code {
-    padding: 8px 10px;
-    font-size: 15px;
+
+/* Phones: the PRO panel in one column (the two-column rule above comes later than the 782px one) */
+@media (max-width: 782px) {
+  .pts-overview-pro-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pts-overview-pro-panel .pts-overview-upgrade-cta,
+  .pts-offer .pts-overview-upgrade-cta {
+    width: 100%;
+    justify-content: center;
+  }
+  /* a long button text (Russian, German) goes on two lines inside the card */
+  .supsystic-plugin .pts-overview .pts-offer a.pts-overview-upgrade-cta,
+  .supsystic-plugin .pts-overview .pts-overview-pro-panel a.pts-overview-upgrade-cta {
+    box-sizing: border-box;
+    max-width: 100%;
+    height: auto;
+    min-height: 44px;
+    padding: 10px 14px;
+    line-height: 1.3;
+    white-space: normal;
+    text-align: center;
+  }
+  /* the two columns get the room: smaller cells, a long name (WooCommerce) still breaks rather than being cut off */
+  .pts-offer .pts-cmp-row > span {
+    min-width: 0;
+    padding: 8px 7px;
+    font-size: 11.5px;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+  .pts-offer .pts-cmp-row.is-head > span {
+    font-size: 12.5px;
+  }
+  .pts-offer .pts-cmp-row.is-head small {
+    font-size: 10.5px;
   }
 }

@@ -1,5 +1,5 @@
 /*
- * One look for all admin pages of Pricing Table (Design module), the same as in Data Tables and Photo Gallery.
+ * One look for all admin pages of Pricing Tables (Design module), the same as in Data Tables and Photo Gallery.
  * Printed after the old plugin-wide stylesheets (css/supsystic-ui.css, css/acPromoStyle.css), so the same selectors
  * win; !important only where the old rules use it. The pricing table preview of the editor (#ptsCanvas) keeps the look
  * of the site, so the rules for links, fields and checkboxes leave it alone.
@@ -943,6 +943,131 @@ body.wp-admin .ui-widget-overlay {
   font-size: 12px;
   white-space: normal;
 }
+/* Settings › Backup (classes/backup.php) */
+.supsystic-plugin .pts-backup-card {
+  grid-column: 1 / -1;
+}
+.supsystic-plugin .pts-backup-keys {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--pts-ui-soft, #f4f7fb);
+  color: var(--pts-ui-muted);
+  font-size: 12px;
+}
+.supsystic-plugin .pts-backup-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+.supsystic-plugin .pts-backup-pick {
+  position: relative;
+  cursor: pointer;
+}
+.supsystic-plugin .pts-backup-pick:focus-within {
+  border-color: var(--pts-ui-accent) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18) !important;
+}
+.supsystic-plugin .pts-backup-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.supsystic-plugin .pts-backup-fname {
+  max-width: 260px;
+  overflow: hidden;
+  color: var(--pts-ui-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.supsystic-plugin .pts-backup-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--pts-ui-line-soft);
+  border-radius: 10px;
+}
+.supsystic-plugin .pts-backup-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 10px 12px;
+}
+.supsystic-plugin .pts-backup-item + .pts-backup-item {
+  border-top: 1px solid var(--pts-ui-line-soft);
+}
+.supsystic-plugin .pts-backup-what {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.supsystic-plugin .pts-backup-what b {
+  color: var(--pts-ui-ink);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.supsystic-plugin .pts-backup-what span {
+  color: var(--pts-ui-muted);
+  font-size: 12px;
+}
+.supsystic-plugin .pts-backup-item .pts-backup-acts {
+  padding: 0;
+}
+.supsystic-plugin .pts-backup-item .button.pts-backup-del:hover,
+.supsystic-plugin .pts-backup-item .button.pts-backup-del:focus {
+  border-color: #dc2626 !important;
+  color: #dc2626 !important;
+}
+.supsystic-plugin .pts-backup-hint {
+  margin: 10px 0 8px;
+  color: var(--pts-ui-muted);
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .supsystic-plugin .pts-backup-item .pts-backup-acts {
+    width: 100%;
+  }
+  .supsystic-plugin .pts-backup-item .pts-backup-acts .button {
+    flex: 1 1 0;
+    justify-content: center;
+    text-align: center;
+  }
+}
+.supsystic-plugin .pts-backup-line {
+  margin: 12px 0 10px;
+  color: var(--pts-ui-ink);
+  font-size: 13px;
+}
+.supsystic-plugin .pts-backup-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 10px;
+}
+.supsystic-plugin .pts-backup-note {
+  margin: 12px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.supsystic-plugin .pts-backup-note.is-ok {
+  background: #ecfdf3;
+  color: #166534;
+}
+.supsystic-plugin .pts-backup-note.is-bad {
+  background: #fef2f2;
+  color: #991b1b;
+}
 .supsystic-plugin .pts-set-row {
   display: flex;
   flex-wrap: wrap;
@@ -1152,135 +1277,6 @@ body.wp-admin .ui-widget-overlay {
   border-color: var(--pts-ui-accent);
 }
 
-/* ---------- The way to Data Tables: the button and the coupon of Data Tables Pro ---------- */
-.supsystic-plugin a.pts-dt-btn,
-.pts-up a.pts-dt-btn,
-a.pts-dt-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 42px;
-  padding: 0 20px;
-  border-radius: 10px;
-  background: #4ae8ea;
-  box-shadow: 0 12px 26px -12px rgba(74, 232, 234, 0.7);
-  color: #fff !important;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
-  text-decoration: none;
-  text-shadow: 0 1px 2px rgba(19, 32, 46, 0.35);
-  transition: background-color 0.15s;
-}
-.supsystic-plugin a.pts-dt-btn:hover,
-.supsystic-plugin a.pts-dt-btn:focus,
-a.pts-dt-btn:hover,
-a.pts-dt-btn:focus {
-  background: #7ff8ef;
-  color: #fff !important;
-}
-a.pts-dt-btn .fa {
-  color: inherit !important;
-}
-a.pts-dt-btn.is-light {
-  background: var(--pts-ui-navy, #26384c);
-  box-shadow: none;
-  text-shadow: none;
-}
-a.pts-dt-btn.is-light:hover,
-a.pts-dt-btn.is-light:focus {
-  background: #17222e;
-}
-.pts-coupon {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 12px;
-  padding: 12px 14px;
-  border: 1px dashed rgba(14, 138, 147, 0.45);
-  border-radius: 12px;
-  background: #f0fbfb;
-  color: #155e63;
-  font-size: 13px;
-  line-height: 1.4;
-}
-.pts-coupon-badge {
-  flex: none;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #f59e0b, #f97316);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 800;
-}
-.pts-coupon-text {
-  flex: 1 1 220px;
-  min-width: 0;
-  font-weight: 600;
-}
-.pts-coupon-code {
-  display: inline-flex;
-  align-items: center;
-  overflow: hidden;
-  border: 1px solid #9fd7db;
-  border-radius: 8px;
-  background: #fff;
-}
-.pts-coupon-code code {
-  padding: 6px 10px;
-  background: none;
-  color: #13202e;
-  font-family: Menlo, Consolas, monospace;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-.pts-coupon-code button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 100%;
-  min-height: 32px;
-  margin: 0;
-  padding: 0 10px;
-  border: 0;
-  border-left: 1px solid #9fd7db;
-  background: #e6f6f7;
-  color: #0b6e75;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.pts-coupon-code button:hover,
-.pts-coupon-code button:focus-visible,
-.pts-coupon-code button.is-copied {
-  background: #0e8a93;
-  color: #fff;
-  outline: none;
-}
-.supsystic-plugin a.pts-coupon-buy,
-.pts-up a.pts-coupon-buy,
-a.pts-coupon-buy {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #0b6e75 !important;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
-a.pts-coupon-buy:hover,
-a.pts-coupon-buy:focus {
-  color: #13202e !important;
-}
-a.pts-coupon-buy .fa {
-  color: inherit !important;
-  font-size: 11px;
-}
-
 /* ---------- Polish: checkbox column of the lists, the pager and small screens ---------- */
 .supsystic-plugin .ui-jqgrid .ui-jqgrid-htable th[id$='_cb'],
 .supsystic-plugin .ui-jqgrid .ui-jqgrid-btable td[aria-describedby$='_cb'] {
@@ -1481,381 +1477,15 @@ a.pts-coupon-buy .fa {
   align-items: flex-start;
 }
 
-/* ---------- The banner about Data Tables (top of every plugin page, Free and PRO). The look of the Contact Form to CES
-   banner: a dark card with the moving mark, one button by the state of Data Tables and the code on Data Tables Pro.
-   It cannot be closed, only folded into a one-line strip. ---------- */
-.supsystic-plugin .pts-dt-banner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  margin: 0 0 16px;
-  padding: 20px 56px 20px 22px;
-  overflow: hidden;
-  border: 1px solid rgba(74, 232, 234, 0.28);
-  border-radius: 14px;
-  background: radial-gradient(70% 140% at 100% 0%, rgba(74, 232, 234, 0.2) 0, rgba(74, 232, 234, 0) 60%), radial-gradient(60% 120% at 0% 100%, rgba(55, 125, 255, 0.24) 0, rgba(55, 125, 255, 0) 60%), linear-gradient(160deg, #26384c 0%, #1d2b3c 100%);
-  box-shadow: 0 14px 34px -22px rgba(15, 23, 42, 0.8);
-  color: #c9d5e2;
-  font-size: 14px;
-  line-height: 1.5;
-}
-.supsystic-plugin .pts-dt-banner *,
-.supsystic-plugin .pts-dt-banner *::before,
-.supsystic-plugin .pts-dt-banner *::after {
-  box-sizing: border-box;
-}
-.supsystic-plugin .pts-dt-banner-art {
-  position: relative;
-  flex: none;
-  width: 96px;
-  height: 96px;
-}
-.supsystic-plugin .pts-dt-banner-core {
-  position: absolute;
-  top: 28px;
-  left: 28px;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #4ae8ea 0%, #0e8a93 100%);
-  box-shadow: 0 8px 18px -8px rgba(74, 232, 234, 0.9);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-}
-.supsystic-plugin .pts-dt-banner-node {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #7ff8ef;
-  font-size: 12px;
-  animation: ptsDtNode 4s ease-in-out infinite;
-}
-.supsystic-plugin .pts-dt-banner-node .fa {
-  color: inherit !important;
-}
-.supsystic-plugin .pts-dt-banner-node.is-price { top: 0; left: 0; }
-.supsystic-plugin .pts-dt-banner-node.is-table { top: 0; right: 0; animation-delay: 1s; }
-.supsystic-plugin .pts-dt-banner-node.is-chart { right: 0; bottom: 0; animation-delay: 2s; }
-.supsystic-plugin .pts-dt-banner-node.is-shop { bottom: 0; left: 0; animation-delay: 3s; }
-@keyframes ptsDtNode {
-  0%, 70%, 100% { border-color: rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.08); }
-  15%, 40% { border-color: rgba(127, 248, 239, 0.6); background: rgba(74, 232, 234, 0.2); }
-}
-.supsystic-plugin .pts-dt-banner-body {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-.supsystic-plugin .pts-dt-banner .pts-dt-banner-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 6px;
-  padding: 2px 10px;
-  border: 1px solid rgba(74, 232, 234, 0.35);
-  border-radius: 999px;
-  background: rgba(74, 232, 234, 0.12);
-  color: #7ff8ef;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  line-height: 1.6;
-  text-transform: uppercase;
-}
-.supsystic-plugin .pts-dt-banner .pts-dt-banner-eyebrow .fa {
-  color: inherit !important;
-}
-.supsystic-plugin .pts-dt-banner .pts-dt-banner-title {
-  margin: 0;
-  padding: 0;
-  color: #fff;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.35;
-}
-.supsystic-plugin .pts-dt-banner .pts-dt-banner-text {
-  max-width: 760px;
-  margin: 4px 0 0;
-  color: #c9d5e2;
-  font-size: 13.5px;
-  line-height: 1.55;
-  white-space: normal;
-}
-.supsystic-plugin .pts-dt-banner-progress {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 10px;
-  color: #e2e9f1;
-  font-size: 12.5px;
-  font-weight: 600;
-}
-.supsystic-plugin .pts-dt-banner-bar {
-  display: block;
-  width: 160px;
-  height: 6px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-}
-.supsystic-plugin .pts-dt-banner-bar span {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: #4ae8ea;
-}
-.supsystic-plugin .pts-dt-banner-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  margin-top: 14px;
-}
-.supsystic-plugin .pts-dt-banner a.pts-dt-btn.is-banner {
-  height: auto;
-  min-height: 38px;
-  padding: 8px 18px;
-  line-height: 1.3;
-  border-radius: 10px;
-  background: #4ae8ea;
-  box-shadow: 0 12px 26px -12px rgba(74, 232, 234, 0.7);
-  color: #fff !important;
-  font-size: 14px;
-  font-weight: 700;
-  text-shadow: 0 1px 2px rgba(19, 32, 46, 0.35);
-}
-.supsystic-plugin .pts-dt-banner a.pts-dt-btn.is-banner:hover,
-.supsystic-plugin .pts-dt-banner a.pts-dt-btn.is-banner:focus {
-  background: #2fd3d6;
-  color: #fff !important;
-}
-.supsystic-plugin .pts-dt-banner a.pts-dt-banner-link {
-  color: #7ff8ef !important;
-  font-size: 13.5px;
-  font-weight: 700;
-  text-decoration: none;
-}
-.supsystic-plugin .pts-dt-banner a.pts-dt-banner-link:hover {
-  color: #fff !important;
-  text-decoration: underline;
-}
-.supsystic-plugin .pts-dt-banner .pts-dt-banner-fold {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  color: #c9d5e2;
-  font-size: 16px;
-  cursor: pointer;
-}
-.supsystic-plugin .pts-dt-banner .pts-dt-banner-fold .fa {
-  color: inherit !important;
-}
-.supsystic-plugin .pts-dt-banner .pts-dt-banner-fold:hover,
-.supsystic-plugin .pts-dt-banner .pts-dt-banner-fold:focus-visible {
-  background: rgba(255, 255, 255, 0.2);
-  color: #fff;
-}
-/* The code on the dark banner: amber dashed frame, as the CF30 offer of Contact Form */
-.supsystic-plugin .pts-dt-banner .pts-coupon.is-banner {
-  margin-top: 14px;
-  padding: 9px 12px;
-  border: 1px dashed rgba(255, 210, 122, 0.55);
-  border-radius: 10px;
-  background: rgba(255, 190, 43, 0.08);
-  color: #f6e7c8;
-}
-.supsystic-plugin .pts-dt-banner .pts-coupon.is-banner .pts-coupon-badge {
-  background: #ffbe2b;
-  color: #1d2b3c;
-}
-.supsystic-plugin .pts-dt-banner .pts-coupon.is-banner .pts-coupon-text {
-  flex: 0 1 auto;
-}
-.supsystic-plugin .pts-dt-banner .pts-coupon.is-banner .pts-coupon-code {
-  border-color: rgba(255, 210, 122, 0.7);
-  background: rgba(255, 255, 255, 0.08);
-}
-.supsystic-plugin .pts-dt-banner .pts-coupon.is-banner .pts-coupon-code code {
-  color: #ffd27a;
-}
-.supsystic-plugin .pts-dt-banner .pts-coupon.is-banner .pts-coupon-code button {
-  border-left-color: rgba(255, 210, 122, 0.5);
-  background: rgba(255, 210, 122, 0.12);
-  color: #ffd27a;
-}
-.supsystic-plugin .pts-dt-banner .pts-coupon.is-banner .pts-coupon-code button .fa {
-  color: inherit !important;
-}
-.supsystic-plugin .pts-dt-banner .pts-coupon.is-banner .pts-coupon-code button:hover,
-.supsystic-plugin .pts-dt-banner .pts-coupon.is-banner .pts-coupon-code button:focus-visible,
-.supsystic-plugin .pts-dt-banner .pts-coupon.is-banner .pts-coupon-code button.is-copied {
-  background: #ffd27a;
-  color: #1d2b3c;
-}
-.supsystic-plugin .pts-dt-banner .pts-coupon.is-banner a.pts-coupon-buy {
-  margin-left: auto;
-  color: #ffd27a !important;
-}
-.supsystic-plugin .pts-dt-banner .pts-coupon.is-banner a.pts-coupon-buy:hover {
-  color: #fff !important;
-}
-/* Folded: a one-line strip with the mark, "Pricing tables are now part of Data Tables", the code and the unfold
-   button. The same strip as the Contact Form to CES banner. */
-.supsystic-plugin .pts-dt-banner.is-folded {
-  gap: 12px;
-  padding: 8px 52px 8px 12px;
-}
-.supsystic-plugin .pts-dt-banner.is-folded .pts-dt-banner-art {
-  display: block;
-  flex: 0 0 30px;
-  width: 30px;
-  height: 30px;
-}
-.supsystic-plugin .pts-dt-banner.is-folded .pts-dt-banner-node {
-  display: none;
-}
-.supsystic-plugin .pts-dt-banner.is-folded .pts-dt-banner-core {
-  top: 0;
-  left: 0;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  font-size: 9px;
-}
-.supsystic-plugin .pts-dt-banner.is-folded .pts-dt-banner-body {
-  display: flex;
-  flex: 1 1 auto;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
-}
-.supsystic-plugin .pts-dt-banner.is-folded .pts-dt-banner-title,
-.supsystic-plugin .pts-dt-banner.is-folded .pts-dt-banner-text,
-.supsystic-plugin .pts-dt-banner.is-folded .pts-dt-banner-progress,
-.supsystic-plugin .pts-dt-banner.is-folded .pts-dt-banner-actions,
-.supsystic-plugin .pts-dt-banner.is-folded .pts-coupon-text,
-.supsystic-plugin .pts-dt-banner.is-folded a.pts-coupon-buy {
-  display: none;
-}
-.supsystic-plugin .pts-dt-banner.is-folded .pts-dt-banner-eyebrow {
-  min-width: 0;
-  max-width: 100%;
-  margin: 0;
-  white-space: nowrap;
-}
-.supsystic-plugin .pts-dt-banner.is-folded .pts-dt-banner-eyebrow span {
-  overflow: hidden;
-  min-width: 0;
-  text-overflow: ellipsis;
-}
-.supsystic-plugin .pts-dt-banner.is-folded .pts-coupon.is-banner {
-  flex: 0 0 auto;
-  flex-wrap: nowrap;
-  gap: 8px;
-  margin: 0 0 0 auto;
-  padding: 0;
-  border: 0;
-  background: none;
-}
-.supsystic-plugin .pts-dt-banner.is-folded .pts-coupon-code {
-  height: 26px;
-}
-.supsystic-plugin .pts-dt-banner.is-folded .pts-coupon-code code {
-  padding: 0 8px;
-  line-height: 24px;
-}
-.supsystic-plugin .pts-dt-banner.is-folded .pts-coupon-code button {
-  min-height: 24px;
-  padding: 0 8px;
-}
-/* In the strip the code keeps only the copy icon, as the CF30 code of the Contact Form strip */
-.supsystic-plugin .pts-dt-banner.is-folded .pts-coupon-code button span {
-  display: none;
-}
-.supsystic-plugin .pts-dt-banner.is-folded .pts-dt-banner-fold {
-  top: 50%;
-  margin-top: -15px;
-}
-.supsystic-plugin .pts-dt-banner.is-folded .pts-dt-banner-fold i {
-  transform: rotate(180deg);
-}
-@media screen and (max-width: 782px) {
-  .supsystic-plugin .pts-dt-banner {
-    gap: 14px;
-    padding: 16px 44px 16px 16px;
-  }
-  .supsystic-plugin .pts-dt-banner:not(.is-folded) .pts-dt-banner-art {
-    display: none;
-  }
-  .supsystic-plugin .pts-dt-banner .pts-dt-banner-title {
-    font-size: 16px;
-  }
-  .supsystic-plugin .pts-dt-banner .pts-coupon.is-banner a.pts-coupon-buy {
-    margin-left: 0;
-  }
-}
-/* Phones: the mark and the code stay in the strip, the text gives way */
-@media screen and (max-width: 600px) {
-  .supsystic-plugin .pts-dt-banner.is-folded {
-    gap: 10px;
-    padding: 8px 46px 8px 10px;
-  }
-  .supsystic-plugin .pts-dt-banner.is-folded .pts-dt-banner-body {
-    gap: 10px;
-  }
-  .supsystic-plugin .pts-dt-banner.is-folded .pts-coupon-badge {
-    display: none;
-  }
-  .supsystic-plugin .pts-dt-banner.is-folded .pts-dt-banner-eyebrow {
-    padding-right: 8px;
-    padding-left: 8px;
-    letter-spacing: 0.02em;
-  }
-  .supsystic-plugin .pts-dt-banner.is-folded .pts-dt-banner-eyebrow .fa {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .supsystic-plugin .pts-dt-banner-node {
-    animation: none;
-  }
-}
-
-/* Overview as in Data Tables: one column of 1200px in the middle of the area right of the menu rail (10px on the right
-   of the container, as the Data Tables Overview); the banner and the review card take its width and edges */
+/* Overview: one column of 1200px in the middle of the area right of the menu rail (10px on the right of the
+   container, as in the other Supsystic overviews); the review card takes its width and edges */
 .supsystic-plugin .supsystic-content .supsystic-container.supsystic-overview {
   padding-right: 10px;
 }
-.supsystic-plugin .supsystic-container.supsystic-overview > .pts-dt-banner,
 .supsystic-plugin .supsystic-container.supsystic-overview > .pts-review {
   max-width: 1200px;
   margin-right: auto;
   margin-left: auto;
-}
-
-/* The code never breaks into two lines */
-.pts-coupon-code code {
-  white-space: nowrap;
 }
 
 /* From 782px down WordPress gives .wrap no left and 12px right margin; Data Tables has 2px on the left and 20px on the

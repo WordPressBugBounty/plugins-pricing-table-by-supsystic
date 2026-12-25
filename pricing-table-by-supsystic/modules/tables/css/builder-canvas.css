@@ -1,0 +1,22 @@
+/* Inside the builder canvas (iframe): the page around the table and editing states. The table itself keeps the
+   plugin's front-end CSS only. */
+html, body.pts-canvas { margin: 0; background: #fff; }
+/* The iframe grows to its content (pts-canvas.js _fit) and the panel around it scrolls: a scroll bar of its own would
+   take 15 px from the table for a moment after each width change */
+html { overflow-y: hidden; }
+body.pts-canvas { padding: 48px 28px 64px; font: 16px/1.5 Arial, Helvetica, sans-serif; color: #222; }
+body.pts-canvas *, body.pts-canvas *::before, body.pts-canvas *::after { box-sizing: border-box; }
+#ptsCanvasRoot { max-width: 1400px; margin: 0 auto; }
+#ptsCanvasRoot .ptsBlock { opacity: 1 !important; visibility: visible !important; }
+/* A plan with a schedule is hidden by the site CSS until the PRO script checks the dates: the builder always shows it */
+body.pts-canvas .ptsCol[data-enb-schedule='1'] { display: block; }
+body.pts-canvas [contenteditable='true'] { outline: none; cursor: text; }
+body.pts-canvas [contenteditable='true'] ::selection { background: rgba(79, 70, 229, 0.28); }
+body.pts-canvas .ptsCol, body.pts-canvas .ptsCol * { cursor: default; }
+body.pts-canvas a { cursor: default; }
+@media (max-width: 600px) { body.pts-canvas { padding: 36px 12px 48px; } }
+
+/* Shown on: a part hidden on the device the canvas shows is faded here (the table css hides it on the site) */
+@media (max-width: 767px) { .ptsCanvasEdit [data-hide-on~="phone"] { opacity: 0.35; outline: 1px dashed rgba(100, 116, 139, 0.6); outline-offset: -1px; } }
+@media (min-width: 768px) and (max-width: 1023px) { .ptsCanvasEdit [data-hide-on~="tablet"] { opacity: 0.35; outline: 1px dashed rgba(100, 116, 139, 0.6); outline-offset: -1px; } }
+@media (min-width: 1024px) { .ptsCanvasEdit [data-hide-on~="desktop"] { opacity: 0.35; outline: 1px dashed rgba(100, 116, 139, 0.6); outline-offset: -1px; } }

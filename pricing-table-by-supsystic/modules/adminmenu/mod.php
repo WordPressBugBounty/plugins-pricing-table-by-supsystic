@@ -89,7 +89,7 @@ class adminmenuPts extends modulePts
     $mainMenuPageOptions = [
       'page_title' => PTS_WP_PLUGIN_NAME,
       // Sidebar label without "by Supsystic", right under Dashboard like CES (plugins/.claude/fix/shared/adminbar-new-items.md)
-      'menu_title' => __('Pricing Table', PTS_LANG_CODE),
+      'menu_title' => __('Pricing Tables', 'pricing-table-by-supsystic'),
       'capability' => $mainCap,
       'menu_slug' => $mainSlug,
       'function' => [framePts::_()->getModule('options'), 'getAdminPage'],

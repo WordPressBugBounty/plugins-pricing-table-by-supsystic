@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pricing-table-by-supsystic/pricing-table",
+  "title": "Pricing Tables",
+  "description": "Insert one of your pricing tables, shown here as on the page.",
+  "category": "supsystic",
+  "icon": "money-alt",
+  "keywords": ["pricing table", "pricing tables", "price table", "pricing", "supsystic"],
+  "textdomain": "pricing-table-by-supsystic",
+  "attributes": {
+    "tableId": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "pts-classic-pricing-block"
+}

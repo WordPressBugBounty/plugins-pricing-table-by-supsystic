@@ -234,8 +234,8 @@ class reviewPts extends modulePts
     $links[] = sprintf(
       '<a href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s">%s <span style="color:#ffb900;letter-spacing:1px;" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></a>',
       esc_url(self::REVIEW_URL),
-      esc_attr__('Rate Pricing Table on WordPress.org', PTS_LANG_CODE),
-      esc_html__('Rate us', PTS_LANG_CODE),
+      esc_attr__('Rate Pricing Tables on WordPress.org', 'pricing-table-by-supsystic'),
+      esc_html__('Rate us', 'pricing-table-by-supsystic'),
     );
     return $links;
   }
@@ -343,20 +343,20 @@ class reviewPts extends modulePts
         $postTitle = get_the_title($post);
         return [
           'type' => 'live',
-          'eyebrow' => __('Pricing table published', PTS_LANG_CODE),
-          'title' => $postTitle !== '' ? sprintf(__('“%1$s” is live on “%2$s”', PTS_LANG_CODE), $table, $postTitle) : sprintf(__('“%s” is live on your site', PTS_LANG_CODE), $table),
-          'text' => __('Visitors can now compare your plans and pick the one that fits.', PTS_LANG_CODE),
+          'eyebrow' => __('Pricing table published', 'pricing-table-by-supsystic'),
+          'title' => $postTitle !== '' ? sprintf(__('“%1$s” is live on “%2$s”', 'pricing-table-by-supsystic'), $table, $postTitle) : sprintf(__('“%s” is live on your site', 'pricing-table-by-supsystic'), $table),
+          'text' => __('Visitors can now compare your plans and pick the one that fits.', 'pricing-table-by-supsystic'),
           'link' => get_permalink($post),
-          'linkText' => __('View page', PTS_LANG_CODE),
+          'linkText' => __('View page', 'pricing-table-by-supsystic'),
         ];
       }
       return [
         'type' => 'toggle',
-        'eyebrow' => __('Monthly / yearly switch', PTS_LANG_CODE),
-        'title' => sprintf(__('“%s” now lets visitors switch the prices', PTS_LANG_CODE), $table),
-        'text' => __('One click changes every price of the table.', PTS_LANG_CODE),
+        'eyebrow' => __('Monthly / yearly switch', 'pricing-table-by-supsystic'),
+        'title' => sprintf(__('“%s” now lets visitors switch the prices', 'pricing-table-by-supsystic'), $table),
+        'text' => __('One click changes every price of the table.', 'pricing-table-by-supsystic'),
         'link' => $postLive ? get_permalink($post) : '',
-        'linkText' => __('View page', PTS_LANG_CODE),
+        'linkText' => __('View page', 'pricing-table-by-supsystic'),
       ];
     }
     // A site that answered the old rate notice is asked once more only after a real success
@@ -367,9 +367,9 @@ class reviewPts extends modulePts
     if ($tables >= self::TABLES_MILESTONE) {
       return [
         'type' => 'tables',
-        'eyebrow' => __('Milestone', PTS_LANG_CODE),
-        'title' => sprintf(__('You have built %d pricing tables with Pricing Table', PTS_LANG_CODE), $tables),
-        'text' => __('Nice work. Your plans are easy to compare.', PTS_LANG_CODE),
+        'eyebrow' => __('Milestone', 'pricing-table-by-supsystic'),
+        'title' => sprintf(__('You have built %d pricing tables with Pricing Tables', 'pricing-table-by-supsystic'), $tables),
+        'text' => __('Nice work. Your plans are easy to compare.', 'pricing-table-by-supsystic'),
       ];
     }
     $days = (int) floor((time() - $state['since']) / DAY_IN_SECONDS);
@@ -377,9 +377,9 @@ class reviewPts extends modulePts
       $weeks = (int) floor($days / 7);
       return [
         'type' => 'time',
-        'eyebrow' => __('Thank you for using Pricing Table', PTS_LANG_CODE),
-        'title' => $weeks < 9 ? sprintf(__('Pricing Table has been working on your site for %d weeks', PTS_LANG_CODE), $weeks) : __('Pricing Table has been working on your site for a while now', PTS_LANG_CODE),
-        'text' => __('We hope it makes showing your plans and prices easier.', PTS_LANG_CODE),
+        'eyebrow' => __('Thank you for using Pricing Tables', 'pricing-table-by-supsystic'),
+        'title' => $weeks < 9 ? sprintf(__('Pricing Tables has been working on your site for %d weeks', 'pricing-table-by-supsystic'), $weeks) : __('Pricing Tables has been working on your site for a while now', 'pricing-table-by-supsystic'),
+        'text' => __('We hope it makes showing your plans and prices easier.', 'pricing-table-by-supsystic'),
       ];
     }
     return null;

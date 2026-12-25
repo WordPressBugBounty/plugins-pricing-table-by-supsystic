@@ -27,7 +27,7 @@ class optionsViewPts extends viewPts
   {
     $tabs = $this->getModule()->getTabs();
     $activeTab = $this->getModule()->getActiveTab();
-    $content = 'No tab content found - ERROR';
+    $content = __('No tab content found - ERROR', 'pricing-table-by-supsystic');
     if (isset($tabs[$activeTab]) && isset($tabs[$activeTab]['callback'])) {
       $content = call_user_func($tabs[$activeTab]['callback']);
     }
@@ -68,19 +68,19 @@ class optionsViewPts extends viewPts
   {
     global $wpdb;
     $this->assign('systemInfo', [
-      'Operating System' => ['value' => PHP_OS],
-      'PHP Version' => ['value' => PHP_VERSION],
-      'Server Software' => ['value' => $_SERVER['SERVER_SOFTWARE']],
+      __('Operating System', 'pricing-table-by-supsystic') => ['value' => PHP_OS],
+      __('PHP Version', 'pricing-table-by-supsystic') => ['value' => PHP_VERSION],
+      __('Server Software', 'pricing-table-by-supsystic') => ['value' => $_SERVER['SERVER_SOFTWARE']],
       'MySQL' => ['value' => $wpdb->db_version()],
-      'PHP Allow URL Fopen' => ['value' => ini_get('allow_url_fopen') ? 'Yes' : 'No'],
-      'PHP Memory Limit' => ['value' => ini_get('memory_limit')],
-      'PHP Max Post Size' => ['value' => ini_get('post_max_size')],
-      'PHP Max Upload Filesize' => ['value' => ini_get('upload_max_filesize')],
-      'PHP Max Script Execute Time' => ['value' => ini_get('max_execution_time')],
-      'PHP EXIF Support' => ['value' => extension_loaded('exif') ? 'Yes' : 'No'],
-      'PHP EXIF Version' => ['value' => phpversion('exif')],
-      'PHP XML Support' => ['value' => extension_loaded('libxml') ? 'Yes' : 'No', 'error' => !extension_loaded('libxml')],
-      'PHP CURL Support' => ['value' => extension_loaded('curl') ? 'Yes' : 'No', 'error' => !extension_loaded('curl')],
+      __('PHP Allow URL Fopen', 'pricing-table-by-supsystic') => ['value' => ini_get('allow_url_fopen') ? __('Yes', 'pricing-table-by-supsystic') : __('No', 'pricing-table-by-supsystic')],
+      __('PHP Memory Limit', 'pricing-table-by-supsystic') => ['value' => ini_get('memory_limit')],
+      __('PHP Max Post Size', 'pricing-table-by-supsystic') => ['value' => ini_get('post_max_size')],
+      __('PHP Max Upload Filesize', 'pricing-table-by-supsystic') => ['value' => ini_get('upload_max_filesize')],
+      __('PHP Max Script Execute Time', 'pricing-table-by-supsystic') => ['value' => ini_get('max_execution_time')],
+      __('PHP EXIF Support', 'pricing-table-by-supsystic') => ['value' => extension_loaded('exif') ? __('Yes', 'pricing-table-by-supsystic') : __('No', 'pricing-table-by-supsystic')],
+      __('PHP EXIF Version', 'pricing-table-by-supsystic') => ['value' => phpversion('exif')],
+      __('PHP XML Support', 'pricing-table-by-supsystic') => ['value' => extension_loaded('libxml') ? __('Yes', 'pricing-table-by-supsystic') : __('No', 'pricing-table-by-supsystic'), 'error' => !extension_loaded('libxml')],
+      __('PHP CURL Support', 'pricing-table-by-supsystic') => ['value' => extension_loaded('curl') ? __('Yes', 'pricing-table-by-supsystic') : __('No', 'pricing-table-by-supsystic'), 'error' => !extension_loaded('curl')],
     ]);
     return parent::display('_serverSettings');
   }

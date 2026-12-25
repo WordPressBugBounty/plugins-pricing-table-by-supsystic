@@ -1,124 +1,55 @@
 <?php
 /*
- * The offer of the Overview (Free and PRO): the classic plugin next to Data Tables, then Data Tables Free vs Data
- * Tables Pro and the licenses of Data Tables Pro, both as on https://supsystic.com/plugins/pricing-table/ (the page
- * sells the pricing tables of Data Tables). Buy links lead to Data Tables Pro with the code of the user (PTPRO50 with
- * Pricing Table PRO, PTFREE20 without); the code is not shown while a licensed Data Tables Pro runs on the site.
- * With a code every price shows the price of the page struck through and the price with the discount (rounded up to a
- * whole dollar by upsellPts::getDtDiscountPrice), every card names the code, and every Buy button puts its own license
- * (pid) in the cart with the code.
+ * Pricing Tables Free vs Pricing Tables PRO on the Overview, shown only while PRO is not active (the look of the
+ * comparison of the other Supsystic overviews: a dark card, the rows, one Get PRO button). Pricing Tables is sold on its
+ * own (the user, 2026-12-25). Only what is true of 1.15.0; counts as N+ (rounded down). The button is the PRO link of
+ * the plugin ($proUrl of overviewTabContent.php).
  */
-$upsell = framePts::_()->getModule('upsell');
-$dt = $upsell->getDt();
-$ptProActive = framePts::_()->getModule('supsystic_promo')->isPro();
-$coupon = $dt['proActive'] ? '' : $dt['coupon'];
-$discount = $coupon ? (int) $dt['discount'] : 0;
-$buy = function ($pid) use ($coupon) {
-  return 'https://supsystic.com/?mod=user&addQty=1&goto=checkout&lang=en&action=addToCart&pid=' . (int) $pid . ($coupon ? '&coupon=' . rawurlencode($coupon) : '') . '&utm_source=plugin&utm_medium=overview_prices&utm_campaign=pricing_table';
+$yes = '<i class="fa fa-check" aria-label="' . esc_attr__('Yes', 'pricing-table-by-supsystic') . '"></i>';
+$no = '<i class="fa fa-minus" aria-label="' . esc_attr__('No', 'pricing-table-by-supsystic') . '"></i>';
+// Where a long name may break in a narrow column (phones): Woo-Commerce, WordPress.|org; nothing changes where it fits
+$soft = function ($html) {
+  return str_replace(['WooCommerce', 'WordPress.org'], ['Woo&shy;Commerce', 'WordPress<wbr>.org'], $html);
 };
-// The price after the discount comes from the upsell module (rounded up: $49 -50% -> $25)
-$withDiscount = function ($price) use ($upsell, $discount) {
-  return $upsell->getDtDiscountPrice($price, $discount);
-};
-$deal = $coupon ? '−' . $discount . '% · ' . $coupon : '';
-$yes = '<i class="fa fa-check" aria-label="Yes"></i>';
-$no = '<i class="fa fa-minus" aria-label="No"></i>';
 $compare = [
-  ['Pricing tables with plans, badges and buy buttons', $yes, $yes],
-  ['Editor', 'In place, cell by cell', 'Drag-and-drop builder with 13 blocks'],
-  ['Designs', $ptProActive ? '44 templates' : '7 templates', '3 free themes, 100+ in Pro'],
-  ['Desktop, tablet and phone preview', $no, $yes],
-  ['Countdowns and sale prices', $no, $yes],
-  ['Gutenberg block and Elementor widget', 'Shortcode', $yes],
-  ['Data tables, WooCommerce product tables, charts', $no, $yes],
-  ['Monthly / yearly switch, scheduled plans, load on click', $ptProActive ? 'Yes, in your PRO' : 'Pricing Table PRO', 'Data Tables Pro'],
-  ['New features', 'Maintenance only', 'Active development'],
+  [__('Visual builder with undo, previews for every device and Edit HTML / CSS', 'pricing-table-by-supsystic'), $yes, $yes],
+  [__('Tables, plans and rows', 'pricing-table-by-supsystic'), __('Unlimited', 'pricing-table-by-supsystic'), __('Unlimited', 'pricing-table-by-supsystic')],
+  [__('Templates', 'pricing-table-by-supsystic'), '7', '50+'],
+  [__('Featured plan, badges, prices with the old price, ratings, tooltips, merged cells', 'pricing-table-by-supsystic'), $yes, $yes],
+  [__('Phone layouts: stack, swipe, labels or tabs', 'pricing-table-by-supsystic'), $yes, $yes],
+  [__('Gutenberg block, Elementor widget and shortcode', 'pricing-table-by-supsystic'), $yes, $yes],
+  [__('Monthly / yearly switch', 'pricing-table-by-supsystic'), __('Two options in the look of the template, "Save %" badge', 'pricing-table-by-supsystic'), __('Any number of options, buttons, radio or a list, styled your way', 'pricing-table-by-supsystic')],
+  [__('Payment buttons', 'pricing-table-by-supsystic'), 'WooCommerce', 'WooCommerce, PayPal, Stripe (Link), Paddle, Gumroad, Mollie'],
+  [__('Countdowns and plans shown between two dates', 'pricing-table-by-supsystic'), $no, $yes],
+  [__('Usage slider and live WooCommerce prices', 'pricing-table-by-supsystic'), $no, $yes],
+  [__('Plans for logged-in visitors, guests or visitors with a link', 'pricing-table-by-supsystic'), $no, $yes],
+  [__('Sticky header, groups of rows, entrance animations, progress bars and circles', 'pricing-table-by-supsystic'), $no, $yes],
+  [__('Views and clicks of every plan', 'pricing-table-by-supsystic'), $no, $yes],
+  [__('Your own templates, load on click, access for other roles', 'pricing-table-by-supsystic'), $no, $yes],
 ];
 ?>
 <div id="pts-compare" class="pts-offer">
 	<div class="pts-offer-head">
-		<span class="pts-offer-label">Pricing Table or Data Tables</span>
-		<h2>Your pricing tables, <em>plus everything Data Tables does.</em></h2>
-		<p>Pricing Table keeps working as the classic plugin. Data Tables is where pricing tables get new features: a drag-and-drop builder, themes and previews for every device.</p>
+		<span class="pts-offer-label"><?php esc_html_e('Pricing Tables Free vs PRO', 'pricing-table-by-supsystic'); ?></span>
+		<h2><?php echo wp_kses_post(__('Free builds the table. <em>PRO helps it sell.</em>', 'pricing-table-by-supsystic')); ?></h2>
+		<p><?php esc_html_e('Free has no limits on tables, plans or rows. PRO adds the templates and the tools of a pricing page that sells, in the same builder.', 'pricing-table-by-supsystic'); ?></p>
 	</div>
-	<div class="pts-cmp" role="table" aria-label="Pricing Table or Data Tables">
+	<div class="pts-cmp" role="table" aria-label="<?php esc_attr_e('Pricing Tables Free vs PRO', 'pricing-table-by-supsystic'); ?>">
 		<div class="pts-cmp-row is-head" role="row">
 			<span role="columnheader"></span>
-			<span role="columnheader"><?php echo $ptProActive ? 'Pricing Table PRO' : 'Pricing Table'; ?> <small>classic</small></span>
-			<span role="columnheader" class="is-dt">Data Tables <small>free on WordPress.org</small></span>
+			<span role="columnheader">Pricing Tables <small><?php echo $soft(esc_html__('free on WordPress.org', 'pricing-table-by-supsystic')); ?></small></span>
+			<span role="columnheader" class="is-dt">Pricing Tables PRO <small><?php esc_html_e('everything in Free, and more', 'pricing-table-by-supsystic'); ?></small></span>
 		</div>
 		<?php foreach ($compare as $row) { ?>
 			<div class="pts-cmp-row" role="row">
 				<span role="rowheader"><?php echo esc_html($row[0]); ?></span>
-				<span role="cell"><?php echo strpos($row[1], '<i') === 0 ? $row[1] : esc_html($row[1]); ?></span>
-				<span role="cell" class="is-dt"><?php echo strpos($row[2], '<i') === 0 ? $row[2] : esc_html($row[2]); ?></span>
+				<span role="cell"><?php echo strpos($row[1], '<i') === 0 ? $row[1] : $soft(esc_html($row[1])); ?></span>
+				<span role="cell" class="is-dt"><?php echo strpos($row[2], '<i') === 0 ? $row[2] : $soft(esc_html($row[2])); ?></span>
 			</div>
 		<?php } ?>
 	</div>
 	<div class="pts-offer-move">
-		<?php echo $upsell->getDtButton(); ?>
-		<span>Your tables are copied to Data Tables with their look; the originals stay here.</span>
-	</div>
-
-	<div class="pts-offer-head is-second">
-		<span class="pts-offer-label">Data Tables Free vs Data Tables Pro</span>
-		<h2>A free pricing table plugin. <em>Pro when you need more.</em></h2>
-		<p>Data Tables Free has no limits on tables, plans or blocks. Data Tables Pro adds the themes and tools that help a pricing page sell.</p>
-	</div>
-	<div class="pts-offer-grid">
-		<div class="pts-offer-card">
-			<div class="pts-offer-card-head"><b>Data Tables Free</b><span>$0 · on WordPress.org</span></div>
-			<ul class="pts-offer-checks">
-				<li>Unlimited pricing tables, plans and features</li>
-				<li>Drag-and-drop builder with all 13 blocks</li>
-				<li>3 themes: Classic, Minimal and Warm</li>
-				<li>Badges, sale prices, buttons and countdowns</li>
-				<li>Desktop, tablet and mobile preview</li>
-				<li>780+ icons and 700+ Google Fonts</li>
-				<li>HTML and CSS panels, clone, JSON export</li>
-				<li>Gutenberg block, Elementor widget, shortcode</li>
-			</ul>
-			<?php echo $upsell->getDtButton('is-light'); ?>
-		</div>
-		<div class="pts-offer-card is-pro">
-			<div class="pts-offer-card-head"><b>Data Tables Pro</b>
-					<?php if ($coupon) { ?>
-						<span>from <s>$49</s> <?php echo esc_html($withDiscount('$49')); ?>/year · or <s>$129</s> <?php echo esc_html($withDiscount('$129')); ?> lifetime</span>
-						<em class="pts-offer-deal"><?php echo esc_html($deal); ?></em>
-					<?php } else { ?>
-						<span>from $49/year · or $129 lifetime</span>
-					<?php } ?>
-				</div>
-			<p class="pts-offer-plus">Everything in Free, plus:</p>
-			<ul class="pts-offer-checks">
-				<li>100+ premium themes for every niche and season</li>
-				<li>Monthly / yearly switch with your own periods</li>
-				<li>Scheduled plans with show-from and show-until dates</li>
-				<li>Load the table on click</li>
-				<li>All Data Tables Pro: import, export, charts, smart filters, WooCommerce extras</li>
-				<li>Premium support and updates</li>
-			</ul>
-			<a class="pts-offer-btn" href="#pts-prices">View license options <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
-		</div>
-	</div>
-
-	<div id="pts-prices" class="pts-prices" data-pts-prices>
-		<div class="pts-offer-head is-second">
-			<span class="pts-offer-label">Data Tables Pro licenses</span>
-			<h2>Choose your license and get started</h2>
-			<p>Every license unlocks all of Data Tables Pro, premium pricing themes included. Licenses differ only in the number of sites.</p>
-		</div>
-		<?php if ($coupon) { ?>
-			<?php echo $upsell->getDtCoupon('pts-prices-coupon'); ?>
-		<?php } ?>
-		<?php
-		$pricingDir = framePts::_()->getModule('supsystic_promo')->getModDir() . 'pricing-component';
-		if (!function_exists('sup_pr_render_file')) {
-			require_once $pricingDir . '/sup-pricing.php';
-		}
-		// The shared Supsystic pricing component (Data Tables Pro with the code of the user, Pricing Table marked in the Bundle)
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the component escapes its values.
-		echo function_exists('sup_pr_render_file') ? sup_pr_render_file($pricingDir . '/configs/pt.json', ['tier' => 1, 'heading' => false, 'coupon' => (string) $coupon, 'badge' => $coupon ? sprintf('%d%% off with code %s', $discount, $coupon) : '']) : '';
-		?>
+		<a class="button button-primary button-hero pts-overview-upgrade-cta" href="<?php echo esc_url($proUrl); ?>" target="_blank" rel="noopener"><i class="fa fa-star"></i> <?php esc_html_e('Get Pricing Tables PRO', 'pricing-table-by-supsystic'); ?></a>
+		<span><?php esc_html_e('Your tables, settings and shortcodes stay as they are when you add PRO.', 'pricing-table-by-supsystic'); ?></span>
 	</div>
 </div>

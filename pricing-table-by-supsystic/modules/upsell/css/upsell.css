@@ -366,22 +366,22 @@ a.pts-pro-tag {
   gap: 4px;
   margin-left: 6px;
   padding: 1px 8px;
-  border: 1px solid rgba(14, 138, 147, 0.35);
+  border: 0;
   border-radius: 999px;
-  background: #e6f6f7;
-  color: #0b6e75 !important;
+  /* the PRO mark in the Supsystic look (as in Data Tables and Photo Gallery): navy, cyan letters */
+  background: linear-gradient(145deg, #26384c 0%, #1d2b3c 100%);
+  color: #7ff8ef !important;
   font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   line-height: 16px;
   text-decoration: none;
   vertical-align: middle;
 }
 .supsystic-plugin a.pts-pro-tag:hover,
 a.pts-pro-tag:hover {
-  border-color: #0e8a93;
-  background: #0e8a93;
-  color: #fff !important;
+  background: linear-gradient(145deg, #314861 0%, #26384c 100%);
+  color: #ffffff !important;
 }
 .pts-pro-tag .fa {
   color: inherit !important;
@@ -890,58 +890,6 @@ a.pts-pro-tag:hover {
   }
 }
 
-/* ---------- Data Tables in the windows: the button of the head, "In Data Tables" and the coupon ---------- */
-.pts-up-head a.pts-dt-btn {
-  flex: 0 1 auto;
-  max-width: 300px;
-  height: auto;
-  min-height: 42px;
-  padding: 9px 18px;
-  white-space: normal;
-}
-.pts-up-dt {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin: 12px 24px 0;
-  padding: 12px 14px;
-  border: 1px solid #d7ecee;
-  border-radius: 12px;
-  background: #f6fbfc;
-}
-.pts-up-dt-icon {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: #26384c;
-  color: #7ff8ef;
-  font-size: 14px;
-}
-.pts-up-dt-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.pts-up-dt-text b {
-  color: #13202e;
-  font-size: 13px;
-}
-.pts-up-dt-text span {
-  color: #3b4b5c;
-  font-size: 12.5px;
-  line-height: 1.5;
-}
-.pts-up .pts-up-coupon {
-  margin: 10px 24px 0;
-  padding: 10px 12px;
-  font-size: 12.5px;
-}
-
 /* ---------- The PRO card of the table editor (free version) ---------- */
 .supsystic-plugin .pts-ed .pts-ed-card.pts-up-card {
   overflow: hidden;
@@ -1019,11 +967,6 @@ a.pts-pro-tag:hover {
 .pts-up-card-foot {
   padding: 0 18px 16px;
 }
-.pts-up-card-foot a.pts-dt-btn {
-  width: 100%;
-  min-height: 40px;
-  white-space: normal;
-}
 @media (max-width: 480px) {
   .pts-up-stage {
     padding: 12px;
@@ -1034,7 +977,7 @@ a.pts-pro-tag:hover {
   .pts-up-col {
     width: 82px;
   }
-  .pts-up-head a.pts-dt-btn {
+  .pts-up-head a.pts-up-cta {
     max-width: none;
     width: 100%;
   }

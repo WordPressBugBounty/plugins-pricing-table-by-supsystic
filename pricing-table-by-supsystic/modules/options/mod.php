@@ -41,7 +41,7 @@ class optionsPts extends modulePts
   public function addAdminTab($tabs)
   {
     $tabs['settings'] = [
-      'label' => __('Settings', PTS_LANG_CODE),
+      'label' => __('Settings', 'pricing-table-by-supsystic'),
       'callback' => [$this, 'getSettingsTabContent'],
       'fa_icon' => 'fa-gear',
       'sort_order' => 30,
@@ -121,21 +121,29 @@ class optionsPts extends modulePts
       $uploadsDir = wp_upload_dir(null, false);
       $this->_options = dispatcherPts::applyFilters('optionsDefine', [
         'general' => [
-          'label' => __('General', PTS_LANG_CODE),
+          'label' => __('General', 'pricing-table-by-supsystic'),
           'opts' => [
             'access_roles' => [
-              'label' => __('User with such role can use plugin', PTS_LANG_CODE),
-              'desc' => __('User with the next roles will have access to the whole plugin from admin area.', PTS_LANG_CODE),
+              'label' => __('User with such role can use plugin', 'pricing-table-by-supsystic'),
+              'desc' => __('User with the next roles will have access to the whole plugin from admin area.', 'pricing-table-by-supsystic'),
               'def' => 'administrator',
               'html' => 'selectlist',
               'options' => [$this, 'getAvailableUserRolesSelect'],
               'pro' => '',
             ],
             'disable_autosave' => [
-              'label' => __('Disable autosave in Pricing Table', PTS_LANG_CODE),
-              'desc' => __('By default our plugin will make autosave of all your changes that you do in Pricing Table edit screen, but you can disable this feature here. Just don\'t forget to save your Pricing Table each time you make any changes in it.', PTS_LANG_CODE),
+              'label' => __('Disable autosave in Pricing Tables', 'pricing-table-by-supsystic'),
+              'desc' => __('By default our plugin will make autosave of all your changes that you do in Pricing Tables edit screen, but you can disable this feature here. Just don\'t forget to save your table each time you make any changes in it.', 'pricing-table-by-supsystic'),
               'def' => '1',
               'html' => 'checkboxHiddenVal',
+            ],
+            // Settings › Language (classes/i18n.php): '' = Default, en_US or one of the plugin's languages
+            'plugin_language' => [
+              'label' => __('Plugin language', 'pricing-table-by-supsystic'),
+              'desc' => __('Default: the admin in the language of your WordPress profile, the site in the language of the site. A language chosen here is used everywhere: admin, builder and site. The texts you write stay as they are.', 'pricing-table-by-supsystic'),
+              'def' => '',
+              'html' => 'selectbox',
+              'options' => ['i18nPts', 'choices'],
             ],
           ],
         ],

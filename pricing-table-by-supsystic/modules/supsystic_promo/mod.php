@@ -17,29 +17,13 @@ class supsystic_promoPts extends modulePts
     $this->registerDeactivationDialog();
     dispatcherPts::addFilter('mainAdminTabs', [$this, 'addAdminTab']);
     dispatcherPts::addFilter('showTplsList', [$this, 'checkProTpls']);
-    // Since 1.13.0 the move to Data Tables is offered by the bar on top of every page (module upsell); the popup
-    // "Your Pricing Table has a bigger brother" of 1.12 is gone
-  }
-  public function getDataTablesLink($params = '')
-  {
-    $link = 'https://supsystic.com/plugins/wordpress-data-table-plugin/';
-    if (!empty($params)) {
-      $link .= (strpos($link, '?') !== false ? '&' : '?') . $params;
-    }
-    return $link;
-  }
-  public function getDataTablesBuyLink($pid, $couponCode, $utmParams = '')
-  {
-    $link = 'https://supsystic.com/?mod=user&addQty=1&goto=checkout&lang=en&action=addToCart&pid=' . $pid . '&coupon=' . rawurlencode($couponCode);
-    if (!empty($utmParams)) {
-      $link .= '&' . $utmParams;
-    }
-    return $link;
+    // Pricing Tables is sold on its own (2026-12-25): no offer of Data Tables anywhere; the popup "Your Pricing Tables has
+    // a bigger brother" of 1.12 and the banner of 1.13–1.14.2 are gone
   }
   public function addAdminTab($tabs)
   {
     $tabs['overview'] = [
-      'label' => __('Overview', PTS_LANG_CODE),
+      'label' => __('Overview', 'pricing-table-by-supsystic'),
       'callback' => [$this, 'getOverviewTabContent'],
       'fa_icon' => 'fa-info',
       'sort_order' => 5,
@@ -73,7 +57,7 @@ class supsystic_promoPts extends modulePts
   private function _getWelcomMessageMenuData($option, $modifySlug = true)
   {
     return array_merge($option, [
-      'page_title' => __('Welcome to Supsystic', PTS_LANG_CODE),
+      'page_title' => __('Welcome to Supsystic', 'pricing-table-by-supsystic'),
       'menu_slug' => $modifySlug ? $this->_getNewAdminMenuSlug($option['menu_slug']) : $option['menu_slug'],
       'function' => [$this, 'showWelcomePage'],
     ]);
@@ -292,6 +276,10 @@ class supsystic_promoPts extends modulePts
           'label' => 'Ancer',
           'img' => 'ancer.jpg',
         ],
+        [
+          'label' => 'Vega',
+          'img' => 'vega.jpg',
+        ],
       ];
       foreach ($promoList as $i => $t) {
         $promoList[$i]['img_url'] = $imgsPath . $promoList[$i]['img'];
@@ -320,12 +308,12 @@ class supsystic_promoPts extends modulePts
     require_once __DIR__ . '/deactivation-v1/deactivation.php';
     Supsystic_Deactivation_V1::register([
       'slug' => 'pricing-table-by-supsystic',
-      'name' => 'Pricing Table',
+      'name' => 'Pricing Tables',
       'file' => dirname(__DIR__, 2) . '/pts.php',
       'tables' => ['pts_modules', 'pts_tables'],
       'pro' => [
         'slug' => 'price-table-supsystic-pro',
-        'name' => 'Pricing Table PRO',
+        'name' => 'Pricing Tables PRO',
         'email' => function () {
           $license = class_exists('framePts') ? framePts::_()->getModule('license') : null;
           return $license ? (string) $license->getModel()->getEmail() : '';

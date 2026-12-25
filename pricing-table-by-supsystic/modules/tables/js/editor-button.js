@@ -1,5 +1,5 @@
 /**
- * Classic editor (wp_editor / TinyMCE) toolbar button "Insert a Pricing Table (Classic)": opens a dialog with the
+ * Classic editor (wp_editor / TinyMCE) toolbar button "Insert a table from Pricing Tables": opens a dialog with the
  * user's Classic pricing tables and inserts the picked table's shortcode at the cursor. One button of the shared
  * Supsystic group (plugins/.claude/fix/shared/classic-editor-buttons.md). The tables, the shortcode name and the texts
  * come in the TinyMCE settings (supsystic_classic_pricing), so the button needs no request and nothing loads outside

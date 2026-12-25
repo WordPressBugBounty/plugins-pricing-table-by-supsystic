@@ -147,7 +147,7 @@ jQuery(document).ready(function () {
   jQuery('#' + tblId).on('click', '.pts-act-delete', function () {
     var id = jQuery(this).attr('data-id'),
       label = jQuery(this).attr('data-label');
-    if (confirm(toeLangPts('Are you sure want to remove "' + label + '" Table?'))) {
+    if (confirm(toeLangPts('Delete the table "%s"? This cannot be undone.').replace('%s', label))) {
       jQuery.sendFormPts({
         btn: this,
         data: { mod: 'tables', action: 'removeGroup', pts_nonce: PTS_NONCE['pts_nonce'], listIds: [id] },
@@ -173,7 +173,7 @@ jQuery(document).ready(function () {
       var labelCellData = ptsGetGridColDataById(listIds[0], 'label', 'ptsPagesTbl');
       popupLabel = jQuery(labelCellData).text();
     }
-    var confirmMsg = listIds.length > 1 ? toeLangPts('Are you sur want to remove ' + listIds.length + ' Tables?') : toeLangPts('Are you sure want to remove "' + popupLabel + '" Table?');
+    var confirmMsg = listIds.length > 1 ? toeLangPts('Delete %d tables? This cannot be undone.').replace('%d', listIds.length) : toeLangPts('Delete the table "%s"? This cannot be undone.').replace('%s', popupLabel);
     if (confirm(confirmMsg)) {
       jQuery.sendFormPts({
         btn: this,

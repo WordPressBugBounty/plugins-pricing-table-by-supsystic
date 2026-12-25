@@ -109,7 +109,7 @@
 var ptsAdminFormChanged = [];
 window.onbeforeunload = function () {
   // If there are at lease one unsaved form - show message for confirnation for page leave
-  if (ptsAdminFormChanged.length) return 'Some changes were not-saved. Are you sure you want to leave?';
+  if (ptsAdminFormChanged.length) return toeLangPts('Some changes were not-saved. Are you sure you want to leave?');
 };
 jQuery(document).ready(function () {
   ptsInitMainPromoPopup();

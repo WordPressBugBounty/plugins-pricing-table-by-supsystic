@@ -139,7 +139,7 @@ function ptsInitCreateTableDialog() {
 }
 function ptsTableRemoveRow(id, link) {
   var tblId = jQuery(link).parents('table.ui-jqgrid-btable:first').attr('id');
-  if (confirm(toeLangPts('Are you sure want to remove "' + ptsGetGridColDataById(id, 'label', tblId) + '" Table?'))) {
+  if (confirm(toeLangPts('Delete the table "%s"? This cannot be undone.').replace('%s', ptsGetGridColDataById(id, 'label', tblId)))) {
     jQuery.sendFormPts({
       btn: link,
       data: { mod: 'tables', action: 'remove', pts_nonce: PTS_NONCE['pts_nonce'], id: id },

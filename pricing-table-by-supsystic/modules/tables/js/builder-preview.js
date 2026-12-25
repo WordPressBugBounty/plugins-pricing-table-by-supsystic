@@ -1,5 +1,5 @@
 /**
- * Classic Pricing Table previews in the page builders (Gutenberg canvas, Elementor preview): window.ptsBuilderPreview.
+ * Pricing Tables previews in the page builders (Gutenberg canvas, Elementor preview): window.ptsBuilderPreview.
  *
  * - loadAssets(doc, html): adds the <link>/<style>/<script> tags of the preview REST route to that document, in order,
  *   once. A file already there is skipped; an inline script (localized data) runs when its text is new.
@@ -25,6 +25,9 @@
 
   function loadAssets(doc, html) {
     var win = doc.defaultView;
+    // A page builder's preview, not the page: PRO counts no views or clicks here and waits for initTable() to start
+    // the effects of a table (frontend.pro.tables.js)
+    win.ptsPreviewMode = true;
     doc.__ptsInline = doc.__ptsInline || {};
     doc.__ptsQueue = (doc.__ptsQueue || Promise.resolve()).then(function () {
       return new Promise(function (resolve) {
@@ -145,6 +148,14 @@
     if (typeof win.ptsProInitToggles === 'function') {
       win.ptsProInitToggles($block[0]);
     }
+    // The PRO effects of the builder (entrance animation, sticky headers, groups of rows, usage slider) and the
+    // countdowns: PRO starts them for the tables that are there when it loads, the previews add theirs later
+    if (typeof win.ptsProInitEffects === 'function') {
+      win.ptsProInitEffects($block[0]);
+    }
+    if (typeof win.ptsProInitCountdowns === 'function') {
+      win.ptsProInitCountdowns();
+    }
     win.setTimeout(function () {
       $('body', doc).trigger('resize');
       $(win).trigger('resize');
@@ -152,5 +163,5 @@
     return true;
   }
 
-  window.ptsBuilderPreview = { version: 2, loadAssets: loadAssets, initTable: initTable };
+  window.ptsBuilderPreview = { version: 3, loadAssets: loadAssets, initTable: initTable };
 })(window);

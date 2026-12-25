@@ -64,7 +64,7 @@ class optionsModelPts extends modelPts
       $this->_updateOptsInDb();
       return true;
     } else {
-      $this->pushError(__('Empty data to save option', PTS_LANG_CODE));
+      $this->pushError(__('Empty data to save option', 'pricing-table-by-supsystic'));
     }
     return false;
   }

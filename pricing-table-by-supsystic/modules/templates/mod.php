@@ -131,6 +131,26 @@ class templatesPts extends modulePts
     ];
     if (is_admin()) {
       $jsData['isPro'] = framePts::_()->getModule('supsystic_promo')->isPro();
+      // The texts of the admin scripts, read by toeLangPts('English text') (js/core.js)
+      $jsData['siteLang'] = [
+        'ID' => __('ID', 'pricing-table-by-supsystic'),
+        'Label' => __('Label', 'pricing-table-by-supsystic'),
+        'Date Created' => __('Date Created', 'pricing-table-by-supsystic'),
+        'Shortcode' => __('Shortcode', 'pricing-table-by-supsystic'),
+        'Actions' => __('Actions', 'pricing-table-by-supsystic'),
+        'Current Table' => __('Current Table', 'pricing-table-by-supsystic'),
+        'You have no Tables for now.' => __('You have no Tables for now.', 'pricing-table-by-supsystic'),
+        'Edit' => __('Edit', 'pricing-table-by-supsystic'),
+        'Copy shortcode' => __('Copy shortcode', 'pricing-table-by-supsystic'),
+        'Delete' => __('Delete', 'pricing-table-by-supsystic'),
+        /* translators: %s: the name of the table */
+        'Delete the table "%s"? This cannot be undone.' => __('Delete the table "%s"? This cannot be undone.', 'pricing-table-by-supsystic'),
+        /* translators: %d: how many tables (always more than one) */
+        'Delete %d tables? This cannot be undone.' => __('Delete %d tables? This cannot be undone.', 'pricing-table-by-supsystic'),
+        'This is same template that was used for Table before' => __('This is same template that was used for Table before', 'pricing-table-by-supsystic'),
+        'Some changes were not-saved. Are you sure you want to leave?' => __('Some changes were not-saved. Are you sure you want to leave?', 'pricing-table-by-supsystic'),
+        'Really small warning :)' => __('Error', 'pricing-table-by-supsystic'),
+      ];
     }
     $jsData = dispatcherPts::applyFilters('jsInitVariables', $jsData);
     framePts::_()->addJSVar('corePts', 'PTS_DATA', $jsData);
@@ -185,14 +205,9 @@ class templatesPts extends modulePts
       $loaded = true;
     }
   }
+  /** @deprecated 1.15.0 TinyMCE went with the old editor */
   public function loadTinyMce()
   {
-    static $loaded = false;
-    if (!$loaded) {
-      framePts::_()->addScript('pts.tinymce', PTS_JS_PATH . 'tinymce/tinymce.min.js');
-      framePts::_()->addScript('pts.jquery.tinymce', PTS_JS_PATH . 'tinymce/jquery.tinymce.min.js');
-      $loaded = true;
-    }
   }
   public function loadCustomColorpicker()
   {

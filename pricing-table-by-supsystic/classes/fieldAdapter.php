@@ -97,21 +97,21 @@ class fieldAdapterPts
       }
     }
     return '<div>' .
-      __('Apply To', PTS_LANG_CODE) .
+      __('Apply To', 'pricing-table-by-supsystic') .
       '
             <div id="tax_address">
                 <b>' .
-      __('Address', PTS_LANG_CODE) .
+      __('Address', 'pricing-table-by-supsystic') .
       '</b><br />
                 ' .
-      __('Destination', PTS_LANG_CODE) .
+      __('Destination', 'pricing-table-by-supsystic') .
       ':' .
       htmlPts::checkboxlist('params[dest]', [
         'optionsPts' => $listOfDest,
       ]) .
       '<br />
                 ' .
-      __('Country', PTS_LANG_CODE) .
+      __('Country', 'pricing-table-by-supsystic') .
       ':' .
       htmlPts::countryList('params[country]', [
         'notSelected' => true,
@@ -121,35 +121,35 @@ class fieldAdapterPts
             </div>
             <div id="tax_category">
                 <b>' .
-      __('Categories', PTS_LANG_CODE) .
+      __('Categories', 'pricing-table-by-supsystic') .
       '</b><br />
                 ' .
       (empty($cOptions)
-        ? __('You have no categories', PTS_LANG_CODE)
+        ? __('You have no categories', 'pricing-table-by-supsystic')
         : htmlPts::checkboxlist('params[categories][]', [
           'optionsPts' => $cOptions,
         ])) .
       '<br />
                     <b>' .
-      __('Brands', PTS_LANG_CODE) .
+      __('Brands', 'pricing-table-by-supsystic') .
       '</b><br />
                 ' .
       (empty($bOptions)
-        ? __('You have no brands', PTS_LANG_CODE)
+        ? __('You have no brands', 'pricing-table-by-supsystic')
         : htmlPts::checkboxlist('params[brands][]', [
           'optionsPts' => $bOptions,
         ])) .
       '<br />
             </div>
             <div>' .
-      __('Tax Rate', PTS_LANG_CODE) .
+      __('Tax Rate', 'pricing-table-by-supsystic') .
       ': ' .
       htmlPts::text('params[rate]', [
         'value' => $field->value['rate'],
       ]) .
       '</div>
             <div>' .
-      __('Absolute', PTS_LANG_CODE) .
+      __('Absolute', 'pricing-table-by-supsystic') .
       ': ' .
       htmlPts::checkbox('params[absolute]', [
         'checked' => $field->value['absolute'],
@@ -188,7 +188,7 @@ class fieldAdapterPts
         self::$countries = self::getCachedCountries();
       }
       if ($notSelected) {
-        $options[$notSelected][0] = is_bool($notSelected) ? __('Not selected', PTS_LANG_CODE) : __($notSelected);
+        $options[$notSelected][0] = is_bool($notSelected) ? __('Not selected', 'pricing-table-by-supsystic') : __($notSelected);
       }
       foreach (self::$countries as $c) {
         $options[$notSelected][$c['id']] = $c['name'];
@@ -205,7 +205,7 @@ class fieldAdapterPts
         self::$states = self::getCachedStates();
       }
       if ($notSelected) {
-        $notSelectedLabel = is_bool($notSelected) ? 'Not selected' : $notSelected;
+        $notSelectedLabel = is_bool($notSelected) ? __('Not selected', 'pricing-table-by-supsystic') : $notSelected;
         $options[$notSelected][0] = [
           'name' => __($notSelectedLabel),
           'country_id' => null,
@@ -243,12 +243,12 @@ class fieldAdapterPts
           ]) . '<br />';
       }
     } else {
-      $output .= __('class', PTS_LANG_CODE) . ':<br />';
+      $output .= __('class', 'pricing-table-by-supsystic') . ':<br />';
       $output .=
         htmlPts::text('params[attr][class]', [
           'value' => '',
         ]) . '<br />';
-      $output .= __('id', PTS_LANG_CODE) . ':<br />';
+      $output .= __('id', 'pricing-table-by-supsystic') . ':<br />';
       $output .=
         htmlPts::text('params[attr][id]', [
           'value' => '',

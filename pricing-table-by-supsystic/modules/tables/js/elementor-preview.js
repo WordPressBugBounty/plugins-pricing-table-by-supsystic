@@ -1,5 +1,5 @@
 /**
- * Elementor preview: starts each "Classic Pricing Table" widget's table like the page does. The widget prints its
+ * Elementor preview: starts each "Pricing Tables" widget's table like the page does. The widget prints its
  * table data next to the table in the editor (script.pts-builder-table). The plugin's front-end files come with the
  * widgets, from the preview REST route, once per table (a table may need more than the others, e.g. the nonce of the
  * PRO "toggle by header" mode; files already on the page are skipped), so a preview without a Classic pricing table
@@ -8,6 +8,8 @@
 (function (window, document) {
   'use strict';
   var config = window.ptsElementorPreviewData || {};
+  // The Elementor preview is not the page: PRO counts no views or clicks here (frontend.pro.tables.js)
+  window.ptsPreviewMode = true;
   var loaded = {};
 
   function ensureAssets(tableId) {

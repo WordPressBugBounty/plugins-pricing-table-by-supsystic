@@ -306,6 +306,10 @@ class utilsPts
   public static function deactivatePlugin()
   {
     global $wpdb;
+    // PRO up to 1.8.x cannot run without this plugin (its update check needs PTS_SITE_URL: the Plugins screen and
+    // WP-Cron stopped with a fatal error). It goes off with this plugin, after WordPress has saved the list of active
+    // plugins; PRO 1.9.0+ runs on its own and stays as it is.
+    add_action('shutdown', [__CLASS__, 'deactivateOldPro']);
     if (function_exists('is_multisite') && is_multisite()) {
       $blog_id = $wpdb->get_col("SELECT blog_id FROM {$wpdb->blogs}");
       foreach ($blog_id as $id) {
@@ -317,6 +321,39 @@ class utilsPts
       return;
     } else {
       installerPts::deactivate();
+    }
+  }
+  /** @internal shutdown of the request that turned this plugin off: see deactivatePlugin() */
+  public static function deactivateOldPro()
+  {
+    $f = 'price-table-supsystic-pro/price-table-supsystic-pro.php';
+    if (!defined('WP_PLUGIN_DIR') || !is_file(WP_PLUGIN_DIR . '/' . $f)) {
+      return;
+    }
+    if (!function_exists('is_plugin_active')) {
+      require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    }
+    $network = is_multisite() && is_plugin_active_for_network($f);
+    if (!$network && !is_plugin_active($f)) {
+      return;
+    }
+    $data = get_file_data(WP_PLUGIN_DIR . '/' . $f, ['v' => 'Version']);
+    if (empty($data['v']) || version_compare($data['v'], '1.9.0', '>=')) {
+      return;
+    }
+    // PRO's own deactivation (its modules off in pts_modules) finds PRO by the "plugin" request value: PRO's here
+    $had = array_key_exists('plugin', $_GET) ? $_GET['plugin'] : null;
+    $_GET['plugin'] = $f;
+    ob_start();
+    try {
+      deactivate_plugins($f, false, $network);
+    } finally {
+      ob_end_clean();
+      if ($had === null) {
+        unset($_GET['plugin']);
+      } else {
+        $_GET['plugin'] = $had;
+      }
     }
   }
   public static function isWritable($filename)

@@ -37,18 +37,24 @@
                 <div class="clear"></div>
             </div>
             <div class="supsystic-footer-wrapper">
-              <div class="supsystic-footer-add-review">Add your <a target="_blank" href="https://wordpress.org/support/plugin/pricing-table-by-supsystic/reviews/#new-post">★★★★★</a> on wordpress.org</div>
+              <div class="supsystic-footer-add-review"><?php
+              /* translators: %s: link to the reviews page */
+              printf(wp_kses_post(__('Add your <a target="_blank" href="%s">★★★★★</a> on wordpress.org', 'pricing-table-by-supsystic')), esc_url('https://wordpress.org/support/plugin/pricing-table-by-supsystic/reviews/#new-post'));
+              ?></div>
               <a href="https://supsystic.com/" target="_blank"><img src="<?php echo PTS_PLUGINS_URL . '/' . PTS_PLUG_NAME; ?>/modules/supsystic_promo/img/supsystic-logo-small.png"></a>
-              <div class="supsystic-footer-plugin-version">Pricing Table by Supsystic Version: <?php echo PTS_VERSION; ?></div>
+              <div class="supsystic-footer-plugin-version"><?php
+              /* translators: %s: plugin version */
+              printf(esc_html__('Pricing Tables by Supsystic Version: %s', 'pricing-table-by-supsystic'), esc_html(PTS_VERSION));
+              ?></div>
             </div>
         </section>
     </div>
 </div>
 <!--Option available in PRO version Wnd-->
-<div id="ptsOptInProWnd" style="display: none;" title="<?php _e('Improve Free version', PTS_LANG_CODE); ?>">
+<div id="ptsOptInProWnd" style="display: none;" title="<?php _e('Improve Free version', 'pricing-table-by-supsystic'); ?>">
 	<p>
 		<?php printf(
-    __('Please be advised that this option is available only in <a target="_blank" href="%s">PRO version</a>. You can <a target="_blank" href="%s" class="button">Get PRO</a> today and get this and other PRO option for your Pricing Tables!', PTS_LANG_CODE),
+    __('Please be advised that this option is available only in <a target="_blank" href="%s">PRO version</a>. You can <a target="_blank" href="%s" class="button">Get PRO</a> today and get this and other PRO option for your Pricing Tables!', 'pricing-table-by-supsystic'),
     $this->mainLink,
     $this->mainLink,
   ); ?>

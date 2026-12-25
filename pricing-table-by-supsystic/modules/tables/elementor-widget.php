@@ -1,6 +1,6 @@
 <?php
 /**
- * Elementor widget "Classic Pricing Table" (2026-11-21): one of the user's Classic pricing tables, picked in the panel,
+ * Elementor widget "Pricing Tables" (2026-11-21): one of the user's Classic pricing tables, picked in the panel,
  * shown by the plugin's own shortcode. In the editor the table starts like on the page (js/elementor-preview.js).
  * Registered by ptsBuilders.
  */
@@ -14,7 +14,7 @@ class ptsElementorClassicPricingWidget extends \Elementor\Widget_Base
   public function get_title()
   {
     // In the shared "Supsystic" panel category, so no "by Supsystic" (plugins/.claude/fix/shared/gutenberg-supsystic-category.md)
-    return __('Classic Pricing Table', PTS_LANG_CODE);
+    return __('Pricing Tables', 'pricing-table-by-supsystic');
   }
 
   public function get_icon()
@@ -30,21 +30,21 @@ class ptsElementorClassicPricingWidget extends \Elementor\Widget_Base
 
   public function get_keywords()
   {
-    return ['pricing table', 'pricing', 'price', 'classic', 'supsystic'];
+    return ['pricing table', 'pricing tables', 'price table', 'pricing', 'price', 'supsystic'];
   }
 
   protected function register_controls()
   {
     $this->start_controls_section('section_pts_table', [
-      'label' => __('Pricing table', PTS_LANG_CODE),
+      'label' => __('Pricing table', 'pricing-table-by-supsystic'),
     ]);
     $tables = ptsBuilders::getTableOptions();
-    $options = ['' => $tables ? __('— Select a table —', PTS_LANG_CODE) : __('No pricing tables yet', PTS_LANG_CODE)];
+    $options = ['' => $tables ? __('— Select a table —', 'pricing-table-by-supsystic') : __('No pricing tables yet', 'pricing-table-by-supsystic')];
     foreach ($tables as $id => $label) {
       $options[(string) $id] = $label;
     }
     $this->add_control('table_id', [
-      'label' => __('Select table', PTS_LANG_CODE),
+      'label' => __('Select table', 'pricing-table-by-supsystic'),
       'type' => \Elementor\Controls_Manager::SELECT,
       'options' => $options,
       'default' => '',
@@ -54,13 +54,13 @@ class ptsElementorClassicPricingWidget extends \Elementor\Widget_Base
     if (ptsBuilders::canManage()) {
       $this->add_control('pts_edit_link', [
         'type' => \Elementor\Controls_Manager::RAW_HTML,
-        'raw' => '<a class="pts-el-edit" href="' . esc_url(ptsBuilders::getCreateUrl()) . '" data-base="' . esc_url(ptsBuilders::getEditUrlBase()) . '" target="_blank" rel="noopener">' . esc_html__('Edit this table in Classic Pricing Table', PTS_LANG_CODE) . '</a>',
+        'raw' => '<a class="pts-el-edit" href="' . esc_url(ptsBuilders::getCreateUrl()) . '" data-base="' . esc_url(ptsBuilders::getEditUrlBase()) . '" target="_blank" rel="noopener">' . esc_html__('Edit this table in Pricing Tables', 'pricing-table-by-supsystic') . '</a>',
         'content_classes' => 'elementor-descriptor',
         'condition' => ['table_id!' => ''],
       ]);
       $this->add_control('pts_create_link', [
         'type' => \Elementor\Controls_Manager::RAW_HTML,
-        'raw' => '<a href="' . esc_url(ptsBuilders::getCreateUrl()) . '" target="_blank" rel="noopener">' . esc_html__('Create a table in Classic Pricing Table', PTS_LANG_CODE) . '</a>',
+        'raw' => '<a href="' . esc_url(ptsBuilders::getCreateUrl()) . '" target="_blank" rel="noopener">' . esc_html__('Create a table in Pricing Tables', 'pricing-table-by-supsystic') . '</a>',
         'content_classes' => 'elementor-descriptor',
       ]);
     }
@@ -75,7 +75,7 @@ class ptsElementorClassicPricingWidget extends \Elementor\Widget_Base
     $inEditor = ($elementor->editor && $elementor->editor->is_edit_mode()) || ($elementor->preview && $elementor->preview->is_preview_mode());
     if (!$tableId) {
       if ($inEditor) {
-        echo '<div class="elementor-alert elementor-alert-info">' . esc_html__('Select a Classic pricing table to show it here.', PTS_LANG_CODE) . '</div>';
+        echo '<div class="elementor-alert elementor-alert-info">' . esc_html__('Select a pricing table to show it here.', 'pricing-table-by-supsystic') . '</div>';
       }
       return;
     }

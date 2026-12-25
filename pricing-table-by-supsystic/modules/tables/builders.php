@@ -1,7 +1,7 @@
 <?php
 /**
- * Classic Pricing Table in the page builders (2026-11-21): the Gutenberg block and the Elementor widget, both
- * "Classic Pricing Table" in the shared "Supsystic" category with the Supsystic icon
+ * Pricing Tables in the page builders (2026-11-21): the Gutenberg block and the Elementor widget, both
+ * "Pricing Tables" in the shared "Supsystic" category with the Supsystic icon
  * (plugins/.claude/fix/shared/gutenberg-supsystic-category.md, builder-blocks-branding.md).
  *
  * - The published page always gets the table from the plugin's own shortcode, so it looks and works exactly like the
@@ -20,7 +20,7 @@ class ptsBuilders
   const ELEMENTOR_WIDGET = 'supsystic_classic_pricing_table';
   const WP_WIDGET = 'pts_pricing_table';
   const REST_NAMESPACE = 'pricing-table-by-supsystic/v1';
-  const ASSETS_VERSION = '-builders-3';
+  const ASSETS_VERSION = '-builders-4';
 
   /** @var tablesPts */
   private $module;
@@ -67,7 +67,7 @@ class ptsBuilders
     $options = [];
     foreach ((array) $rows as $row) {
       $label = trim(wp_strip_all_tags(html_entity_decode((string) $row['label'], ENT_QUOTES, 'UTF-8')));
-      $options[(int) $row['id']] = sprintf('%s (ID: %d)', $label !== '' ? $label : sprintf(__('Table #%d', PTS_LANG_CODE), (int) $row['id']), (int) $row['id']);
+      $options[(int) $row['id']] = sprintf('%s (ID: %d)', $label !== '' ? $label : sprintf(__('Table #%d', 'pricing-table-by-supsystic'), (int) $row['id']), (int) $row['id']);
     }
     return $options;
   }
@@ -135,7 +135,7 @@ class ptsBuilders
 
   public function registerBlock()
   {
-    if (!function_exists('register_block_type')) {
+    if (!function_exists('register_block_type') || !is_file(__DIR__ . '/block/block.json')) {
       return;
     }
     $this->registerPreviewScript();
@@ -146,17 +146,10 @@ class ptsBuilders
       PTS_VERSION . self::ASSETS_VERSION,
       true
     );
-    register_block_type(self::BLOCK_NAME, [
-      'api_version' => 3,
-      'title' => __('Classic Pricing Table', PTS_LANG_CODE),
-      'description' => __('Insert one of your Classic pricing tables, shown here as on the page.', PTS_LANG_CODE),
-      'category' => 'supsystic',
-      'keywords' => [__('pricing table', PTS_LANG_CODE), __('pricing', PTS_LANG_CODE), __('classic', PTS_LANG_CODE), 'supsystic'],
-      'attributes' => [
-        'tableId' => ['type' => 'string', 'default' => ''],
-      ],
-      'supports' => ['html' => false],
-      'editor_script' => self::BLOCK_SCRIPT,
+    // block.json (1.15.0): the same name, attributes and texts as the array before it; WordPress.org lists the block
+    // under "Blocks" only from a block.json. WordPress translates its title, description and keywords (contexts
+    // "block title", "block description", "block keyword"); the editor shows the texts of block.js (below).
+    register_block_type(__DIR__ . '/block', [
       'render_callback' => [$this, 'renderBlock'],
     ]);
   }
@@ -198,19 +191,19 @@ class ptsBuilders
       'editUrl' => $canManage ? self::getEditUrlBase() : '',
       'createUrl' => $canManage ? self::getCreateUrl() : '',
       'i18n' => [
-        'title' => __('Classic Pricing Table', PTS_LANG_CODE),
-        'description' => __('Insert one of your Classic pricing tables, shown here as on the page.', PTS_LANG_CODE),
-        'panel' => __('Pricing table', PTS_LANG_CODE),
-        'select' => __('Select table', PTS_LANG_CODE),
-        'choose' => __('— Select a table —', PTS_LANG_CODE),
-        'none' => __('No pricing tables yet', PTS_LANG_CODE),
-        'pick' => __('Pick a pricing table to show it here as on the page.', PTS_LANG_CODE),
-        'empty' => __('No pricing tables yet. Create one in Classic Pricing Table, then pick it here.', PTS_LANG_CODE),
+        'title' => __('Pricing Tables', 'pricing-table-by-supsystic'),
+        'description' => __('Insert one of your pricing tables, shown here as on the page.', 'pricing-table-by-supsystic'),
+        'panel' => __('Pricing table', 'pricing-table-by-supsystic'),
+        'select' => __('Select table', 'pricing-table-by-supsystic'),
+        'choose' => __('— Select a table —', 'pricing-table-by-supsystic'),
+        'none' => __('No pricing tables yet', 'pricing-table-by-supsystic'),
+        'pick' => __('Pick a pricing table to show it here as on the page.', 'pricing-table-by-supsystic'),
+        'empty' => __('No pricing tables yet. Create one in Pricing Tables, then pick it here.', 'pricing-table-by-supsystic'),
         /* translators: %s: the table picked in the block */
-        'selected' => __('Selected: %s. It appears on the published page.', PTS_LANG_CODE),
-        'error' => __('The preview of this table could not be loaded. It still appears on the published page.', PTS_LANG_CODE),
-        'edit' => __('Edit this table in Classic Pricing Table', PTS_LANG_CODE),
-        'create' => __('Create a table in Classic Pricing Table', PTS_LANG_CODE),
+        'selected' => __('Selected: %s. It appears on the published page.', 'pricing-table-by-supsystic'),
+        'error' => __('The preview of this table could not be loaded. It still appears on the published page.', 'pricing-table-by-supsystic'),
+        'edit' => __('Edit this table in Pricing Tables', 'pricing-table-by-supsystic'),
+        'create' => __('Create a table in Pricing Tables', 'pricing-table-by-supsystic'),
       ],
     ]) . ';', 'before');
   }
@@ -355,7 +348,7 @@ class ptsBuilders
   }
 
   /**
-   * "Edit this table in Classic Pricing Table" in the widget panel opens the table picked in that panel.
+   * "Edit this table in Pricing Tables" in the widget panel opens the table picked in that panel.
    */
   public function addElementorEditorScript()
   {

@@ -9,15 +9,21 @@ $isPro = framePts::_()->getModule('supsystic_promo')->isPro();
 $cardsDef = [
   'editor' => [
     'icon' => 'fa-pencil-square-o',
-    'title' => __('Table editor', PTS_LANG_CODE),
-    'text' => __('How the editor saves your changes.', PTS_LANG_CODE),
+    'title' => __('Table editor', 'pricing-table-by-supsystic'),
+    'text' => __('How the editor saves your changes.', 'pricing-table-by-supsystic'),
     'opts' => ['disable_autosave'],
   ],
   'access' => [
     'icon' => 'fa-users',
-    'title' => __('Access', PTS_LANG_CODE),
-    'text' => __('Who can work with the plugin.', PTS_LANG_CODE),
+    'title' => __('Access', 'pricing-table-by-supsystic'),
+    'text' => __('Who can work with the plugin.', 'pricing-table-by-supsystic'),
     'opts' => ['access_roles'],
+  ],
+  'language' => [
+    'icon' => 'fa-language',
+    'title' => __('Language', 'pricing-table-by-supsystic'),
+    'text' => __('The language of the plugin in the admin and on the site.', 'pricing-table-by-supsystic'),
+    'opts' => ['plugin_language'],
   ],
 ];
 $cards = [];
@@ -39,7 +45,7 @@ foreach ($this->options as $optCatKey => $optCatData) {
     if (!isset($cards[$cKey])) {
       $cards[$cKey] = isset($cardsDef[$cKey])
         ? $cardsDef[$cKey]
-        : ['icon' => 'fa-sliders', 'title' => isset($optCatData['label']) ? $optCatData['label'] : __('More', PTS_LANG_CODE), 'text' => ''];
+        : ['icon' => 'fa-sliders', 'title' => isset($optCatData['label']) ? $optCatData['label'] : __('More', 'pricing-table-by-supsystic'), 'text' => ''];
       $cards[$cKey]['rows'] = [];
     }
     $cards[$cKey]['rows'][$optKey] = $opt;
@@ -58,14 +64,14 @@ uksort($cards, function ($a, $b) use ($cardsDef) {
 <section class="pts-set-head">
 	<span class="pts-set-head-icon"><i class="fa fa-cogs" aria-hidden="true"></i></span>
 	<div class="pts-set-head-text">
-		<h2><?php _e('Settings', PTS_LANG_CODE); ?></h2>
-		<p><?php _e('These options apply to all your pricing tables.', PTS_LANG_CODE); ?></p>
+		<h2><?php _e('Settings', 'pricing-table-by-supsystic'); ?></h2>
+		<p><?php _e('These options apply to all your pricing tables.', 'pricing-table-by-supsystic'); ?></p>
 	</div>
 	<ul class="supsystic-bar-controls pts-set-actions">
 		<li title="<?php _e('Save all options'); ?>">
 			<button class="button button-primary" id="ptsSettingsSaveBtn" data-toolbar-button>
 				<i class="fa fa-fw fa-save"></i>
-				<?php _e('Save', PTS_LANG_CODE); ?>
+				<?php _e('Save', 'pricing-table-by-supsystic'); ?>
 			</button>
 		</li>
 	</ul>
@@ -86,7 +92,7 @@ uksort($cards, function ($a, $b) use ($cardsDef) {
 						</div>
 					</div>
 					<?php if ($cardLocked && $cKey === 'access' && $upsell) { ?>
-						<?php echo $upsell->getProNote('access', __('Access for other user roles is in Pricing Table PRO and in Data Tables Pro.', PTS_LANG_CODE)); ?>
+						<?php echo $upsell->getProNote('access', __('Access for other user roles is in Pricing Tables PRO.', 'pricing-table-by-supsystic')); ?>
 					<?php } ?>
 					<?php foreach ($card['rows'] as $optKey => $opt) { ?>
 						<?php
@@ -112,13 +118,13 @@ uksort($cards, function ($a, $b) use ($cardsDef) {
 								<?php if ($isProOpt && !$isPro && !$upsell) { ?>
 									<span class="ptsProOptMiniLabel">
 										<a href="<?php echo $opt['pro']; ?>" target="_blank">
-											<?php _e('PRO option', PTS_LANG_CODE); ?>
+											<?php _e('PRO option', 'pricing-table-by-supsystic'); ?>
 										</a>
 									</span>
 								<?php } ?>
-								<?php if (!empty($opt['changed_on'])) { ?>
+								<?php if (!empty($opt['changed_on']) && $optKey !== 'plugin_language') { ?>
 									<span class="description pts-set-changed">
-										<?php $opt['value'] ? printf(__('Turned On %s', PTS_LANG_CODE), datePts::_($opt['changed_on'])) : printf(__('Turned Off %s', PTS_LANG_CODE), datePts::_($opt['changed_on'])); ?>
+										<?php $opt['value'] ? printf(__('Turned On %s', 'pricing-table-by-supsystic'), datePts::_($opt['changed_on'])) : printf(__('Turned Off %s', 'pricing-table-by-supsystic'), datePts::_($opt['changed_on'])); ?>
 									</span>
 								<?php } ?>
 							</div>
@@ -140,9 +146,18 @@ uksort($cards, function ($a, $b) use ($cardsDef) {
 					<?php } ?>
 				</div>
 			<?php } ?>
+			<?php
+   // the copy of the tables made before the new builder: Restore and Delete (classes/backup.php)
+   // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by backupPts::card().
+   echo class_exists('backupPts') ? backupPts::card() : '';
+   ?>
 		</div>
 		<?php echo htmlPts::hidden('mod', ['value' => 'options']); ?>
 		<?php echo htmlPts::hidden('action', ['value' => 'saveGroup']); ?>
       <?php wp_nonce_field('pts_nonce', 'pts_nonce'); ?>
 	</form>
+	<?php
+ // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by backupPts::forms().
+ echo class_exists('backupPts') ? backupPts::forms() : '';
+ ?>
 </section>

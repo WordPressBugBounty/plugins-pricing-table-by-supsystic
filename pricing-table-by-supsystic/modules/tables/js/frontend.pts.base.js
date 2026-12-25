@@ -153,6 +153,11 @@ ptsBlockBase.prototype._setFont = function (fontFamily) {
   // If this is not standard font - it should be Google font, so - load it from Google Fonts server here
 
   if (toeInArrayPts(fontFamily, ptsBuildConst.standardFonts) === false) {
+    // Rows are measured again when the font has arrived: a late Google font left the rows uneven until the next resize
+    var self = this;
+    $fontLink.off('load.ptsFont').on('load.ptsFont', function () {
+      self._refreshAfterFont(fontFamily);
+    });
     $fontLink.attr({
       href: 'https://fonts.googleapis.com/css?family=' + encodeURIComponent(fontFamily),
       //,	'data-font-family': fontFamily
@@ -162,6 +167,23 @@ ptsBlockBase.prototype._setFont = function (fontFamily) {
     'font-family': fontFamily,
   });
   this.setParam('font_family', fontFamily);
+};
+ptsBlockBase.prototype._refreshAfterFont = function (fontFamily) {
+  var self = this,
+    run = function () {
+      if (!self._$ || !self._$.is(':visible') || typeof self._refreshCellsHeight !== 'function') {
+        return;
+      }
+      if (!_ptsIsEditMode() && typeof self._fixResponsive === 'function') {
+        self._fixResponsive();
+      }
+      self._refreshCellsHeight();
+    };
+  if (document.fonts && typeof document.fonts.load === 'function') {
+    document.fonts.load('1em "' + String(fontFamily).replace(/"/g, '') + '"').then(run, run);
+  } else {
+    setTimeout(run, 100);
+  }
 };
 ptsBlockBase.prototype._getFontLink = function () {
   var $link = this._$.find('link.ptsFont');
@@ -225,6 +247,10 @@ ptsBlock_price_table.prototype._initTooltipsForCells = function () {
         maxWidth: 450,
         position: 'top',
       };
+      // the builder's "Tooltips open on" / "Tooltip look" (A2); without them: hover and the classic look, as before
+      if (this.getParam('tooltip_trigger') === 'click') tooltipsterSettings.trigger = 'click';
+      var look = this.getParam('tooltip_look');
+      if (look === 'light' || look === 'dark') tooltipsterSettings.theme = 'tooltipster-default tooltipster-pts-' + look;
       $tooltipstedCells.tooltipster(tooltipsterSettings);
 
       $tooltipstedCells.each(function () {
@@ -362,6 +388,436 @@ ptsBlock_price_table.prototype._afterInitElements = function () {
     jQuery(window).on('load', function () {
       self._refreshCellsHeight();
     });
+  }
+  if (!_ptsIsEditMode()) {
+    this._initLateAlign();
+    this._initA11y();
+    this._initPay();
+    this._initFreeSwitch();
+  }
+  this._initModern();
+};
+// A1 (stage 6): without PRO the free front end switches a switch of two options with buttons itself, the same way
+// as the PRO front end (replaceToggleHtml, reserveHeights in frontend.pro.tables.js); with PRO it leaves every switch
+// to PRO. Switches with more options, radio buttons or a list stay as they are without PRO.
+function ptsTogDecode(raw) {
+  var j = '';
+  try {
+    j = JSON.parse(decodeURIComponent(escape(atob(raw))));
+  } catch (e) {
+    j = '';
+  }
+  if (j === '') {
+    try {
+      j = JSON.parse(raw);
+    } catch (e) {
+      j = '';
+    }
+  }
+  return j === '' || j === null || typeof j !== 'object' ? {} : j;
+}
+function ptsTogButton(ptsEl, d) {
+  ptsEl.attr({
+    'data-type': 'btn',
+    'data-bgcolor': d.bgcolor || '#fff',
+    'data-bgcolor-to': d.bgcolor_to || 'txt',
+    'data-bgcolor-elements': d.bgcolor_elements || '.ptsEditArea',
+  });
+  ptsEl.removeAttr('data-icon');
+  ptsEl.attr('class', 'ptsEl ptsElInput ptsActBtn');
+  ptsEl.html('<a href="' + (d.href || '#') + '" class="ptsEditArea ptsInputShell" style="' + (d.style !== undefined && d.style !== null ? d.style : 'color: #fff') + '" contenteditable="false">' + (d.text || '') + '</a>');
+}
+function ptsTogApply(table, key) {
+  table.find('.ptsToggle .ptsTog').each(function () {
+    var ptsTog = jQuery(this),
+      d = ptsTogDecode(ptsTog.attr('data-toggle-' + key));
+    var ptsEl = ptsTog.find('.ptsEl');
+    ptsEl.attr('data-el', d.type || ptsEl.attr('data-el'));
+    var t = typeof d.d_type == 'undefined' ? d.type : d.d_type;
+    switch (t) {
+      case 'btn':
+        ptsTogButton(ptsEl, d);
+        break;
+      case 'icon':
+      case 'table_cell_icon':
+        ptsEl.attr('data-type', 'icon');
+        ptsEl.attr('class', 'ptsIcon ptsEl ptsElInput');
+        ptsEl.html(d.html || '');
+        if (d.icon) ptsEl.attr('data-icon', d.icon);
+        break;
+      case 'table_cell_img':
+      case 'img':
+        ptsEl.attr('data-type', 'img');
+        ptsEl.removeAttr('data-icon');
+        ptsEl.attr('class', 'ptsEl ptsElImg ptsElWithArea');
+        var img = '<img src="' + (d.src || '') + '" style="' + (d.style || '') + '" alt="">';
+        if (d.link) {
+          img =
+            '<a href="' + (d.link.href || '#') + '"' + (d.link.target ? ' target="' + d.link.target + '"' : '') + (d.link.rel ? ' rel="' + d.link.rel + '"' : '') + (d.link.title ? ' title="' + d.link.title + '"' : '') + ' class="ptsLink">' + img + '</a>';
+        }
+        ptsEl.html('<div class="ptsElArea">' + img + '</div>');
+        ptsEl.removeAttr('contenteditable');
+        break;
+      default:
+        ptsEl.attr('data-type', 'txt');
+        ptsEl.removeAttr('data-icon');
+        ptsEl.attr({ class: 'ptsEl mce-content-body', contenteditable: 'false', spellcheck: 'false' });
+        ptsEl.html(d.html || '');
+        break;
+    }
+    if (d.type == 'btn' && d.d_type == 'txt') {
+      ptsTogButton(ptsEl, d);
+      ptsEl.removeAttr('contenteditable');
+    }
+    if (d.icon && t !== 'btn' && t !== 'table_cell_txt' && t !== 'table_cell_img' && t !== 'img') ptsEl.attr('data-icon', d.icon);
+  });
+}
+/** "Keep the same height when switching options" (data-same-height="1"): the tallest option of every part */
+function ptsTogReserve(table, keys) {
+  if (!table.find('.ptsSwitchWrapper').filter('[data-same-height="1"]').length || keys.length < 2 || !table.is(':visible')) return;
+  var parts = '.ptsColHeader, .ptsColDesc, .ptsColFooter, .ptsRows > .ptsCell';
+  var slots = function ($t) {
+    var out = [];
+    $t.find('.ptsCol').each(function () {
+      var row = 0;
+      jQuery(this)
+        .find(parts)
+        .each(function () {
+          var cell = jQuery(this).is('.ptsCell');
+          // a row cell by the row it starts on (merged cells, data-span, cover several)
+          out.push({ el: this, slot: (cell ? 'cell' : this.className.split(' ')[0]) + ':' + (cell ? row : 0) });
+          if (cell) {
+            var n = parseInt(this.getAttribute('data-span'), 10);
+            row += n > 1 && n < 50 ? n : 1;
+          }
+        });
+    });
+    return out;
+  };
+  table.find(parts).css('min-height', '');
+  var probe = table.clone(false);
+  probe.find('.ptsSwitchWrapper').attr('data-same-height', '0');
+  probe.css({ position: 'absolute', left: '-10000px', top: '0', width: table.outerWidth() + 'px', visibility: 'hidden' });
+  probe.insertAfter(table);
+  var max = {};
+  keys.forEach(function (k) {
+    ptsTogApply(probe, k);
+    probe.find(parts).css('height', 'auto');
+    slots(probe).forEach(function (x) {
+      var h = jQuery(x.el).outerHeight();
+      if (!max[x.slot] || max[x.slot] < h) max[x.slot] = h;
+    });
+  });
+  probe.remove();
+  slots(table).forEach(function (x) {
+    if (max[x.slot]) jQuery(x.el).css('min-height', max[x.slot] + 'px');
+  });
+}
+ptsBlock_price_table.prototype._initFreeSwitch = function () {
+  if (typeof ptsEnv === 'undefined' || !ptsEnv || ptsEnv.pro || !this._$ || this._$.data('ptsToggleInit')) return;
+  var table = this._$.find('.ptsContainer').first();
+  var sw = table.find('.ptsSwitchWrapper').first();
+  if (!sw.length || sw.attr('data-switch-type') !== 'togglebutton') return;
+  var btns = sw.find('.ptsSwitchButton[data-key]');
+  if (btns.length !== 2) return;
+  this._$.data('ptsToggleInit', 'free');
+  var self = this,
+    keys = btns
+      .map(function () {
+        return this.getAttribute('data-key');
+      })
+      .get();
+  var reserve = function () {
+    ptsTogReserve(table, keys);
+    self._refreshCellsHeight();
+  };
+  sw.on('click', '.ptsSwitchButton[data-key]', function () {
+    var el = jQuery(this),
+      key = el.attr('data-key');
+    if (!key || el.hasClass('selected')) return;
+    var all = sw.find('.ptsSwitchButton[data-key]'),
+      one = 100 / all.length,
+      cur = all.filter('.selected'),
+      onColor = cur.length ? cur[0].style.color : '',
+      offColor = el[0].style.color;
+    cur.removeClass('selected').css('color', offColor);
+    el.addClass('selected').css('color', onColor);
+    sw.find('.ptsSwitchButtonBackground').css({ left: all.index(el) * one + '%', width: one + '%' });
+    sw.attr('data-old-key', key);
+    ptsTogApply(table, key);
+    reserve();
+    jQuery(window).trigger('toggleChangeCellHeight');
+  });
+  if (sw.attr('data-same-height') === '1') {
+    reserve();
+    jQuery(window).on('load', reserve);
+    var t = null;
+    jQuery(window).on('resize', function () {
+      clearTimeout(t);
+      t = setTimeout(reserve, 250);
+    });
+  }
+};
+/** The first line of the text of an element: up to the first <br> or the end of the first block with text */
+function ptsFirstLine(el) {
+  var out = '',
+    done = false;
+  (function walk(n) {
+    for (var c = n ? n.firstChild : null; c && !done; c = c.nextSibling) {
+      if (c.nodeType === 3) out += c.nodeValue;
+      else if (c.nodeType === 1) {
+        if (c.tagName === 'BR') {
+          if (jQuery.trim(out)) done = true;
+          continue;
+        }
+        var block = /^(P|DIV|H[1-6]|LI|UL|OL|TABLE|TR)$/.test(c.tagName);
+        if (block && jQuery.trim(out)) {
+          done = true;
+          break;
+        }
+        walk(c);
+        if (block && jQuery.trim(out)) done = true;
+      }
+    }
+  })(el);
+  return jQuery.trim(out.replace(/\s+/g, ' '));
+}
+// Modern layout, phone layouts Labels and Tabs (stage 6 items 6, 7; A8): Labels copies the row names of the
+// description column into data-pts-label of every row cell (shown by the table css where the place is narrow); Tabs
+// puts a tab for every plan before the plans (shown there too), the "Most popular" plan first open.
+ptsBlock_price_table.prototype._initModern = function () {
+  if (!this._isModern() || !this._$) return;
+  var self = this,
+    mode = this.getParam('phone_layout');
+  var $plans = this._$.find('.ptsColsWrapper > .ptsCol:not(.ptsTableDescCol)');
+  if (mode === 'labels') {
+    var names = [];
+    this._$.find('.ptsColsWrapper > .ptsTableDescCol').first().find('.ptsRows .ptsCell').each(function () {
+      names.push(jQuery.trim(jQuery(this).text()).replace(/\s+/g, ' ').slice(0, 80));
+    });
+    $plans.each(function () {
+      jQuery(this).find('.ptsRows .ptsCell').each(function (i) {
+        if (names[i]) this.setAttribute('data-pts-label', names[i]);
+        else this.removeAttribute('data-pts-label');
+      });
+    });
+    return;
+  }
+  if (mode !== 'tabs' || !$plans.length) return;
+  var $wrap = this._$.find('.ptsColsWrapper').first();
+  $wrap.prev('.ptsModernTabs').remove();
+  var bar = jQuery('<div class="ptsModernTabs" role="tablist"></div>');
+  var open = $plans.filter('[data-featured="1"]').first();
+  if (!open.length) open = $plans.first();
+  var show = function ($p) {
+    $plans.removeClass('ptsModernOn');
+    $p.addClass('ptsModernOn');
+    bar.children().each(function (i) {
+      var on = $plans.get(i) === $p.get(0);
+      jQuery(this).toggleClass('ptsModernTabOn', on).attr({ 'aria-selected': on ? 'true' : 'false', tabindex: on ? '0' : '-1' });
+    });
+  };
+  $plans.each(function (i) {
+    var $p = jQuery(this),
+      name = ptsFirstLine($p.find('.ptsColHeader').get(0)).slice(0, 40) || String(i + 1);
+    jQuery('<button type="button" class="ptsModernTab" role="tab"></button>')
+      .text(name)
+      .on('click', function () {
+        show($p);
+        self._refreshCellsHeight();
+      })
+      .on('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        var n = (i + d + $plans.length) % $plans.length;
+        bar.children().eq(n).trigger('click').focus();
+      })
+      .appendTo(bar);
+  });
+  bar.insertBefore($wrap);
+  show(open);
+};
+// Payment buttons (stage 6 item 15): a WooCommerce button (data-pay="woo") while WooCommerce is off opens its fallback
+// link, or is hidden when it has none; again after the switch changes the option (its link comes back then)
+ptsBlock_price_table.prototype._initPay = function () {
+  if (this._payInited || !this._$ || typeof ptsEnv === 'undefined' || !ptsEnv || ptsEnv.woo) return;
+  this._payInited = true;
+  var self = this;
+  var run = function () {
+    var n = 0;
+    self._$.find('.ptsActBtn[data-pay="woo"]').each(function () {
+      var fb = this.getAttribute('data-pay-fallback') || '',
+        a = this.tagName === 'A' ? this : this.querySelector('a');
+      if (fb && /^(https?:\/\/|\/|#)/i.test(fb)) {
+        if (a) a.setAttribute('href', fb);
+      } else if (this.style.display !== 'none') {
+        this.style.display = 'none';
+        n++;
+      }
+    });
+    if (n) self._refreshCellsHeight();
+  };
+  run();
+  // the PRO switch draws the button again from its option (also right after it starts): run again then, and a click
+  // always goes to the fallback link
+  setTimeout(run, 0);
+  jQuery(window).on('load', run);
+  jQuery(window).on('toggleChangeCellHeight', function () {
+    setTimeout(run, 0);
+  });
+  this._$.on('click', '.ptsActBtn[data-pay="woo"] a', function (e) {
+    var b = jQuery(this).closest('.ptsActBtn').get(0),
+      fb = b ? b.getAttribute('data-pay-fallback') || '' : '';
+    if (fb && /^(https?:\/\/|\/|#)/i.test(fb)) this.setAttribute('href', fb);
+    else e.preventDefault();
+  });
+};
+// Accessibility on the site (stage 6 item 13 / A3), added while the page runs so the saved tables and their look stay
+// as they are, with any PRO version: check and cross icons are read as "Included" / "Not included", other icons are
+// skipped; the toggle-button switch is a radio group that works with the keyboard (Enter, Space, arrows), the
+// dropdown and the radio buttons get names. The click still goes to the PRO front end.
+ptsBlock_price_table.prototype._initA11y = function () {
+  if (this._a11yInited || !this._$ || !this._$.get(0)) return;
+  this._a11yInited = true;
+  var self = this,
+    T = typeof ptsA11y !== 'undefined' && ptsA11y ? ptsA11y : {};
+  var YES = /(^|\s)fa-(check|check-circle|check-circle-o|check-square|check-square-o)(\s|$)/,
+    NO = /(^|\s)fa-(times|close|remove|times-circle|times-circle-o|ban|minus-circle)(\s|$)/;
+  var icons = function () {
+    self._$.find('.ptsIcon, .ptsStars i').each(function () {
+      if (this.tagName === 'I') return void this.setAttribute('aria-hidden', 'true');
+      if ((this.textContent || '').trim() !== '') return;
+      var i = this.querySelector('[class*="fa-"]'),
+        name = ' ' + (this.getAttribute('data-icon') || '') + ' ' + (i ? i.className : '') + ' ';
+      if (YES.test(name) || NO.test(name)) {
+        this.setAttribute('role', 'img');
+        this.setAttribute('aria-label', YES.test(name) ? T.yes || 'Included' : T.no || 'Not included');
+        this.removeAttribute('aria-hidden');
+      } else {
+        this.setAttribute('aria-hidden', 'true');
+        this.removeAttribute('role');
+        this.removeAttribute('aria-label');
+      }
+    });
+  };
+  // star ratings of the builder (A5): "Rated 4.5 out of 5"
+  var stars = function () {
+    self._$.find('.ptsStars[data-rating]').each(function () {
+      var r = this.getAttribute('data-rating'),
+        of = this.getAttribute('data-of') || '5';
+      this.setAttribute('role', 'img');
+      this.setAttribute('aria-label', (T.rated || 'Rated %1$s out of %2$s').replace('%1$s', r).replace('%2$s', of));
+    });
+  };
+  icons();
+  stars();
+  // the PRO switch draws the boxes of the option again when it starts: once more after it
+  setTimeout(function () {
+    icons();
+    stars();
+  }, 0);
+  jQuery(window).on('load', function () {
+    icons();
+    stars();
+  });
+  jQuery(window).on('toggleChangeCellHeight', function () {
+    setTimeout(function () {
+      icons();
+      stars();
+    }, 0);
+  });
+  var sw = this._$.find('.ptsSwitchWrapper').add(this._$.closest('.ptsContainer').find('.ptsSwitchWrapper')).first();
+  if (!sw.length) return;
+  var head = sw.find('.ptsSwitchHeader').first(),
+    name = (head.text() || '').trim() || T.switchName || 'Billing period';
+  sw.find('select').attr('aria-label', name);
+  sw.find('input[type=radio]').each(function () {
+    var n = this.nextSibling,
+      txt = n && n.nodeType === 3 ? n.nodeValue.trim() : '';
+    if (txt) this.setAttribute('aria-label', txt);
+  });
+  var box = sw.find('.ptsSwitchContent');
+  if (!box.length) return;
+  box.attr({ role: 'radiogroup', 'aria-label': name });
+  var mark = function () {
+    var btns = box.find('.ptsSwitchButton[data-key]'),
+      any = btns.filter('.selected').length > 0;
+    btns.each(function (i) {
+      var on = jQuery(this).hasClass('selected');
+      this.setAttribute('role', 'radio');
+      this.setAttribute('aria-checked', on ? 'true' : 'false');
+      this.setAttribute('tabindex', on || (!any && i === 0) ? '0' : '-1');
+    });
+  };
+  mark();
+  box.on('click', '.ptsSwitchButton', function () {
+    setTimeout(mark, 0);
+  });
+  box.on('keydown', '.ptsSwitchButton[data-key]', function (e) {
+    var btns = box.find('.ptsSwitchButton[data-key]'),
+      i = btns.index(this),
+      k = e.key,
+      to = -1;
+    if (k === 'Enter' || k === ' ' || k === 'Spacebar') {
+      e.preventDefault();
+      jQuery(this).trigger('click');
+      return;
+    }
+    if (k === 'ArrowRight' || k === 'ArrowDown') to = (i + 1) % btns.length;
+    else if (k === 'ArrowLeft' || k === 'ArrowUp') to = (i - 1 + btns.length) % btns.length;
+    else if (k === 'Home') to = 0;
+    else if (k === 'End') to = btns.length - 1;
+    if (to < 0) return;
+    e.preventDefault();
+    btns.eq(to).trigger('click');
+    setTimeout(function () {
+      mark();
+      btns.get(to).focus();
+    }, 0);
+  });
+};
+// Rows stay aligned when the layout changes after the first paint: web fonts that arrive late, images that load late
+// (lazy ones too), a container that changes width without a window resize (tabs, sidebars). Heights only; while the
+// table is hidden nothing is measured.
+ptsBlock_price_table.prototype._initLateAlign = function () {
+  if (this._lateAlignInited || !this._$ || !this._$.get(0)) return;
+  this._lateAlignInited = true;
+  var self = this,
+    el = this._$.get(0),
+    timer = null;
+  var run = function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (self._$ && self._$.is(':visible')) self._refreshCellsHeight();
+    }, 60);
+  };
+  if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+    document.fonts.ready.then(run, function () {});
+    if (typeof document.fonts.addEventListener === 'function') document.fonts.addEventListener('loadingdone', run);
+  }
+  el.addEventListener(
+    'load',
+    function (e) {
+      if (e.target && (e.target.tagName === 'IMG' || e.target.tagName === 'IFRAME')) run();
+    },
+    true
+  );
+  // a video file knows its size once its first data arrives
+  el.addEventListener(
+    'loadedmetadata',
+    function (e) {
+      if (e.target && e.target.tagName === 'VIDEO') run();
+    },
+    true
+  );
+  if (typeof window.ResizeObserver === 'function') {
+    var lastW = null;
+    new ResizeObserver(function (entries) {
+      var w = Math.round(entries[0].contentRect.width);
+      if (lastW !== null && w !== lastW && w > 0) run();
+      lastW = w;
+    }).observe(el);
   }
 };
 ptsBlock_price_table.prototype._initHoverEffect = function () {
@@ -632,7 +1088,12 @@ ptsBlock_price_table.prototype.checkColWidthPerc = function () {
 };
 ptsBlock_price_table.prototype.setColWidthPerc = function () {
   var $cols = this._getCols(parseInt(this.getParam('enb_desc_col')));
-  this.setColsWidth(100 / $cols.length, true);
+  // a plan hidden on this width ("Shown on" of the builder: data-hide-on) leaves its width to the others; other
+  // plans count as before
+  var $shown = $cols.filter(function () {
+    return !(this.hasAttribute('data-hide-on') && jQuery(this).css('display') === 'none');
+  });
+  this.setColsWidth(100 / ($shown.length || $cols.length), true);
 };
 ptsBlock_price_table.prototype.setTableWidth = function (width, measure) {
   if (width && parseInt(width)) {
@@ -680,7 +1141,28 @@ ptsBlock_price_table.prototype.setCalcWidth = function (type) {
       break;
   }
 };
+/** No two shown columns side by side (the modern layout's phone layouts other than Swipe) */
+ptsBlock_price_table.prototype._colsStacked = function ($cols) {
+  var tops = [];
+  $cols.each(function () {
+    if (this.offsetWidth && this.offsetHeight) tops.push(Math.round(this.getBoundingClientRect().top));
+  });
+  for (var i = 0; i < tops.length; i++) {
+    for (var j = i + 1; j < tops.length; j++) {
+      if (Math.abs(tops[i] - tops[j]) < 2) return false;
+    }
+  }
+  return true;
+};
+ptsBlock_price_table.prototype._isModern = function () {
+  return this.getParam('modern_layout') == '1' && this.getParam('is_horisontal_row_type') != '1';
+};
 ptsBlock_price_table.prototype._fixResponsive = function () {
+  // modern layout (builder, stage 6): the css of the table lays the plans out; nothing is counted or cloned here
+  if (this._isModern()) {
+    this._$.removeClass('ptsBlockMobile');
+    return;
+  }
   if (this.getParam('is_horisontal_row_type') == '1') {
     var $parent = this._$.parents('.ptsTableFrontedShell:first').parent(),
       parentWidth = $parent.width();
@@ -690,6 +1172,9 @@ ptsBlock_price_table.prototype._fixResponsive = function () {
     } else {
       $parent.removeClass('ptsResponcive');
     }
+    // The row widths are set in px from the width at start: after a resize (window, phone turned) they were kept,
+    // so the rows no longer fitted (the last one went to a new line). Set again for the new width, as on a fresh load.
+    this.columnChidrensWidthCalc();
     return;
   }
   var $parent = this._$.parents('.ptsTableFrontedShell:first').parent(),
@@ -811,6 +1296,17 @@ ptsBlock_price_table.prototype._refreshCellsHeight = function () {
   var $cols = this._getCols(true),
     self = this,
     sizes = this.getMaxColsSizes(true);
+  // merged cells (data-span, builder A4): the row cells are aligned by the rows they cover; tables without them as before
+  var spans = this.getParam('is_horisontal_row_type') != '1' && this._$ && this._$.find('.ptsRows > .ptsCell[data-span]').length > 0;
+  // modern layout (builder): where the plans stand one under another (phone layouts Stack, Labels, Tabs) every plan
+  // keeps its own heights; rows aligned with plans that are not beside it only left empty space
+  if (this._isModern() && this._colsStacked($cols)) {
+    $cols.each(function () {
+      for (var k in sizes) jQuery(this).find(sizes[k].sel).css('height', 'auto');
+    });
+    this._switchRoom();
+    return;
+  }
 
   $cols.each(function () {
     for (var key in sizes) {
@@ -822,6 +1318,7 @@ ptsBlock_price_table.prototype._refreshCellsHeight = function () {
           $entity.css({ height: 'auto' });
           continue;
         }
+        if (key == 'cells' && spans) continue;
         if ($entity && $entity.length) {
           if (key == 'cells') {
             var cellNum = 0;
@@ -839,6 +1336,92 @@ ptsBlock_price_table.prototype._refreshCellsHeight = function () {
         }
       }
     }
+  });
+  if (spans) this._alignSpanCells($cols);
+  this._switchRoom();
+};
+/**
+ * The switch above the plans gets room for what rises above them: the headers of Carmen and Danskin
+ * (.ptcHeaderWrapper, top: -55px) or a badge over the top covered the switch. Measured after every layout (the
+ * height of the headers changes with the width); only the space under the switch changes, and only on tables where
+ * something rises into it.
+ */
+ptsBlock_price_table.prototype._switchRoom = function () {
+  if (!this._$ || !window.getComputedStyle) return;
+  var cw = this._$.find('.ptsColsWrapper')[0];
+  var sw = this._$.find('.ptsSwitchWrapper').add(this._$.closest('.ptsContainer').find('.ptsSwitchWrapper')).first()[0];
+  if (!cw || !sw) return;
+  if (sw.__ptsMb === undefined) sw.__ptsMb = sw.style.marginBottom || '';
+  sw.style.marginBottom = sw.__ptsMb;
+  var sr = sw.getBoundingClientRect(),
+    top = cw.getBoundingClientRect().top;
+  // the top of the plans themselves: floated plans leave their wrapper without height, at the top of the switch
+  var colTop = null;
+  jQuery(cw)
+    .children('.ptsCol:not(.hover)')
+    .each(function () {
+      var r = this.getBoundingClientRect();
+      if (r.height && (colTop === null || r.top < colTop)) colTop = r.top;
+    });
+  if (colTop !== null) top = colTop;
+  if (!sr.height || sr.bottom > top + 1) return; // not above the plans
+  var highest = top;
+  jQuery(cw)
+    .find('.ptsCol:not(.hover) > *, .ptsCol:not(.hover) > * > *')
+    .each(function () {
+      var r = this.getBoundingClientRect();
+      if (!r.width || !r.height || r.top >= highest) return;
+      var cs = window.getComputedStyle(this);
+      if (cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return;
+      var t = r.top;
+      // a box that cuts off what is outside it
+      for (var p = this.parentElement; p && p !== cw; p = p.parentElement) {
+        if (window.getComputedStyle(p).overflowY !== 'visible') t = Math.max(t, p.getBoundingClientRect().top);
+      }
+      if (t < highest) highest = t;
+    });
+  var need = Math.ceil(sr.bottom + 10 - highest);
+  if (highest < top - 1 && need > 0) sw.style.marginBottom = (parseFloat(window.getComputedStyle(sw).marginBottom) || 0) + need + 'px';
+};
+/** Row cells with merged cells: a cell of data-span="n" covers n rows; every row gets the height of its tallest single
+ * cell, a merged cell that needs more makes the last row it covers taller; each cell gets the height of its rows */
+ptsBlock_price_table.prototype._alignSpanCells = function ($cols) {
+  var cols = [],
+    rowH = [];
+  $cols.each(function () {
+    var r = 0,
+      list = [];
+    jQuery(this)
+      .find('.ptsRows > .ptsCell')
+      .each(function () {
+        var n = parseInt(this.getAttribute('data-span'), 10);
+        n = n > 1 && n < 50 ? n : 1;
+        this.style.height = 'auto';
+        list.push({ el: this, start: r, span: n, h: jQuery(this).outerHeight() });
+        r += n;
+      });
+    cols.push(list);
+  });
+  var sum = function (c) {
+    var t = 0;
+    for (var k = 0; k < c.span; k++) t += rowH[c.start + k] || 0;
+    return t;
+  };
+  cols.forEach(function (list) {
+    list.forEach(function (c) {
+      if (c.span === 1 && (!rowH[c.start] || rowH[c.start] < c.h)) rowH[c.start] = c.h;
+    });
+  });
+  cols.forEach(function (list) {
+    list.forEach(function (c) {
+      var t = sum(c);
+      if (c.span > 1 && t < c.h) rowH[c.start + c.span - 1] = (rowH[c.start + c.span - 1] || 0) + (c.h - t);
+    });
+  });
+  cols.forEach(function (list) {
+    list.forEach(function (c) {
+      jQuery(c.el).css('height', sum(c));
+    });
   });
 };
 

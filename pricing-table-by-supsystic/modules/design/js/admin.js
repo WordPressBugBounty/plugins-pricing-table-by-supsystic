@@ -26,7 +26,7 @@
 })(jQuery);
 
 /**
- * Copy buttons of the plugin pages (the coupon of Data Tables Pro): [data-pts-copy] puts its text on the clipboard
+ * Copy buttons of the plugin pages: [data-pts-copy] puts its text on the clipboard
  * and shows [data-pts-copied] for a moment.
  */
 (function () {
@@ -74,36 +74,5 @@
         icon.className = 'fa fa-clipboard';
       }
     }, 1600);
-  });
-})();
-
-/**
- * The banner about Data Tables folds into a one-line strip and cannot be closed. The page comes folded or not from the
- * server (user meta of the current user); the button switches it and saves the choice.
- */
-(function () {
-  'use strict';
-
-  document.addEventListener('click', function (event) {
-    var button = event.target.closest ? event.target.closest('[data-pts-dt-fold]') : null;
-    if (!button) {
-      return;
-    }
-    var banner = button.closest('[data-pts-dt-banner]');
-    if (!banner) {
-      return;
-    }
-    event.preventDefault();
-    var folded = !banner.classList.contains('is-folded');
-    banner.classList.toggle('is-folded', folded);
-    button.setAttribute('aria-expanded', folded ? 'false' : 'true');
-    button.setAttribute('title', button.getAttribute(folded ? 'data-title-more' : 'data-title-less') || '');
-    var body = new FormData();
-    body.append('action', 'pts_dt_banner_fold');
-    body.append('nonce', banner.getAttribute('data-nonce') || '');
-    body.append('folded', folded ? '1' : '0');
-    if (window.fetch) {
-      window.fetch(banner.getAttribute('data-ajax-url'), { method: 'POST', credentials: 'same-origin', body: body }).catch(function () {});
-    }
   });
 })();

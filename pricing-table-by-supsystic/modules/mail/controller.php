@@ -25,7 +25,7 @@ class mailControllerPts extends controllerPts
     $optsModel = framePts::_()->getModule('options')->getModel();
     $submitData = reqPts::get('post');
     if ($optsModel->saveGroup($submitData)) {
-      $res->addMessage(__('Done', PTS_LANG_CODE));
+      $res->addMessage(__('Done', 'pricing-table-by-supsystic'));
     } else {
       $res->pushError($optsModel->getErrors());
     }

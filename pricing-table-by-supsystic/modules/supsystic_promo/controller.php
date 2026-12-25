@@ -4,6 +4,9 @@ class supsystic_promoControllerPts extends controllerPts
   public function dropTinyMceFullPlugins()
   {
     $plugsDir = PTS_JS_DIR . 'tinymce' . DS . 'plugins' . DS;
+    if (!is_dir($plugsDir)) {
+      return; // TinyMCE went with the old editor (1.15.0)
+    }
     $allPlugsDirs = scandir($plugsDir);
     echo '<pre>';
     foreach ($allPlugsDirs as $pd) {
@@ -20,6 +23,9 @@ class supsystic_promoControllerPts extends controllerPts
   public function compileTinyMce()
   {
     $mceDir = PTS_JS_DIR . 'tinymce' . DS;
+    if (!is_dir($mceDir)) {
+      return;
+    }
     $packToDir = $mceDir . 'packed' . DS;
     $putTo = $packToDir . 'tinymce.js';
     $files = $this->_getTinyMceDepsFiles($mceDir);

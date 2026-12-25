@@ -40,14 +40,92 @@ class tablesModelPts extends modelPts
         unset($original['id']);
         $original['label'] = $d['label'];
         $original['original_id'] = $d['original_id'];
+        $original = $this->withModernLayout($original);
         return $this->insertFromOriginal($original);
       } else {
-        $this->pushError(__('Please select Table template from list below', PTS_LANG_CODE));
+        $this->pushError(__('Please select Table template from list below', 'pricing-table-by-supsystic'));
       }
     } else {
-      $this->pushError(__('Please enter Name', PTS_LANG_CODE), 'label');
+      $this->pushError(__('Please enter Name', 'pricing-table-by-supsystic'), 'label');
     }
     return false;
+  }
+  /**
+   * A new table made from a template gets the modern layout of the builder (stage 6, ДЖАРВИС: on by default for new
+   * tables only): params modern_layout / phone_layout / modern_breakpoint and the css block "pts modern layout",
+   * written the same way as the builder writes it (pts-inspector.js modernCss), so the builder changes it later.
+   * Tables with a description column get the phone layout Labels (the row names stay on phones). Not for
+   * horizontal tables, not when the template has the setting already. Existing, copied and imported tables never.
+   */
+  public function withModernLayout($t)
+  {
+    if (!is_array($t) || empty($t['params']) || !is_array($t['params'])) {
+      return $t;
+    }
+    $p = $t['params'];
+    $val = function ($k) use ($p) {
+      return isset($p[$k]) ? (is_array($p[$k]) ? (isset($p[$k]['val']) ? (string) $p[$k]['val'] : '') : (string) $p[$k]) : '';
+    };
+    if ($val('is_horisontal_row_type') === '1' || $val('modern_layout') !== '') {
+      return $t;
+    }
+    $phone = $val('enb_desc_col') === '1' ? 'labels' : 'stack';
+    $t['params']['modern_layout'] = ['val' => '1'];
+    $t['params']['phone_layout'] = ['val' => $phone];
+    $t['params']['modern_breakpoint'] = ['val' => '640'];
+    $V = '#{{table.view_id}}';
+    $W = $V . ' .ptsColsWrapper';
+    $C = $W . ' > .ptsCol';
+    $narrow = [$W . ' > .ptsTableDescCol { display: none !important; }', $W . ' { flex-wrap: wrap; }', $C . ' { flex: 0 0 100%; }'];
+    if ($phone === 'labels') {
+      $narrow[] = $V . ' .ptsCell[data-pts-label]::before { content: attr(data-pts-label); display: block; font-size: 12px; line-height: 1.3; opacity: 0.75; margin-bottom: 2px; }';
+    }
+    $block = implode("\n", [
+      $V . ' { container-type: inline-size; max-width: 100%; }',
+      $W . ' { display: flex; flex-wrap: nowrap; align-items: stretch; float: none; clear: both; width: 100%; box-sizing: border-box; }',
+      $C . ' { float: none; flex: 1 1 0; width: auto !important; min-width: 0; }',
+      $V . ' .ptsModernTabs { display: none; }',
+      '@container (max-width: 640px) { ' . implode(' ', $narrow) . ' }',
+    ]);
+    $t['css'] = (isset($t['css']) ? (string) $t['css'] : '') . "/*start for pts modern layout*/\n" . $block . "\n/*end for pts modern layout*/";
+    return $t;
+  }
+  /**
+   * Builder, B6 (PRO): the saved table as a template of the user: a row with original_id 0 and is_base 0 (the
+   * installer only ever touches is_base 1 rows), listed with the templates. Returns its id or false.
+   */
+  public function saveAsMyTemplate($id, $label)
+  {
+    global $wpdb;
+    $t = $this->supGetById((int) $id);
+    if (!$t || (int) $t['original_id'] === 0) {
+      return false;
+    }
+    $t['label'] = $label;
+    // B8: the counting of views and clicks is a setting of one table, not of a design (tables made from the
+    // template start without it)
+    if (isset($t['params']) && is_array($t['params'])) {
+      unset($t['params']['stats_on']);
+    }
+    $data = $this->_dataSave($t, false);
+    $res = $wpdb->insert($wpdb->prefix . 'pts_tables', [
+      'unique_id' => '',
+      'label' => $data['label'],
+      'original_id' => 0,
+      'params' => $data['params'],
+      'html' => wp_slash((string) $data['html']),
+      'css' => addslashes((string) $data['css']),
+      'is_base' => 0,
+      'is_pro' => 0,
+      'sort_order' => 0,
+    ]);
+    return $res ? (int) $wpdb->insert_id : false;
+  }
+  /** Builder, B6: delete a template of the user (never a template of the plugin); tables made from it stay */
+  public function deleteMyTemplate($id)
+  {
+    global $wpdb;
+    return (bool) $wpdb->delete($wpdb->prefix . 'pts_tables', ['id' => (int) $id, 'original_id' => 0, 'is_base' => 0]);
   }
   public function insertFromOriginal($original)
   {
@@ -58,8 +136,9 @@ class tablesModelPts extends modelPts
     $label = $data['label'];
     $original_id = $data['original_id'];
     $params = $data['params'];
-    $html = $data['html'];
-    $css = $data['css'];
+    // read unslashed (supGetById): stored slashed again, as every save stores it
+    $html = wp_slash((string) $data['html']);
+    $css = addslashes((string) $data['css']);
     $res = $wpdb->insert($tableName, [
       'unique_id' => $unique_id,
       'label' => $label,
@@ -101,7 +180,8 @@ class tablesModelPts extends modelPts
   {
     global $wpdb;
     $data = $this->_dataSave($d);
-    $html = !empty($data['html']) ? $data['html'] : '';
+    // The switch data (base64) is not seen by kses on the way in
+    $html = !empty($data['html']) ? reqPts::sanitizeToggleAttrs($data['html']) : '';
     $css = !empty($data['css']) ? $data['css'] : '';
     $params = !empty($data['params']) ? $data['params'] : '';
     $id = !empty($d['id']) ? sanitize_text_field($d['id']) : '';
@@ -131,12 +211,14 @@ class tablesModelPts extends modelPts
       ];
       $res = $wpdb->delete($tableName, $data_where);
       if ($res) {
+        // PRO 1.9.0+ deletes the views and clicks of the table
+        dispatcherPts::doAction('afterTablesRemove', [$id]);
         return true;
       } else {
-        $this->pushError(__('Database error detected', PTS_LANG_CODE));
+        $this->pushError(__('Database error detected', 'pricing-table-by-supsystic'));
       }
     } else {
-      $this->pushError(__('Invalid ID', PTS_LANG_CODE));
+      $this->pushError(__('Invalid ID', 'pricing-table-by-supsystic'));
     }
     return false;
   }
@@ -158,7 +240,7 @@ class tablesModelPts extends modelPts
     ) {
       return true;
     } else {
-      $this->pushError(__('Database error detected', PTS_LANG_CODE));
+      $this->pushError(__('Database error detected', 'pricing-table-by-supsystic'));
     }
     return false;
   }
@@ -166,7 +248,8 @@ class tablesModelPts extends modelPts
   {
     global $wpdb;
     $data = $this->_dataSave($d);
-    $html = !empty($data['html']) ? $data['html'] : '';
+    // The switch data (base64) is not seen by kses on the way in
+    $html = !empty($data['html']) ? reqPts::sanitizeToggleAttrs($data['html']) : '';
     $css = !empty($data['css']) ? $data['css'] : '';
     $params = !empty($data['params']) ? $data['params'] : '';
     $id = !empty($d['id']) ? sanitize_text_field($d['id']) : '';
@@ -185,10 +268,126 @@ class tablesModelPts extends modelPts
     }
     return $res;
   }
+  /**
+   * Save of the new builder: the html column, and the params / css when the builder sends them (already filtered by
+   * the controller); what is not sent stays as it is in the DB. Same URL tokens and the same stored formats as
+   * save(): params base64(serialize), css slashed as the old save stored it (read back with stripcslashes).
+   */
+  /** The settings of the look of the switch (PRO, builder Switch tab: pts-inspector.js SWITCH_STYLE) */
+  const SWITCH_STYLE = ['switch_position', 'switch_align', 'switch_size', 'switch_radius', 'switch_font', 'switch_font_weight', 'switch_margin_top', 'switch_margin_bottom', 'switch_color_bg', 'switch_color_border', 'switch_border_width', 'switch_color_button', 'switch_color_button_text', 'switch_color_button_text_noactive', 'switch_save_color', 'switch_save_text_color', 'switch_save_place'];
+  /**
+   * Without PRO the look of the switch is not changed by a save: each of its settings keeps the value the table has,
+   * or takes the value of the template the table is changed to (the look of a template is Free), and the css block
+   * "pts switch look" stays as the table has it. What is shown on the site stays as it is.
+   * @return array [params, css]
+   */
+  private function _keepSwitchLook(array $cur, $params, $css, $originalId)
+  {
+    $promo = framePts::_()->getModule('supsystic_promo');
+    if ($promo && $promo->isPro()) {
+      return [$params, $css];
+    }
+    if (is_array($params)) {
+      $was = isset($cur['params']) && is_array($cur['params']) ? $cur['params'] : [];
+      $tplParams = [];
+      if ($originalId !== null && (int) $originalId > 0 && (int) $originalId !== (int) $cur['id']) {
+        $tpl = $this->supGetById((int) $originalId);
+        if ($tpl && (int) $tpl['original_id'] === 0 && isset($tpl['params']) && is_array($tpl['params'])) {
+          $tplParams = $tpl['params'];
+        }
+      }
+      $val = function ($list, $k) {
+        return isset($list[$k]) && is_array($list[$k]) && isset($list[$k]['val']) ? (string) $list[$k]['val'] : null;
+      };
+      foreach (self::SWITCH_STYLE as $k) {
+        $new = $val($params, $k);
+        if ($new === $val($was, $k) || ($new !== null && $new === $val($tplParams, $k))) {
+          continue;
+        }
+        if (isset($was[$k])) {
+          $params[$k] = $was[$k];
+        } else {
+          unset($params[$k]);
+        }
+      }
+    }
+    if (is_string($css)) {
+      $re = '/\/\*start for pts switch look\*\/[\s\S]+\/\*end for pts switch look\*\//i';
+      $keep = isset($cur['css']) && preg_match($re, (string) $cur['css'], $m) ? $m[0] : '';
+      $css = preg_replace($re, '', $css) . $keep;
+    }
+    return [$params, $css];
+  }
+  public function builderSave($id, $html, $params = null, $css = null, $originalId = null)
+  {
+    global $wpdb;
+    $id = (int) $id;
+    $cur = $id ? $this->supGetById($id) : null;
+    if (!$cur) {
+      $this->pushError(__('Cannot find required Table', 'pricing-table-by-supsystic'));
+      return false;
+    }
+    list($params, $css) = $this->_keepSwitchLook($cur, $params, $css, $originalId);
+    // stored slashed, as the old save stores it (read back with stripslashes)
+    $update = ['html' => wp_slash(reqPts::sanitizeBuilderHtml((string) $html))];
+    if (is_array($params)) {
+      $update['params'] = $params;
+    }
+    if (is_string($css)) {
+      $update['css'] = wp_slash($css);
+    }
+    $data = $this->_dataSave($update);
+    $row = ['html' => $data['html']];
+    if (isset($data['params'])) {
+      $row['params'] = $data['params'];
+    }
+    if (isset($data['css'])) {
+      $row['css'] = $data['css'];
+    }
+    // the template it was changed to: only a template row (original_id 0), never the table itself
+    if ($originalId !== null && (int) $originalId > 0 && (int) $originalId !== $id) {
+      $isTpl = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$wpdb->prefix}pts_tables WHERE id = %d AND original_id = 0", (int) $originalId));
+      if ($isTpl) {
+        $row['original_id'] = (int) $originalId;
+      }
+    }
+    $res = $wpdb->update($wpdb->prefix . 'pts_tables', $row, ['id' => $id]);
+    if ($res === false) {
+      $this->pushError(__('Database error detected', 'pricing-table-by-supsystic'));
+      return false;
+    }
+    dispatcherPts::doAction('afterTableUpdate', array_merge(['id' => $id], $row));
+    return true;
+  }
+  /**
+   * A row of a backup file made by another site (backupPts::restore), as a save in the builder stores it: the html
+   * and its switch data through the builder's filters (kses with the tables' tags, rgb() → hex), in the stored form
+   * the render reads (the entities of a row stay as they are: what they would turn into is filtered at render); the
+   * css as the builder's css save keeps it; the settings as the builder's save filters them; the name as plain text;
+   * no link to supsystic.com (the rule of the 1.15.0 update). The params were checked by backupPts (an array, no
+   * object). The address tokens of the plugin are kept, so assets load from this site.
+   */
+  public function rowFromBackupFile(array $r)
+  {
+    $read = $this->_afterDbReplace([
+      'html' => preg_replace('/\\\\+(?=[\'"]|&(?:apos|quot|#0*39|#0*34);)/', '', stripslashes((string) $r['html'])),
+      'css' => stripcslashes((string) $r['css']),
+    ]);
+    $html = str_replace('https://supsystic.com/', '#', (string) $read['html']);
+    $html = reqPts::sanitizeToggleAttrs(reqPts::kses(reqPts::builderRgbToHex($html)));
+    $params = utilsPts::unserialize(base64_decode((string) $r['params']), true);
+    $params = is_array($params) ? reqPts::sanitizeBuilderParams($this->_afterDbReplace($this->_afterDbParams($params))) : [];
+    $data = $this->_dataSave(['html' => wp_slash($html), 'css' => wp_slash(reqPts::sanitizeBuilderCss((string) $read['css'])), 'params' => $params]);
+    $r['html'] = $data['html'];
+    $r['css'] = $data['css'];
+    $r['params'] = $data['params'];
+    $r['label'] = sanitize_text_field((string) $r['label']);
+    return $r;
+  }
   public function getTplsList()
   {
     global $wpdb;
-    $data = $wpdb->get_results("SELECT id, label, original_id, img, is_pro FROM {$wpdb->prefix}pts_tables as sup_tables WHERE original_id = 0 ", ARRAY_A);
+    $data = $wpdb->get_results("SELECT id, label, original_id, img, is_pro, is_base FROM {$wpdb->prefix}pts_tables as sup_tables WHERE original_id = 0 ", ARRAY_A);
     foreach ($data as $key => $row) {
       $data[$key] = $this->_afterGetFromTbl($row);
     }
@@ -202,8 +401,21 @@ class tablesModelPts extends modelPts
     }
     $row['params'] = isset($row['params']) && !empty($row['params']) ? utilsPts::unserialize(base64_decode($row['params']), true) : [];
     $row['params'] = $this->_afterDbReplace($this->_afterDbParams($row['params']));
+    // The html is stored slashed, as the editor's save got it from WordPress ($_POST is slashed): the slashes go here,
+    // as for the params. Before, they stayed: an apostrophe or a quote in a text showed as \' or \" on the site
+    // (French "l\'offre"), and each save of the old editor added more. Templates have no backslashes at all.
+    if (isset($row['html']) && is_string($row['html'])) {
+      $row['html'] = stripslashes($row['html']);
+      // Each save of the old editor added a level (\\\' after three saves): backslashes right before a quote, or
+      // before the entity kses made of a quote in an attribute, are always left from that and go
+      $row['html'] = preg_replace('/\\\\+(?=[\'"]|&(?:apos|quot|#0*39|#0*34);)/', '', $row['html']);
+    }
     $row = $this->_afterDbReplace($row);
     $row['img_url'] = isset($row['img']) && !empty($row['img']) ? $imgsPath . $row['img'] : $imgsPath . strtolower(str_replace([' ', '.'], '-', $row['label'])) . '.jpg';
+    // a template of the user (builder, B6: is_base 0) has no picture
+    if (isset($row['is_base']) && (int) $row['is_base'] === 0 && empty($row['img'])) {
+      $row['img_url'] = '';
+    }
     $row['id'] = (int) $row['id'];
     $row['original_id'] = (int) $row['original_id'];
     $row['sort_order'] = isset($row['sort_order']) ? (int) $row['sort_order'] : 0;
@@ -331,7 +543,7 @@ class tablesModelPts extends modelPts
     if (!empty($d['id'])) {
       $d['label'] = isset($d['label']) ? strip_tags(trim($d['label'])) : '';
       if (stripos('script', $d['label']) !== false) {
-        $d['label'] = 'Pricing Table ID ' . $d['id'];
+        $d['label'] = 'Pricing table ID ' . $d['id'];
       }
       if (!empty($d['label'])) {
         global $wpdb;
@@ -347,10 +559,10 @@ class tablesModelPts extends modelPts
         $res = $wpdb->update($tableName, $data_update, $data_where);
         return $res;
       } else {
-        $this->pushError(__('Name can not be empty', PTS_LANG_CODE));
+        $this->pushError(__('Name can not be empty', 'pricing-table-by-supsystic'));
       }
     } else {
-      $this->pushError(__('Invalid ID', PTS_LANG_CODE));
+      $this->pushError(__('Invalid ID', 'pricing-table-by-supsystic'));
     }
     return false;
   }
@@ -368,7 +580,9 @@ class tablesModelPts extends modelPts
       $newTpl['original_id'] = $newTpl['id'];
       $newTpl['id'] = $currentTable['id'];
       $newTpl['label'] = $currentTable['label'];
-      $newTpl['params']['old_html']['val'] = $currentTable['html'];
+      // read unslashed: stored slashed, as params and html always were (read back with stripslashes)
+      $newTpl['params']['old_html']['val'] = wp_slash($currentTable['html']);
+      $newTpl['html'] = wp_slash($newTpl['html']);
       $newTpl = dispatcherPts::applyFilters('tableChangeTpl', $newTpl, $currentTable);
       $data = $this->_dataSave($newTpl, true);
       $tableName = $wpdb->prefix . 'pts_tables';
@@ -385,7 +599,7 @@ class tablesModelPts extends modelPts
       $res = $wpdb->update($tableName, $data_update, $data_where);
       return $res;
     } else {
-      $this->pushError(__('Provided data was corrupted', PTS_LANG_CODE));
+      $this->pushError(__('Provided data was corrupted', 'pricing-table-by-supsystic'));
     }
     return false;
   }
@@ -405,10 +619,10 @@ class tablesModelPts extends modelPts
         $original['label'] = $d['copy_label'];
         return $this->insertFromOriginal($original);
       } else {
-        $this->pushError(__('Where is ID?', PTS_LANG_CODE));
+        $this->pushError(__('Where is ID?', 'pricing-table-by-supsystic'));
       }
     } else {
-      $this->pushError(__('Please enter Name', PTS_LANG_CODE), 'copy_label');
+      $this->pushError(__('Please enter Name', 'pricing-table-by-supsystic'), 'copy_label');
     }
     return false;
   }

@@ -15,7 +15,7 @@
 <section>
 	<div class="supsystic-item supsystic-panel">
 		<div id="containerWrapper">
-			<?php _e('Main page Go here!!!!', PTS_LANG_CODE); ?>
+			<?php _e('Main page Go here!!!!', 'pricing-table-by-supsystic'); ?>
 		</div>
 		<div style="clear: both;"></div>
 	</div>

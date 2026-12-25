@@ -154,15 +154,17 @@ abstract class modelPts extends baseObjectPts
     $ids = array_filter(array_map('intval', $ids));
     if (!empty($ids)) {
       global $wpdb;
-      $ids = implode(',', array_map('absint', $ids));
-      $res = $wpdb->query($wpdb->prepare("DELETE FROM {$wpdb->prefix}pts_tables WHERE id IN (%1s)", $ids));
+      $list = implode(',', array_map('absint', $ids));
+      $res = $wpdb->query($wpdb->prepare("DELETE FROM {$wpdb->prefix}pts_tables WHERE id IN (%1s)", $list));
       if ($res) {
+        // PRO 1.9.0+ deletes the views and clicks of the tables
+        dispatcherPts::doAction('afterTablesRemove', array_values($ids));
         return true;
       } else {
-        $this->pushError(__('Database error detected', PTS_LANG_CODE));
+        $this->pushError(__('Database error detected', 'pricing-table-by-supsystic'));
       }
     } else {
-      $this->pushError(__('Invalid ID', PTS_LANG_CODE));
+      $this->pushError(__('Invalid ID', 'pricing-table-by-supsystic'));
     }
     return false;
   }
@@ -175,7 +177,7 @@ abstract class modelPts extends baseObjectPts
     if (framePts::_()->getTable($this->_tbl)->delete($params)) {
       return true;
     } else {
-      $this->pushError(__('Database error detected', PTS_LANG_CODE));
+      $this->pushError(__('Database error detected', 'pricing-table-by-supsystic'));
     }
     return false;
   }
@@ -226,7 +228,7 @@ abstract class modelPts extends baseObjectPts
         $this->_idField => $id,
       ]);
     } else {
-      $this->pushError(__('Empty or invalid ID', PTS_LANG_CODE));
+      $this->pushError(__('Empty or invalid ID', 'pricing-table-by-supsystic'));
     }
     return false;
   }

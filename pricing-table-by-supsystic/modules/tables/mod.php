@@ -8,14 +8,22 @@ class tablesPts extends modulePts
     dispatcherPts::addFilter('mainAdminTabs', [$this, 'addAdminTab']);
     add_filter('wp_footer', [$this, 'assignRenderedTables']);
     add_shortcode(PTS_SHORTCODE, [$this, 'showPriceTable']);
+    // Payment button (stage 6 item 15): the coupon of a WooCommerce "add to cart" link of a table
+    if (isset($_GET['pts_coupon'], $_GET['add-to-cart'])) {
+      add_action('wp_loaded', [$this, 'payCouponHook'], 1);
+    }
     add_action('admin_bar_menu', [$this, 'addAdminBarNewItem'], 300);
     add_action('wp_ajax_wpseo_filter_shortcodes', [$this, 'do_filter']);
-    // "Classic Pricing Table" in the page builders: Gutenberg block and Elementor widget (modules/tables/builders.php)
+    // "Pricing Tables" in the page builders: Gutenberg block and Elementor widget (modules/tables/builders.php)
     require_once dirname(__FILE__) . DIRECTORY_SEPARATOR . 'builders.php';
     $builders = new ptsBuilders($this);
     $builders->init();
+    // The new table builder (full screen page), modules/tables/builder-editor.php
+    require_once dirname(__FILE__) . DIRECTORY_SEPARATOR . 'builder-editor.php';
+    $builderEditor = new ptsBuilderEditor($this);
+    $builderEditor->init();
     // Classic editor (wp_editor / TinyMCE: Gutenberg Classic block, Elementor Text Editor) toolbar button "Insert a
-    // Classic Pricing Table", one of the shared Supsystic group (plugins/.claude/fix/shared/classic-editor-buttons.md).
+    // Pricing Tables", one of the shared Supsystic group (plugins/.claude/fix/shared/classic-editor-buttons.md).
     // Admin only, for users who can edit posts; the TinyMCE filters run only where an editor is built.
     if (is_admin() && current_user_can('edit_posts')) {
       // Priority 20: the Elementor editor removes every priority-10 mce_external_plugins / mce_buttons filter
@@ -74,7 +82,7 @@ class tablesPts extends modulePts
       $rows = $wpdb->get_results("SELECT id, label FROM {$wpdb->prefix}pts_tables WHERE original_id != 0 ORDER BY id DESC", ARRAY_A);
       foreach ((array) $rows as $row) {
         $title = trim(wp_strip_all_tags(html_entity_decode((string) $row['label'], ENT_QUOTES, 'UTF-8')));
-        $items[] = ['id' => (int) $row['id'], 'title' => $title !== '' ? $title : sprintf(__('Table #%d', PTS_LANG_CODE), (int) $row['id'])];
+        $items[] = ['id' => (int) $row['id'], 'title' => $title !== '' ? $title : sprintf(__('Table #%d', 'pricing-table-by-supsystic'), (int) $row['id'])];
       }
       $canManage = current_user_can(framePts::_()->getModule('adminmenu')->getMainCap());
       $json = (string) wp_json_encode([
@@ -82,14 +90,14 @@ class tablesPts extends modulePts
         'shortcode' => PTS_SHORTCODE,
         'createUrl' => $canManage ? framePts::_()->getModule('options')->getTabUrl($this->getCode() . '_add_new') : '',
         'i18n' => [
-          'title' => __('Insert a Classic Pricing Table', PTS_LANG_CODE),
-          'label' => __('Pricing table', PTS_LANG_CODE),
-          'search' => __('Search tables', PTS_LANG_CODE),
-          'empty' => __('No pricing tables yet.', PTS_LANG_CODE),
-          'create' => __('Create a table in Classic Pricing Table', PTS_LANG_CODE),
-          'insert' => __('Insert', PTS_LANG_CODE),
-          'cancel' => __('Cancel', PTS_LANG_CODE),
-          'close' => __('Close', PTS_LANG_CODE),
+          'title' => __('Insert a table from Pricing Tables', 'pricing-table-by-supsystic'),
+          'label' => __('Pricing table', 'pricing-table-by-supsystic'),
+          'search' => __('Search tables', 'pricing-table-by-supsystic'),
+          'empty' => __('No pricing tables yet.', 'pricing-table-by-supsystic'),
+          'create' => __('Create a table in Pricing Tables', 'pricing-table-by-supsystic'),
+          'insert' => __('Insert', 'pricing-table-by-supsystic'),
+          'cancel' => __('Cancel', 'pricing-table-by-supsystic'),
+          'close' => __('Close', 'pricing-table-by-supsystic'),
         ],
       ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
     }
@@ -101,14 +109,14 @@ class tablesPts extends modulePts
   public function addAdminTab($tabs)
   {
     $tabs[$this->getCode() . '_add_new'] = [
-      'label' => __('Add New Table', PTS_LANG_CODE),
+      'label' => __('Add New Table', 'pricing-table-by-supsystic'),
       'callback' => [$this, 'getAddNewTabContent'],
       'fa_icon' => 'fa-plus-circle',
       'sort_order' => 10,
       'add_bread' => $this->getCode(),
     ];
     $tabs[$this->getCode() . '_edit'] = [
-      'label' => __('Edit', PTS_LANG_CODE),
+      'label' => __('Edit', 'pricing-table-by-supsystic'),
       'callback' => [$this, 'getEditTabContent'],
       'sort_order' => 20,
       'child_of' => $this->getCode(),
@@ -116,13 +124,13 @@ class tablesPts extends modulePts
       'add_bread' => $this->getCode(),
     ];
     $tabs[$this->getCode()] = [
-      'label' => __('Show All Tables', PTS_LANG_CODE),
+      'label' => __('Show All Tables', 'pricing-table-by-supsystic'),
       'callback' => [$this, 'getTabContent'],
       'fa_icon' => 'fa-list',
       'sort_order' => 20,
     ];
     $tabs[$this->getCode() . '_import_export'] = [
-      'label' => __('Tables Import / Export', PTS_LANG_CODE),
+      'label' => __('Tables Import / Export', 'pricing-table-by-supsystic'),
       'callback' => [$this, 'getImportExportTab'],
       'fa_icon' => 'fa-upload',
       'sort_order' => 30,
@@ -165,11 +173,54 @@ class tablesPts extends modulePts
   {
     return $this->_oldAssetsUrl;
   }
+  /**
+   * A table's WooCommerce button link is WooCommerce's own ?add-to-cart=<id>; with &pts_coupon=<code> the coupon is
+   * applied to the cart right after that product is added. WooCommerce checks the coupon and shows its own notices.
+   */
+  public function payCouponHook()
+  {
+    if (!function_exists('WC') || !function_exists('wc_format_coupon_code')) {
+      return;
+    }
+    $raw = isset($_GET['pts_coupon']) && is_string($_GET['pts_coupon']) ? wp_unslash($_GET['pts_coupon']) : '';
+    $code = wc_format_coupon_code(substr(sanitize_text_field($raw), 0, 50));
+    if ($code === '') {
+      return;
+    }
+    add_action(
+      'woocommerce_add_to_cart',
+      function () use ($code) {
+        static $done = false;
+        if ($done || !WC()->cart) {
+          return;
+        }
+        $done = true;
+        if (!WC()->cart->has_discount($code)) {
+          WC()->cart->apply_coupon($code);
+        }
+      },
+      20,
+    );
+  }
   public function assignRenderedTables()
   {
     $tables = $this->getView()->getRenderedTables();
     if (!empty($tables)) {
       framePts::_()->addJSVar('frontend.pts.base', 'ptsTables', $tables);
+      // what screen readers say for the check / cross icons and the switch (frontend.pts.base.js _initA11y)
+      framePts::_()->addJSVar('frontend.pts.base', 'ptsA11y', [
+        'yes' => __('Included', 'pricing-table-by-supsystic'),
+        'no' => __('Not included', 'pricing-table-by-supsystic'),
+        'switchName' => __('Billing period', 'pricing-table-by-supsystic'),
+        /* translators: 1: rating, 2: number of stars */
+        'rated' => __('Rated %1$s out of %2$s', 'pricing-table-by-supsystic'),
+      ]);
+      // woo: WooCommerce buttons of the tables use their fallback link or are hidden without it; pro: without PRO the
+      // free front end switches a switch of two options with buttons itself (frontend.pts.base.js _initFreeSwitch)
+      framePts::_()->addJSVar('frontend.pts.base', 'ptsEnv', [
+        'woo' => class_exists('WooCommerce'),
+        'pro' => (bool) framePts::_()->getModule('supsystic_promo')->isPro(),
+      ]);
     }
   }
   public function showPriceTable($params)
@@ -185,8 +236,8 @@ class tablesPts extends modulePts
     $wp_admin_bar->add_menu([
       'parent' => 'new-content',
       'id' => PTS_CODE . '-admin-bar-new-item',
-      // The Supsystic icon like every Supsystic plugin; "Classic" sets it apart from Data Tables' own Pricing Table
-      'title' => '<img src="' . esc_url(PTS_IMG_PATH . 'supsystic-adminbar.png') . '" alt="" width="16" height="16" style="width:16px;height:16px;vertical-align:middle;margin:-3px 6px 0 0;display:inline-block;">' . esc_html__('Classic Pricing Table', PTS_LANG_CODE),
+      // The Supsystic icon like every Supsystic plugin; "Classic" sets it apart from Data Tables' own pricing tables
+      'title' => '<img src="' . esc_url(PTS_IMG_PATH . 'supsystic-adminbar.png') . '" alt="" width="16" height="16" style="width:16px;height:16px;vertical-align:middle;margin:-3px 6px 0 0;display:inline-block;">' . esc_html__('Pricing Tables', 'pricing-table-by-supsystic'),
       'href' => framePts::_()
         ->getModule('options')
         ->getTabUrl($this->getCode() . '_add_new'),

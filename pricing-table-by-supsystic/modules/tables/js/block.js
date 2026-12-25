@@ -1,5 +1,5 @@
 /**
- * Gutenberg block "Classic Pricing Table" (pricing-table-by-supsystic/pricing-table), in the shared "Supsystic"
+ * Gutenberg block "Pricing Tables" (pricing-table-by-supsystic/pricing-table), in the shared "Supsystic"
  * category. The table is picked in the block sidebar, or in the placeholder until one is picked. When the editor
  * canvas is an iframe the block shows the table as on the page: the preview REST route renders it and lists the
  * plugin's CSS/JS, which are added to the canvas iframe once (never to the admin screen itself), then the table starts
@@ -208,11 +208,11 @@
   blocks.registerBlockType('pricing-table-by-supsystic/pricing-table', {
     apiVersion: 3,
     // In the shared "Supsystic" category, so the title has no "by Supsystic"
-    title: t.title || 'Classic Pricing Table',
+    title: t.title || 'Pricing Tables',
     description: t.description,
     icon: icon,
     category: 'supsystic',
-    keywords: ['pricing table', 'pricing', 'classic', 'supsystic'],
+    keywords: ['pricing table', 'pricing tables', 'price table', 'pricing', 'supsystic'],
     attributes: {
       tableId: { type: 'string', default: '' },
     },
