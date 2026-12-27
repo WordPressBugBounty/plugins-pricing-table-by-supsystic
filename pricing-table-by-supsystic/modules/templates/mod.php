@@ -69,9 +69,11 @@ class templatesPts extends modulePts
       $loaded = true;
     }
   }
+  /** Font Awesome Free 6.5.2 with the 4.7 names of older tables (css/font-awesome.min.css, fonts in css/webfonts/) */
+  const FONT_AWESOME_VERSION = '6.5.2-pts1';
   public function loadFontAwesome()
   {
-    framePts::_()->addStyle('font-awesomePts', framePts::_()->getModule('templates')->getModPath() . 'css/font-awesome.min.css');
+    framePts::_()->addStyle('font-awesomePts', framePts::_()->getModule('templates')->getModPath() . 'css/font-awesome.min.css', [], PTS_VERSION . '-fa' . self::FONT_AWESOME_VERSION);
   }
   public function loadChosenSelects()
   {
@@ -138,6 +140,7 @@ class templatesPts extends modulePts
         'Date Created' => __('Date Created', 'pricing-table-by-supsystic'),
         'Shortcode' => __('Shortcode', 'pricing-table-by-supsystic'),
         'Actions' => __('Actions', 'pricing-table-by-supsystic'),
+        'Preview' => __('Preview', 'pricing-table-by-supsystic'),
         'Current Table' => __('Current Table', 'pricing-table-by-supsystic'),
         'You have no Tables for now.' => __('You have no Tables for now.', 'pricing-table-by-supsystic'),
         'Edit' => __('Edit', 'pricing-table-by-supsystic'),

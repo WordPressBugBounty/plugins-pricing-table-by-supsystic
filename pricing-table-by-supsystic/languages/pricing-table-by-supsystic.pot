@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-25 19:49+0000\n"
+"POT-Creation-Date: 2026-12-27 12:00+0000\n"
 "X-Domain: pricing-table-by-supsystic\n"
 
 #. translators: %d: the number of backups kept at most
@@ -138,8 +138,8 @@ msgstr ""
 msgid "Restore"
 msgstr ""
 
-#: classes/backup.php:902 modules/tables/builder-editor.php:269 modules/tables/builder-editor.php:341
-#: modules/templates/mod.php:145
+#: classes/backup.php:902 modules/tables/builder-editor.php:274 modules/tables/builder-editor.php:348
+#: modules/templates/mod.php:147
 msgid "Delete"
 msgstr ""
 
@@ -186,8 +186,8 @@ msgid "Delete this backup? It cannot be brought back."
 msgstr ""
 
 #: classes/controller.php:132 classes/controller.php:142 modules/mail/controller.php:28 modules/options/controller.php:8
-#: modules/tables/builder-editor.php:723 modules/tables/controller.php:8 modules/tables/controller.php:113
-#: modules/tables/controller.php:134 modules/tables/controller.php:256 modules/tables/controller.php:279
+#: modules/tables/builder-editor.php:730 modules/tables/controller.php:8 modules/tables/controller.php:113
+#: modules/tables/controller.php:134 modules/tables/controller.php:320 modules/tables/controller.php:343
 msgid "Done"
 msgstr ""
 
@@ -227,7 +227,7 @@ msgstr ""
 msgid "Click to set field \"id\" and \"class\""
 msgstr ""
 
-#: classes/field.php:344 modules/tables/builder-editor.php:651
+#: classes/field.php:344 modules/tables/builder-editor.php:658
 msgid "Attributes"
 msgstr ""
 
@@ -336,12 +336,12 @@ msgstr ""
 msgid "Error Activating module"
 msgstr ""
 
-#: classes/model.php:164 classes/model.php:180 modules/tables/models/tables.php:218 modules/tables/models/tables.php:243
-#: modules/tables/models/tables.php:356
+#: classes/model.php:164 classes/model.php:180 modules/tables/models/tables.php:244 modules/tables/models/tables.php:269
+#: modules/tables/models/tables.php:382
 msgid "Database error detected"
 msgstr ""
 
-#: classes/model.php:167 modules/tables/models/tables.php:221 modules/tables/models/tables.php:565
+#: classes/model.php:167 modules/tables/models/tables.php:247 modules/tables/models/tables.php:628
 msgid "Invalid ID"
 msgstr ""
 
@@ -793,7 +793,7 @@ msgid "Unlimited"
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewProOffer.php:17
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:121
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:121 modules/tables/builder-editor.php:904
 msgid "Templates"
 msgstr ""
 
@@ -877,12 +877,12 @@ msgstr ""
 msgid "Your tables, settings and shortcodes stay as they are when you add PRO."
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:20 modules/tables/builder-editor.php:586
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:20 modules/tables/builder-editor.php:593
 #: modules/upsell/views/tpl/upsellWindows.php:51
 msgid "Monthly"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:20 modules/tables/builder-editor.php:587
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:20 modules/tables/builder-editor.php:594
 #: modules/upsell/views/tpl/upsellWindows.php:51
 msgid "Yearly"
 msgstr ""
@@ -903,8 +903,8 @@ msgstr ""
 msgid "Choose"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:23 modules/tables/builder-editor.php:571
-#: modules/tables/builder-editor.php:572
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:23 modules/tables/builder-editor.php:578
+#: modules/tables/builder-editor.php:579
 msgid "Most popular"
 msgstr ""
 
@@ -964,7 +964,7 @@ msgid "Your complete pricing toolkit is active."
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewTabContent.php:58
-msgid "50+ templates, the switch with any number of options, payment buttons, countdowns, the usage slider, live shop prices, views and clicks of every plan and your own templates are ready in the builder."
+msgid "500+ templates, the switch with any number of options, payment buttons, countdowns, the usage slider, live shop prices, views and clicks of every plan and your own templates are ready in the builder."
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewTabContent.php:59
@@ -1077,7 +1077,7 @@ msgid "Click any cell to change its text, font, color and size. Undo and redo ke
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewTabContent.php:121
-msgid "50+ templates for hosting, SaaS, shops, restaurants and teams; switch a table to another one at any time and keep its texts."
+msgid "500+ templates for hosting, SaaS, shops, restaurants and teams; switch a table to another one at any time and keep its texts."
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewTabContent.php:121
@@ -1145,7 +1145,8 @@ msgstr ""
 msgid "Tiles or a line of text that count down to the end of an offer, at the same moment for every visitor."
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:138 modules/tables/builder-editor.php:521
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:138 modules/tables/builder-editor.php:528
+#: modules/tables/builder-editor.php:836
 msgid "Usage slider"
 msgstr ""
 
@@ -1177,7 +1178,7 @@ msgstr ""
 msgid "Give a plan a show-from and a show-until date: a holiday offer appears and goes away on its own."
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:142 modules/tables/builder-editor.php:501
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:142 modules/tables/builder-editor.php:508
 msgid "Effects"
 msgstr ""
 
@@ -1201,7 +1202,7 @@ msgstr ""
 msgid "Save a table as a template and give its design to other tables; they keep their texts and prices."
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:145 modules/tables/builder-editor.php:304
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:145 modules/tables/builder-editor.php:309
 #: modules/upsell/views/upsell.php:54
 msgid "Load on click"
 msgstr ""
@@ -1223,7 +1224,7 @@ msgid "Make the page sell"
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewTabContent.php:150
-msgid "35+ more templates and every PRO tool above, in the same builder; your tables stay as they are."
+msgid "450+ more templates and every PRO tool above, in the same builder; your tables stay as they are."
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewTabContent.php:159
@@ -1283,7 +1284,7 @@ msgid "Go beyond a simple price list."
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewTabContent.php:173
-msgid "Start from one of 50+ templates and publish the table with a block, a widget or a shortcode."
+msgid "Start from one of 500+ templates and publish the table with a block, a widget or a shortcode."
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewTabContent.php:173
@@ -1291,7 +1292,7 @@ msgid "PRO turns the table into a sales page: 35+ more templates, a switch with 
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewTabContent.php:176
-msgid "50+ templates"
+msgid "500+ templates"
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewTabContent.php:177
@@ -1424,8 +1425,8 @@ msgstr ""
 msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
-#: modules/tables/builder-editor.php:57 modules/tables/controller.php:150 modules/tables/models/tables.php:327
-#: modules/tables/views/tables.php:82 modules/tables/views/tables.php:97
+#: modules/tables/builder-editor.php:57 modules/tables/controller.php:150 modules/tables/models/tables.php:353
+#: modules/tables/views/tables.php:102 modules/tables/views/tables.php:117
 msgid "Cannot find required Table"
 msgstr ""
 
@@ -1473,12 +1474,12 @@ msgstr ""
 msgid "Typing"
 msgstr ""
 
-#: modules/tables/builder-editor.php:121 modules/tables/builder-editor.php:289
+#: modules/tables/builder-editor.php:121 modules/tables/builder-editor.php:294
 msgid "Table"
 msgstr ""
 
-#: modules/tables/builder-editor.php:122 modules/tables/builder-editor.php:359 modules/tables/builder-editor.php:583
-#: modules/tables/builder-editor.php:584
+#: modules/tables/builder-editor.php:122 modules/tables/builder-editor.php:366 modules/tables/builder-editor.php:590
+#: modules/tables/builder-editor.php:591
 msgid "Switch"
 msgstr ""
 
@@ -1486,8 +1487,8 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: modules/tables/builder-editor.php:124 modules/tables/builder-editor.php:247 modules/tables/builder-editor.php:248
-#: modules/tables/builder-editor.php:290 modules/tables/builder-editor.php:325 modules/tables/builder-editor.php:332
+#: modules/tables/builder-editor.php:124 modules/tables/builder-editor.php:252 modules/tables/builder-editor.php:253
+#: modules/tables/builder-editor.php:295 modules/tables/builder-editor.php:332 modules/tables/builder-editor.php:339
 msgid "Plan"
 msgstr ""
 
@@ -1495,12 +1496,12 @@ msgstr ""
 msgid "Header"
 msgstr ""
 
-#: modules/tables/builder-editor.php:126 modules/tables/builder-editor.php:143 modules/tables/builder-editor.php:360
-#: modules/tables/builder-editor.php:466
+#: modules/tables/builder-editor.php:126 modules/tables/builder-editor.php:143 modules/tables/builder-editor.php:367
+#: modules/tables/builder-editor.php:473
 msgid "Price"
 msgstr ""
 
-#: modules/tables/builder-editor.php:127 modules/tables/builder-editor.php:333 modules/tables/builder-editor.php:343
+#: modules/tables/builder-editor.php:127 modules/tables/builder-editor.php:340 modules/tables/builder-editor.php:350
 msgid "Row"
 msgstr ""
 
@@ -1508,24 +1509,24 @@ msgstr ""
 msgid "Button area"
 msgstr ""
 
-#: modules/tables/builder-editor.php:130 modules/tables/builder-editor.php:355 modules/tables/builder-editor.php:370
-#: modules/tables/builder-editor.php:492 modules/tables/builder-editor.php:642
+#: modules/tables/builder-editor.php:130 modules/tables/builder-editor.php:362 modules/tables/builder-editor.php:377
+#: modules/tables/builder-editor.php:499 modules/tables/builder-editor.php:649
 msgid "Text"
 msgstr ""
 
-#: modules/tables/builder-editor.php:131 modules/tables/builder-editor.php:381
+#: modules/tables/builder-editor.php:131 modules/tables/builder-editor.php:388
 msgid "Button"
 msgstr ""
 
-#: modules/tables/builder-editor.php:132 modules/tables/builder-editor.php:655 modules/tables/builder-editor.php:764
+#: modules/tables/builder-editor.php:132 modules/tables/builder-editor.php:662 modules/tables/builder-editor.php:788
 msgid "Icon"
 msgstr ""
 
-#: modules/tables/builder-editor.php:133 modules/tables/builder-editor.php:660
+#: modules/tables/builder-editor.php:133 modules/tables/builder-editor.php:667
 msgid "Image"
 msgstr ""
 
-#: modules/tables/builder-editor.php:134 modules/tables/builder-editor.php:665
+#: modules/tables/builder-editor.php:134 modules/tables/builder-editor.php:672
 msgid "Video"
 msgstr ""
 
@@ -1537,27 +1538,27 @@ msgstr ""
 msgid "Payment button"
 msgstr ""
 
-#: modules/tables/builder-editor.php:137 modules/tables/builder-editor.php:458 modules/tables/builder-editor.php:497
+#: modules/tables/builder-editor.php:137 modules/tables/builder-editor.php:465 modules/tables/builder-editor.php:504
 msgid "Rating"
 msgstr ""
 
-#: modules/tables/builder-editor.php:138 modules/tables/builder-editor.php:459
+#: modules/tables/builder-editor.php:138 modules/tables/builder-editor.php:466 modules/tables/builder-editor.php:836
 msgid "Countdown"
 msgstr ""
 
-#: modules/tables/builder-editor.php:139 modules/tables/builder-editor.php:460
+#: modules/tables/builder-editor.php:139 modules/tables/builder-editor.php:467
 msgid "Progress bar"
 msgstr ""
 
-#: modules/tables/builder-editor.php:140 modules/tables/builder-editor.php:386 modules/tables/builder-editor.php:461
+#: modules/tables/builder-editor.php:140 modules/tables/builder-editor.php:393 modules/tables/builder-editor.php:468
 msgid "Circle"
 msgstr ""
 
-#: modules/tables/builder-editor.php:141 modules/tables/builder-editor.php:462
+#: modules/tables/builder-editor.php:141 modules/tables/builder-editor.php:469
 msgid "Shop product"
 msgstr ""
 
-#: modules/tables/builder-editor.php:142 modules/tables/builder-editor.php:603
+#: modules/tables/builder-editor.php:142 modules/tables/builder-editor.php:610
 msgid "List"
 msgstr ""
 
@@ -1573,8 +1574,8 @@ msgstr ""
 msgid "HTML / shortcode"
 msgstr ""
 
-#: modules/tables/builder-editor.php:148 modules/tables/builder-editor.php:380 modules/tables/builder-editor.php:631
-#: modules/tables/builder-editor.php:711
+#: modules/tables/builder-editor.php:148 modules/tables/builder-editor.php:387 modules/tables/builder-editor.php:638
+#: modules/tables/builder-editor.php:718 modules/tables/builder-editor.php:829
 msgid "Bold"
 msgstr ""
 
@@ -1582,23 +1583,23 @@ msgstr ""
 msgid "Italic"
 msgstr ""
 
-#: modules/tables/builder-editor.php:150 modules/tables/views/tpl/builderPage.php:126
+#: modules/tables/builder-editor.php:150 modules/tables/views/tpl/builderPage.php:127
 msgid "Strikethrough"
 msgstr ""
 
-#: modules/tables/builder-editor.php:151 modules/tables/builder-editor.php:396 modules/tables/builder-editor.php:650
-#: modules/tables/builder-editor.php:774 modules/tables/views/tpl/builderPage.php:127
+#: modules/tables/builder-editor.php:151 modules/tables/builder-editor.php:403 modules/tables/builder-editor.php:657
+#: modules/tables/builder-editor.php:798 modules/tables/views/tpl/builderPage.php:128
 msgid "Text colour"
 msgstr ""
 
-#: modules/tables/builder-editor.php:152 modules/tables/builder-editor.php:315 modules/tables/builder-editor.php:628
-#: modules/tables/views/tpl/builderPage.php:121
+#: modules/tables/builder-editor.php:152 modules/tables/builder-editor.php:320 modules/tables/builder-editor.php:635
+#: modules/tables/views/tpl/builderPage.php:122
 msgid "Font"
 msgstr ""
 
-#: modules/tables/builder-editor.php:153 modules/tables/builder-editor.php:287 modules/tables/builder-editor.php:373
-#: modules/tables/builder-editor.php:500 modules/tables/builder-editor.php:625
-#: modules/tables/views/tpl/builderPage.php:122
+#: modules/tables/builder-editor.php:153 modules/tables/builder-editor.php:292 modules/tables/builder-editor.php:380
+#: modules/tables/builder-editor.php:507 modules/tables/builder-editor.php:632
+#: modules/tables/views/tpl/builderPage.php:123
 msgid "Size"
 msgstr ""
 
@@ -1606,17 +1607,17 @@ msgstr ""
 msgid "Font size"
 msgstr ""
 
-#: modules/tables/builder-editor.php:155 modules/tables/builder-editor.php:351 modules/tables/builder-editor.php:404
-#: modules/tables/views/tpl/builderPage.php:129
+#: modules/tables/builder-editor.php:155 modules/tables/builder-editor.php:358 modules/tables/builder-editor.php:411
+#: modules/tables/views/tpl/builderPage.php:130
 msgid "Link"
 msgstr ""
 
-#: modules/tables/builder-editor.php:156 modules/tables/views/tpl/builderPage.php:143
+#: modules/tables/builder-editor.php:156 modules/tables/views/tpl/builderPage.php:144
 msgid "Remove link"
 msgstr ""
 
-#: modules/tables/builder-editor.php:157 modules/tables/builder-editor.php:669
-#: modules/tables/views/tpl/builderPage.php:130
+#: modules/tables/builder-editor.php:157 modules/tables/builder-editor.php:676
+#: modules/tables/views/tpl/builderPage.php:131
 msgid "Tooltip"
 msgstr ""
 
@@ -1624,19 +1625,19 @@ msgstr ""
 msgid "Remove tooltip"
 msgstr ""
 
-#: modules/tables/builder-editor.php:159 modules/tables/views/tpl/builderPage.php:132
+#: modules/tables/builder-editor.php:159 modules/tables/views/tpl/builderPage.php:133
 msgid "Align left"
 msgstr ""
 
-#: modules/tables/builder-editor.php:160 modules/tables/views/tpl/builderPage.php:133
+#: modules/tables/builder-editor.php:160 modules/tables/views/tpl/builderPage.php:134
 msgid "Align centre"
 msgstr ""
 
-#: modules/tables/builder-editor.php:161 modules/tables/views/tpl/builderPage.php:134
+#: modules/tables/builder-editor.php:161 modules/tables/views/tpl/builderPage.php:135
 msgid "Align right"
 msgstr ""
 
-#: modules/tables/builder-editor.php:162 modules/tables/views/tpl/builderPage.php:136
+#: modules/tables/builder-editor.php:162 modules/tables/views/tpl/builderPage.php:137
 msgid "Clear formatting"
 msgstr ""
 
@@ -1664,16 +1665,16 @@ msgstr ""
 msgid "Rename table"
 msgstr ""
 
-#: modules/tables/builder-editor.php:169 modules/tables/builder-editor.php:568
+#: modules/tables/builder-editor.php:169 modules/tables/builder-editor.php:575 modules/tables/builder-editor.php:944
 #: modules/tables/views/tpl/builderPage.php:42
 msgid "Desktop"
 msgstr ""
 
-#: modules/tables/builder-editor.php:170 modules/tables/builder-editor.php:569
+#: modules/tables/builder-editor.php:170 modules/tables/builder-editor.php:576 modules/tables/builder-editor.php:945
 msgid "Tablet"
 msgstr ""
 
-#: modules/tables/builder-editor.php:171 modules/tables/builder-editor.php:570
+#: modules/tables/builder-editor.php:171 modules/tables/builder-editor.php:577 modules/tables/builder-editor.php:946
 msgid "Phone"
 msgstr ""
 
@@ -1729,7 +1730,7 @@ msgstr ""
 msgid "The table could not be copied."
 msgstr ""
 
-#: modules/tables/builder-editor.php:186 modules/tables/builder-editor.php:589
+#: modules/tables/builder-editor.php:186 modules/tables/builder-editor.php:596
 msgid "Visitors see this option first"
 msgstr ""
 
@@ -1775,38 +1776,38 @@ msgstr ""
 msgid "Feature"
 msgstr ""
 
-#: modules/tables/builder-editor.php:203 modules/tables/builder-editor.php:338
+#: modules/tables/builder-editor.php:203 modules/tables/builder-editor.php:345
 msgid "Move plan"
 msgstr ""
 
-#: modules/tables/builder-editor.php:204 modules/tables/builder-editor.php:276 modules/tables/builder-editor.php:347
+#: modules/tables/builder-editor.php:204 modules/tables/builder-editor.php:281 modules/tables/builder-editor.php:354
 msgid "Move row"
 msgstr ""
 
-#: modules/tables/builder-editor.php:205 modules/tables/builder-editor.php:270 modules/tables/builder-editor.php:337
+#: modules/tables/builder-editor.php:205 modules/tables/builder-editor.php:275 modules/tables/builder-editor.php:344
 #: modules/tables/views/tpl/builderPage.php:90
 msgid "Duplicate plan"
 msgstr ""
 
-#: modules/tables/builder-editor.php:206 modules/tables/builder-editor.php:271 modules/tables/builder-editor.php:342
+#: modules/tables/builder-editor.php:206 modules/tables/builder-editor.php:276 modules/tables/builder-editor.php:349
 #: modules/tables/views/tpl/builderPage.php:92
 msgid "Delete plan"
 msgstr ""
 
-#: modules/tables/builder-editor.php:207 modules/tables/builder-editor.php:258 modules/tables/builder-editor.php:334
-#: modules/tables/views/tpl/builderPage.php:116
+#: modules/tables/builder-editor.php:207 modules/tables/builder-editor.php:263 modules/tables/builder-editor.php:341
+#: modules/tables/views/tpl/builderPage.php:117
 msgid "Add plan"
 msgstr ""
 
-#: modules/tables/builder-editor.php:208 modules/tables/builder-editor.php:335
+#: modules/tables/builder-editor.php:208 modules/tables/builder-editor.php:342
 msgid "Add row"
 msgstr ""
 
-#: modules/tables/builder-editor.php:209 modules/tables/builder-editor.php:273 modules/tables/builder-editor.php:350
+#: modules/tables/builder-editor.php:209 modules/tables/builder-editor.php:278 modules/tables/builder-editor.php:357
 msgid "Delete row"
 msgstr ""
 
-#: modules/tables/builder-editor.php:210 modules/tables/builder-editor.php:293
+#: modules/tables/builder-editor.php:210 modules/tables/builder-editor.php:298
 msgid "Plan width"
 msgstr ""
 
@@ -1814,1676 +1815,2348 @@ msgstr ""
 msgid "all plans"
 msgstr ""
 
-#: modules/tables/builder-editor.php:215
-msgid "Mine"
+#: modules/tables/builder-editor.php:215 modules/tables/builder-editor.php:943
+msgid "All templates"
 msgstr ""
 
-#: modules/tables/builder-editor.php:216
-msgid "My templates"
+#: modules/tables/builder-editor.php:216 modules/tables/builder-editor.php:956
+msgid "Similar"
 msgstr ""
 
 #: modules/tables/builder-editor.php:217
-msgid "Name of the template"
+msgid "Popular"
 msgstr ""
 
-#: modules/tables/builder-editor.php:218
-msgid "Save this table as a template"
-msgstr ""
-
-#: modules/tables/builder-editor.php:219
-msgid "Your own design for other tables: they keep their texts and prices when they take it. PRO."
+#: modules/tables/builder-editor.php:218 modules/tables/builder-editor.php:931
+msgid "Current"
 msgstr ""
 
 #: modules/tables/builder-editor.php:220
-msgid "Your own design for other tables: they keep their texts and prices when they take it."
+msgid "Mine"
 msgstr ""
 
-#: modules/tables/builder-editor.php:221
-msgid "Saved as a template"
+#: modules/tables/builder-editor.php:221 modules/tables/builder-editor.php:924
+msgid "My templates"
 msgstr ""
 
 #: modules/tables/builder-editor.php:222
+msgid "Name of the template"
+msgstr ""
+
+#: modules/tables/builder-editor.php:223
+msgid "Save this table as a template"
+msgstr ""
+
+#: modules/tables/builder-editor.php:224
+msgid "Your own design for other tables: they keep their texts and prices when they take it. PRO."
+msgstr ""
+
+#: modules/tables/builder-editor.php:225
+msgid "Your own design for other tables: they keep their texts and prices when they take it."
+msgstr ""
+
+#: modules/tables/builder-editor.php:226
+msgid "Saved as a template"
+msgstr ""
+
+#: modules/tables/builder-editor.php:227
 msgid "Delete this template"
 msgstr ""
 
 #. translators: %s: template name
-#: modules/tables/builder-editor.php:224
+#: modules/tables/builder-editor.php:229
 #, php-format
 msgid "Delete the template \"%s\"? Tables made from it stay as they are."
 msgstr ""
 
-#: modules/tables/builder-editor.php:225 modules/tables/builder-editor.php:618 modules/tables/builder-editor.php:626
+#: modules/tables/builder-editor.php:230 modules/tables/builder-editor.php:625 modules/tables/builder-editor.php:633
 msgid "Template"
 msgstr ""
 
-#: modules/tables/builder-editor.php:226
+#: modules/tables/builder-editor.php:231
 msgid "Changing the template keeps your texts, prices and buttons."
 msgstr ""
 
-#: modules/tables/builder-editor.php:227
+#: modules/tables/builder-editor.php:232 modules/tables/builder-editor.php:906
 msgid "Change template"
 msgstr ""
 
 #. translators: %s: the name of a template
-#: modules/tables/builder-editor.php:229
+#: modules/tables/builder-editor.php:234
 #, php-format
 msgid "Putting your table into %s…"
 msgstr ""
 
-#: modules/tables/builder-editor.php:230
+#: modules/tables/builder-editor.php:235
 msgid "This template is in PRO."
 msgstr ""
 
-#: modules/tables/builder-editor.php:231
+#: modules/tables/builder-editor.php:236
 msgid "The template could not be used."
 msgstr ""
 
-#: modules/tables/builder-editor.php:232
+#: modules/tables/builder-editor.php:237
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: modules/tables/builder-editor.php:236
+#: modules/tables/builder-editor.php:241
 msgid "Buy now"
 msgstr ""
 
-#: modules/tables/builder-editor.php:237 modules/tables/builder-editor.php:476
+#: modules/tables/builder-editor.php:242 modules/tables/builder-editor.php:483
 msgid "Storage"
 msgstr ""
 
-#: modules/tables/builder-editor.php:238
+#: modules/tables/builder-editor.php:243
 msgid "Choose a product"
 msgstr ""
 
-#: modules/tables/builder-editor.php:239 modules/tables/builder-editor.php:483
+#: modules/tables/builder-editor.php:244 modules/tables/builder-editor.php:490
 msgid "Ends in"
 msgstr ""
 
-#: modules/tables/builder-editor.php:240 modules/tables/builder-editor.php:485
+#: modules/tables/builder-editor.php:245 modules/tables/builder-editor.php:492
 msgid "The offer has ended"
 msgstr ""
 
-#: modules/tables/builder-editor.php:241 modules/tables/builder-editor.php:486 modules/tables/builder-editor.php:582
+#: modules/tables/builder-editor.php:246 modules/tables/builder-editor.php:493 modules/tables/builder-editor.php:589
 msgid "Until"
 msgstr ""
 
-#: modules/tables/builder-editor.php:242 modules/tables/builder-editor.php:487
+#: modules/tables/builder-editor.php:247 modules/tables/builder-editor.php:494
 msgid "Days"
 msgstr ""
 
-#: modules/tables/builder-editor.php:243 modules/tables/builder-editor.php:488
+#: modules/tables/builder-editor.php:248 modules/tables/builder-editor.php:495
 msgid "Hours"
 msgstr ""
 
-#: modules/tables/builder-editor.php:244 modules/tables/builder-editor.php:489
+#: modules/tables/builder-editor.php:249 modules/tables/builder-editor.php:496
 msgid "Mins"
 msgstr ""
 
-#: modules/tables/builder-editor.php:245 modules/tables/builder-editor.php:490
+#: modules/tables/builder-editor.php:250 modules/tables/builder-editor.php:497
 msgid "Secs"
 msgstr ""
 
-#: modules/tables/builder-editor.php:246 modules/tables/views/tpl/builderPage.php:66
+#: modules/tables/builder-editor.php:251 modules/tables/views/tpl/builderPage.php:66
 msgid "Objects"
 msgstr ""
 
-#: modules/tables/builder-editor.php:249 modules/tables/builder-editor.php:640
+#: modules/tables/builder-editor.php:254 modules/tables/builder-editor.php:647
 msgid "Badge"
 msgstr ""
 
-#: modules/tables/builder-editor.php:250
+#: modules/tables/builder-editor.php:255
 msgid "Search objects"
 msgstr ""
 
-#: modules/tables/builder-editor.php:251
+#: modules/tables/builder-editor.php:256
 msgid "Drag a tile into a cell, or select a cell and click a tile to add it. Select an object to change it to another one."
 msgstr ""
 
-#: modules/tables/builder-editor.php:252
+#: modules/tables/builder-editor.php:257
 msgid "Click a tile to change the selected object to it. Drag a tile into any cell to add it there."
 msgstr ""
 
-#: modules/tables/builder-editor.php:253
+#: modules/tables/builder-editor.php:258
 msgid "Click a tile to add it at the end of the selected cell, or drag it to the place you want."
 msgstr ""
 
-#: modules/tables/builder-editor.php:254
+#: modules/tables/builder-editor.php:259
 msgid "Select a cell or drag the tile into a cell."
 msgstr ""
 
-#: modules/tables/builder-editor.php:255
+#: modules/tables/builder-editor.php:260
 msgid "Add"
 msgstr ""
 
-#: modules/tables/builder-editor.php:256
+#: modules/tables/builder-editor.php:261
 msgid "Select a plan first, or drag the tile onto a plan."
 msgstr ""
 
-#: modules/tables/builder-editor.php:257
+#: modules/tables/builder-editor.php:262
 msgid "Change to"
 msgstr ""
 
-#: modules/tables/builder-editor.php:259
+#: modules/tables/builder-editor.php:264
 msgid "Your Text"
 msgstr ""
 
-#: modules/tables/builder-editor.php:260
+#: modules/tables/builder-editor.php:265
 msgid "Sign up"
 msgstr ""
 
-#: modules/tables/builder-editor.php:261
+#: modules/tables/builder-editor.php:266
 msgid " / month"
 msgstr ""
 
-#: modules/tables/builder-editor.php:265
+#: modules/tables/builder-editor.php:270
 msgid "Table structure"
 msgstr ""
 
-#: modules/tables/builder-editor.php:266 modules/tables/builder-editor.php:372
+#: modules/tables/builder-editor.php:271 modules/tables/builder-editor.php:379
 msgid "Rows"
 msgstr ""
 
-#: modules/tables/builder-editor.php:267
+#: modules/tables/builder-editor.php:272
 msgid "badge"
 msgstr ""
 
-#: modules/tables/builder-editor.php:268 modules/tables/builder-editor.php:336
+#: modules/tables/builder-editor.php:273 modules/tables/builder-editor.php:343
 msgid "Duplicate"
 msgstr ""
 
-#: modules/tables/builder-editor.php:272
+#: modules/tables/builder-editor.php:277
 msgid "Duplicate row"
 msgstr ""
 
-#: modules/tables/builder-editor.php:274 modules/tables/builder-editor.php:348
-#: modules/tables/views/tpl/builderPage.php:103
+#: modules/tables/builder-editor.php:279 modules/tables/builder-editor.php:355
+#: modules/tables/views/tpl/builderPage.php:104
 msgid "Move up"
 msgstr ""
 
-#: modules/tables/builder-editor.php:275 modules/tables/builder-editor.php:349
-#: modules/tables/views/tpl/builderPage.php:104
+#: modules/tables/builder-editor.php:280 modules/tables/builder-editor.php:356
+#: modules/tables/views/tpl/builderPage.php:105
 msgid "Move down"
 msgstr ""
 
-#: modules/tables/builder-editor.php:277
+#: modules/tables/builder-editor.php:282
 msgid "Move object"
 msgstr ""
 
-#: modules/tables/builder-editor.php:278
+#: modules/tables/builder-editor.php:283
 msgid "Delete object"
 msgstr ""
 
-#: modules/tables/builder-editor.php:279
+#: modules/tables/builder-editor.php:284
 msgid "Duplicate object"
 msgstr ""
 
-#: modules/tables/builder-editor.php:283
+#: modules/tables/builder-editor.php:288
 msgid "Table settings"
 msgstr ""
 
-#: modules/tables/builder-editor.php:284
+#: modules/tables/builder-editor.php:289
 msgid "Nothing selected · click any part of the table"
 msgstr ""
 
-#: modules/tables/builder-editor.php:285
+#: modules/tables/builder-editor.php:290
 msgid "Main"
 msgstr ""
 
-#: modules/tables/builder-editor.php:286 modules/tables/views/tpl/builderPage.php:68
+#: modules/tables/builder-editor.php:291 modules/tables/views/tpl/builderPage.php:68
 msgid "Design"
 msgstr ""
 
-#: modules/tables/builder-editor.php:288
+#: modules/tables/builder-editor.php:293
 msgid "Set width by"
 msgstr ""
 
-#: modules/tables/builder-editor.php:291
+#: modules/tables/builder-editor.php:296
 msgid "Table width"
 msgstr ""
 
-#: modules/tables/builder-editor.php:292
+#: modules/tables/builder-editor.php:297
 msgid "Measure"
 msgstr ""
 
-#: modules/tables/builder-editor.php:294 modules/tables/builder-editor.php:748
+#: modules/tables/builder-editor.php:299 modules/tables/builder-editor.php:755
 msgid "Text align"
 msgstr ""
 
-#: modules/tables/builder-editor.php:295 modules/tables/builder-editor.php:676 modules/tables/builder-editor.php:714
+#: modules/tables/builder-editor.php:300 modules/tables/builder-editor.php:683 modules/tables/builder-editor.php:721
 msgid "Left"
 msgstr ""
 
-#: modules/tables/builder-editor.php:296
+#: modules/tables/builder-editor.php:301
 msgid "Centre"
 msgstr ""
 
-#: modules/tables/builder-editor.php:297 modules/tables/builder-editor.php:674 modules/tables/builder-editor.php:716
+#: modules/tables/builder-editor.php:302 modules/tables/builder-editor.php:681 modules/tables/builder-editor.php:723
 msgid "Right"
 msgstr ""
 
-#: modules/tables/builder-editor.php:298 modules/tables/builder-editor.php:738
+#: modules/tables/builder-editor.php:303 modules/tables/builder-editor.php:745
 msgid "None"
 msgstr ""
 
-#: modules/tables/builder-editor.php:299 modules/tables/builder-editor.php:556
+#: modules/tables/builder-editor.php:304 modules/tables/builder-editor.php:563
 #: modules/tables/views/tpl/builderPage.php:85
 msgid "Plans"
 msgstr ""
 
-#: modules/tables/builder-editor.php:300
+#: modules/tables/builder-editor.php:305
 msgid "rows"
 msgstr ""
 
-#: modules/tables/builder-editor.php:301
+#: modules/tables/builder-editor.php:306
 msgid "Responsive"
 msgstr ""
 
-#: modules/tables/builder-editor.php:302
+#: modules/tables/builder-editor.php:307
 msgid "Min plan width"
 msgstr ""
 
-#: modules/tables/builder-editor.php:303
+#: modules/tables/builder-editor.php:308
 msgid "Loading"
 msgstr ""
 
-#: modules/tables/builder-editor.php:305
+#: modules/tables/builder-editor.php:310
 msgid "Off"
 msgstr ""
 
-#: modules/tables/builder-editor.php:306
+#: modules/tables/builder-editor.php:311
 msgid "Header first, table on click"
 msgstr ""
 
-#: modules/tables/builder-editor.php:307
+#: modules/tables/builder-editor.php:312
 msgid "Shown on the site, not in the editor."
 msgstr ""
 
-#: modules/tables/builder-editor.php:308
+#: modules/tables/builder-editor.php:313
 msgid "Rows and parts"
 msgstr ""
 
-#: modules/tables/builder-editor.php:309
+#: modules/tables/builder-editor.php:314
 msgid "Description column"
 msgstr ""
 
-#: modules/tables/builder-editor.php:310
+#: modules/tables/builder-editor.php:315
 msgid "Hide headers"
 msgstr ""
 
-#: modules/tables/builder-editor.php:311
+#: modules/tables/builder-editor.php:316
 msgid "Hide prices"
 msgstr ""
 
-#: modules/tables/builder-editor.php:312
+#: modules/tables/builder-editor.php:317
 msgid "Hide buttons"
 msgstr ""
 
-#: modules/tables/builder-editor.php:313
+#: modules/tables/builder-editor.php:318
 msgid "Space below plans"
 msgstr ""
 
-#: modules/tables/builder-editor.php:314 modules/tables/builder-editor.php:597
+#: modules/tables/builder-editor.php:319 modules/tables/builder-editor.php:604
 msgid "Look"
 msgstr ""
 
-#: modules/tables/builder-editor.php:316
+#: modules/tables/builder-editor.php:321
 msgid "Default"
 msgstr ""
 
-#: modules/tables/builder-editor.php:317 modules/tables/builder-editor.php:634 modules/tables/builder-editor.php:649
+#: modules/tables/builder-editor.php:322 modules/tables/builder-editor.php:641 modules/tables/builder-editor.php:656
 msgid "Background"
 msgstr ""
 
-#: modules/tables/builder-editor.php:318
-msgid "Header text"
-msgstr ""
-
-#: modules/tables/builder-editor.php:319
-msgid "Price text"
-msgstr ""
-
-#: modules/tables/builder-editor.php:320
-msgid "Rows text"
-msgstr ""
-
-#: modules/tables/builder-editor.php:321
-msgid "Placement and effects"
-msgstr ""
-
-#: modules/tables/builder-editor.php:322
-msgid "Table align"
-msgstr ""
-
 #: modules/tables/builder-editor.php:323
-msgid "Hover animation"
+msgid "Table background"
 msgstr ""
 
 #: modules/tables/builder-editor.php:324
-msgid "Plain tooltips"
+msgid "Plan background"
 msgstr ""
 
-#: modules/tables/builder-editor.php:326 modules/tables/builder-editor.php:491
-msgid "Style"
+#: modules/tables/builder-editor.php:325
+msgid "Header text"
 msgstr ""
 
-#: modules/tables/builder-editor.php:327 modules/tables/builder-editor.php:737
-msgid "Fill"
+#: modules/tables/builder-editor.php:326
+msgid "Price text"
+msgstr ""
+
+#: modules/tables/builder-editor.php:327
+msgid "Rows text"
 msgstr ""
 
 #: modules/tables/builder-editor.php:328
-msgid "Fill colour"
+msgid "Placement and effects"
 msgstr ""
 
 #: modules/tables/builder-editor.php:329
-msgid "Colour"
+msgid "Table align"
 msgstr ""
 
 #: modules/tables/builder-editor.php:330
+msgid "Hover animation"
+msgstr ""
+
+#: modules/tables/builder-editor.php:331
+msgid "Plain tooltips"
+msgstr ""
+
+#: modules/tables/builder-editor.php:333 modules/tables/builder-editor.php:498 modules/tables/builder-editor.php:920
+msgid "Style"
+msgstr ""
+
+#: modules/tables/builder-editor.php:334 modules/tables/builder-editor.php:744
+msgid "Fill"
+msgstr ""
+
+#: modules/tables/builder-editor.php:335
+msgid "Fill colour"
+msgstr ""
+
+#: modules/tables/builder-editor.php:336
+msgid "Colour"
+msgstr ""
+
+#: modules/tables/builder-editor.php:337
 msgid "Content"
 msgstr ""
 
-#: modules/tables/builder-editor.php:331 modules/templates/mod.php:140
+#: modules/tables/builder-editor.php:338 modules/templates/mod.php:142
 msgid "Actions"
 msgstr ""
 
-#: modules/tables/builder-editor.php:339
+#: modules/tables/builder-editor.php:346
 msgid "Move left"
 msgstr ""
 
-#: modules/tables/builder-editor.php:340
+#: modules/tables/builder-editor.php:347
 msgid "Move right"
 msgstr ""
 
-#: modules/tables/builder-editor.php:344
+#: modules/tables/builder-editor.php:351
 msgid "In every plan"
 msgstr ""
 
-#: modules/tables/builder-editor.php:345
+#: modules/tables/builder-editor.php:352
 msgid "Above"
 msgstr ""
 
-#: modules/tables/builder-editor.php:346
+#: modules/tables/builder-editor.php:353
 msgid "Below"
 msgstr ""
 
-#: modules/tables/builder-editor.php:352 modules/tables/views/tpl/builderPage.php:139
+#: modules/tables/builder-editor.php:359 modules/tables/views/tpl/builderPage.php:140
 msgid "URL"
 msgstr ""
 
-#: modules/tables/builder-editor.php:353 modules/tables/views/tpl/builderPage.php:141
+#: modules/tables/builder-editor.php:360 modules/tables/views/tpl/builderPage.php:142
 msgid "Open in a new window"
 msgstr ""
 
-#: modules/tables/builder-editor.php:354
+#: modules/tables/builder-editor.php:361
 msgid "Link title"
 msgstr ""
 
-#: modules/tables/builder-editor.php:356
+#: modules/tables/builder-editor.php:363
 msgid "Double-click the button on the canvas to change its text."
 msgstr ""
 
-#: modules/tables/builder-editor.php:357
+#: modules/tables/builder-editor.php:364
 msgid "Advanced"
 msgstr ""
 
-#: modules/tables/builder-editor.php:358
+#: modules/tables/builder-editor.php:365
 msgid "plans"
 msgstr ""
 
-#: modules/tables/builder-editor.php:361
+#: modules/tables/builder-editor.php:368
 msgid "Amount"
 msgstr ""
 
-#: modules/tables/builder-editor.php:362
+#: modules/tables/builder-editor.php:369
 msgid "Currency"
 msgstr ""
 
-#: modules/tables/builder-editor.php:363
+#: modules/tables/builder-editor.php:370
 msgid "Currency place"
 msgstr ""
 
-#: modules/tables/builder-editor.php:364
+#: modules/tables/builder-editor.php:371
 msgid "Before"
 msgstr ""
 
-#: modules/tables/builder-editor.php:365
+#: modules/tables/builder-editor.php:372
 msgid "After"
 msgstr ""
 
-#: modules/tables/builder-editor.php:366 modules/tables/builder-editor.php:506
+#: modules/tables/builder-editor.php:373 modules/tables/builder-editor.php:513
 msgid "Period"
 msgstr ""
 
-#: modules/tables/builder-editor.php:367 modules/tables/builder-editor.php:699
+#: modules/tables/builder-editor.php:374 modules/tables/builder-editor.php:706
 msgid "Old price"
 msgstr ""
 
-#: modules/tables/builder-editor.php:368
+#: modules/tables/builder-editor.php:375
 msgid "Small text"
 msgstr ""
 
-#: modules/tables/builder-editor.php:369
+#: modules/tables/builder-editor.php:376
 msgid "billed yearly"
 msgstr ""
 
-#: modules/tables/builder-editor.php:371
+#: modules/tables/builder-editor.php:378
 msgid "Text of"
 msgstr ""
 
-#: modules/tables/builder-editor.php:374 modules/tables/builder-editor.php:629 modules/tables/builder-editor.php:708
+#: modules/tables/builder-editor.php:381 modules/tables/builder-editor.php:636 modules/tables/builder-editor.php:715
 msgid "Weight"
 msgstr ""
 
-#: modules/tables/builder-editor.php:375
+#: modules/tables/builder-editor.php:382
 msgid "Line height"
 msgstr ""
 
-#: modules/tables/builder-editor.php:376
+#: modules/tables/builder-editor.php:383
 msgid "Size on phone"
 msgstr ""
 
-#: modules/tables/builder-editor.php:377
+#: modules/tables/builder-editor.php:384
 msgid "For every plan; 0 or empty: as the template has it."
 msgstr ""
 
-#: modules/tables/builder-editor.php:378
+#: modules/tables/builder-editor.php:385
 msgid "As is"
 msgstr ""
 
-#: modules/tables/builder-editor.php:379 modules/tables/builder-editor.php:630
+#: modules/tables/builder-editor.php:386 modules/tables/builder-editor.php:637
 msgid "Normal"
 msgstr ""
 
-#: modules/tables/builder-editor.php:382 modules/tables/builder-editor.php:600
+#: modules/tables/builder-editor.php:389 modules/tables/builder-editor.php:607
 msgid "Type"
 msgstr ""
 
-#: modules/tables/builder-editor.php:383
+#: modules/tables/builder-editor.php:390
 msgid "Rectangle"
 msgstr ""
 
-#: modules/tables/builder-editor.php:384
+#: modules/tables/builder-editor.php:391
 msgid "Corner"
 msgstr ""
 
-#: modules/tables/builder-editor.php:385
+#: modules/tables/builder-editor.php:392
 msgid "Corner cut"
 msgstr ""
 
-#: modules/tables/builder-editor.php:387
+#: modules/tables/builder-editor.php:394
 msgid "Text contrast"
 msgstr ""
 
-#: modules/tables/builder-editor.php:388
+#: modules/tables/builder-editor.php:395
 msgid "AA"
 msgstr ""
 
-#: modules/tables/builder-editor.php:389
+#: modules/tables/builder-editor.php:396
 msgid "AA for large text"
 msgstr ""
 
-#: modules/tables/builder-editor.php:390
+#: modules/tables/builder-editor.php:397
 msgid "Low"
 msgstr ""
 
-#: modules/tables/builder-editor.php:391
+#: modules/tables/builder-editor.php:398
 msgid "WCAG: 4.5 : 1 for text, 3 : 1 for large text. Pictures and gradients behind the text are not counted."
 msgstr ""
 
-#: modules/tables/builder-editor.php:392
+#: modules/tables/builder-editor.php:399
 msgid "Button style"
 msgstr ""
 
-#: modules/tables/builder-editor.php:393
+#: modules/tables/builder-editor.php:400
 msgid "Template style"
 msgstr ""
 
-#: modules/tables/builder-editor.php:394
+#: modules/tables/builder-editor.php:401
 msgid "Custom style"
 msgstr ""
 
-#: modules/tables/builder-editor.php:395
+#: modules/tables/builder-editor.php:402
 msgid "Custom style: your own colours for the text and the button, and for the hover."
 msgstr ""
 
-#: modules/tables/builder-editor.php:397
+#: modules/tables/builder-editor.php:404
 msgid "Button colour"
 msgstr ""
 
-#: modules/tables/builder-editor.php:398 modules/tables/builder-editor.php:445
+#: modules/tables/builder-editor.php:405 modules/tables/builder-editor.php:452
 msgid "Hover"
 msgstr ""
 
-#: modules/tables/builder-editor.php:399 modules/tables/builder-editor.php:402
+#: modules/tables/builder-editor.php:406 modules/tables/builder-editor.php:409
 msgid "Save badge"
 msgstr ""
 
-#: modules/tables/builder-editor.php:400
+#: modules/tables/builder-editor.php:407
 msgid "Save 20%"
 msgstr ""
 
-#: modules/tables/builder-editor.php:401
+#: modules/tables/builder-editor.php:408
 msgid "The small field after a name is its badge, such as \"Save 20%\". Empty: no badge."
 msgstr ""
 
-#: modules/tables/builder-editor.php:403
+#: modules/tables/builder-editor.php:410
 msgid "Payment"
 msgstr ""
 
-#: modules/tables/builder-editor.php:405
+#: modules/tables/builder-editor.php:412
 msgid "WooCommerce product"
 msgstr ""
 
-#: modules/tables/builder-editor.php:406
+#: modules/tables/builder-editor.php:413
 msgid "PayPal, Stripe (Link), Paddle, Gumroad and Mollie links work with PRO."
 msgstr ""
 
-#: modules/tables/builder-editor.php:407
+#: modules/tables/builder-editor.php:414
 msgid "WooCommerce is needed. Without it the button opens the fallback link, or is hidden on the site."
 msgstr ""
 
-#: modules/tables/builder-editor.php:408
+#: modules/tables/builder-editor.php:415
 msgid "Product"
 msgstr ""
 
-#: modules/tables/builder-editor.php:409
+#: modules/tables/builder-editor.php:416
 msgid "None yet"
 msgstr ""
 
-#: modules/tables/builder-editor.php:410
+#: modules/tables/builder-editor.php:417
 msgid "Find a product"
 msgstr ""
 
-#: modules/tables/builder-editor.php:411
+#: modules/tables/builder-editor.php:418
 msgid "Nothing found"
 msgstr ""
 
-#: modules/tables/builder-editor.php:412
+#: modules/tables/builder-editor.php:419
 msgid "The shop cannot be searched now."
 msgstr ""
 
-#: modules/tables/builder-editor.php:413
+#: modules/tables/builder-editor.php:420
 msgid "After adding"
 msgstr ""
 
-#: modules/tables/builder-editor.php:414
+#: modules/tables/builder-editor.php:421
 msgid "Cart"
 msgstr ""
 
-#: modules/tables/builder-editor.php:415
+#: modules/tables/builder-editor.php:422
 msgid "Checkout"
 msgstr ""
 
-#: modules/tables/builder-editor.php:416
+#: modules/tables/builder-editor.php:423
 msgid "Stay"
 msgstr ""
 
-#: modules/tables/builder-editor.php:417
+#: modules/tables/builder-editor.php:424
 msgid "WooCommerce shows \"added to your cart\" on the same page."
 msgstr ""
 
-#: modules/tables/builder-editor.php:418
+#: modules/tables/builder-editor.php:425
 msgid "Coupon"
 msgstr ""
 
-#: modules/tables/builder-editor.php:419 modules/tables/builder-editor.php:763
+#: modules/tables/builder-editor.php:426 modules/tables/builder-editor.php:787
 msgid "Optional"
 msgstr ""
 
-#: modules/tables/builder-editor.php:420
+#: modules/tables/builder-editor.php:427
 msgid "Applied after the product is added, if WooCommerce accepts it."
 msgstr ""
 
-#: modules/tables/builder-editor.php:421
+#: modules/tables/builder-editor.php:428
 msgid "Fallback link"
 msgstr ""
 
-#: modules/tables/builder-editor.php:422
+#: modules/tables/builder-editor.php:429
 msgid "Opened when WooCommerce is off. Empty: the button is hidden then."
 msgstr ""
 
-#: modules/tables/builder-editor.php:423
+#: modules/tables/builder-editor.php:430
 msgid "Payment link"
 msgstr ""
 
 #. translators: %s: PayPal, Gumroad or Mollie
-#: modules/tables/builder-editor.php:425
+#: modules/tables/builder-editor.php:432
 #, php-format
 msgid "The payment link from your %s account. Only this public link is stored: no keys."
 msgstr ""
 
-#: modules/tables/builder-editor.php:426
+#: modules/tables/builder-editor.php:433
 msgid "A Stripe Payment Link (https://buy.stripe.com/…): buyers pay by card or in one click with Link. It also works for shops that moved from Lemon Squeezy. Only this public link is stored: no keys."
 msgstr ""
 
-#: modules/tables/builder-editor.php:427
+#: modules/tables/builder-editor.php:434
 msgid "In Paddle: Checkout → Hosted checkouts, copy the link of the checkout (https://pay.paddle.io/hsc_…). Only this public link is stored: no keys."
 msgstr ""
 
-#: modules/tables/builder-editor.php:428
+#: modules/tables/builder-editor.php:435
 msgid "Modern layout"
 msgstr ""
 
-#: modules/tables/builder-editor.php:429
+#: modules/tables/builder-editor.php:436
 msgid "The plans share the width of the place the table is in, and take a phone layout where it is narrow. Off: the layout as before."
 msgstr ""
 
-#: modules/tables/builder-editor.php:430
+#: modules/tables/builder-editor.php:437
 msgid "Phone layout"
 msgstr ""
 
-#: modules/tables/builder-editor.php:431
+#: modules/tables/builder-editor.php:438
 msgid "Stack"
 msgstr ""
 
-#: modules/tables/builder-editor.php:432
+#: modules/tables/builder-editor.php:439
 msgid "Swipe"
 msgstr ""
 
-#: modules/tables/builder-editor.php:433 modules/tables/builder-editor.php:495
+#: modules/tables/builder-editor.php:440 modules/tables/builder-editor.php:502
 msgid "Labels"
 msgstr ""
 
-#: modules/tables/builder-editor.php:434
+#: modules/tables/builder-editor.php:441
 msgid "Tabs"
 msgstr ""
 
-#: modules/tables/builder-editor.php:435
+#: modules/tables/builder-editor.php:442
 msgid "Plans one under another."
 msgstr ""
 
-#: modules/tables/builder-editor.php:436
+#: modules/tables/builder-editor.php:443
 msgid "Plans side by side; visitors swipe between them."
 msgstr ""
 
-#: modules/tables/builder-editor.php:437
+#: modules/tables/builder-editor.php:444
 msgid "Plans one under another; every row shows its name from the description column."
 msgstr ""
 
-#: modules/tables/builder-editor.php:438
+#: modules/tables/builder-editor.php:445
 msgid "A tab for every plan; one plan at a time (\"Most popular\" first)."
 msgstr ""
 
-#: modules/tables/builder-editor.php:439
+#: modules/tables/builder-editor.php:446
 msgid "Phone layout below"
 msgstr ""
 
-#: modules/tables/builder-editor.php:440
+#: modules/tables/builder-editor.php:447
 msgid "The width of the place the table is in, not of the screen."
 msgstr ""
 
-#: modules/tables/builder-editor.php:441
+#: modules/tables/builder-editor.php:448
 msgid "Two options with buttons in Free. More options, radio buttons and a list: PRO."
 msgstr ""
 
-#: modules/tables/builder-editor.php:442
+#: modules/tables/builder-editor.php:449
 msgid "This switch has PRO features (more than two options, radio buttons or a list). It works with PRO and stays in the table."
 msgstr ""
 
-#: modules/tables/builder-editor.php:443
+#: modules/tables/builder-editor.php:450
 msgid "More than two options: PRO"
 msgstr ""
 
-#: modules/tables/builder-editor.php:444
+#: modules/tables/builder-editor.php:451
 msgid "Tooltips open on"
 msgstr ""
 
-#: modules/tables/builder-editor.php:446
+#: modules/tables/builder-editor.php:453
 msgid "Click"
 msgstr ""
 
-#: modules/tables/builder-editor.php:447
+#: modules/tables/builder-editor.php:454
 msgid "Tooltip look"
 msgstr ""
 
-#: modules/tables/builder-editor.php:448
+#: modules/tables/builder-editor.php:455 modules/tables/builder-editor.php:828
 msgid "Classic"
 msgstr ""
 
-#: modules/tables/builder-editor.php:449
+#: modules/tables/builder-editor.php:456
 msgid "Light"
 msgstr ""
 
-#: modules/tables/builder-editor.php:450
+#: modules/tables/builder-editor.php:457 modules/tables/builder-editor.php:828
 msgid "Dark"
 msgstr ""
 
-#: modules/tables/builder-editor.php:451
+#: modules/tables/builder-editor.php:458
 msgid "Tooltips are set on a row cell: Row → Tooltip."
 msgstr ""
 
-#: modules/tables/builder-editor.php:452
+#: modules/tables/builder-editor.php:459
 msgid "Merge this cell"
 msgstr ""
 
-#: modules/tables/builder-editor.php:453
+#: modules/tables/builder-editor.php:460
 msgid "With the cell above"
 msgstr ""
 
-#: modules/tables/builder-editor.php:454
+#: modules/tables/builder-editor.php:461
 msgid "With the cell below"
 msgstr ""
 
-#: modules/tables/builder-editor.php:455
+#: modules/tables/builder-editor.php:462
 msgid "Split"
 msgstr ""
 
 #. translators: %d: number of rows
-#: modules/tables/builder-editor.php:457
+#: modules/tables/builder-editor.php:464
 #, php-format
 msgid "This cell covers %d rows of its plan. Rows of a table with merged cells are not moved; split them first."
 msgstr ""
 
-#: modules/tables/builder-editor.php:463
+#: modules/tables/builder-editor.php:470
 msgid "WooCommerce is needed. Without it the saved text shows."
 msgstr ""
 
-#: modules/tables/builder-editor.php:464
+#: modules/tables/builder-editor.php:471
 msgid "Show"
 msgstr ""
 
-#: modules/tables/builder-editor.php:465
+#: modules/tables/builder-editor.php:472
 msgid "Name"
 msgstr ""
 
-#: modules/tables/builder-editor.php:467
+#: modules/tables/builder-editor.php:474
 msgid "Picture"
 msgstr ""
 
-#: modules/tables/builder-editor.php:468
+#: modules/tables/builder-editor.php:475
 msgid "The editor shows the value of now; with PRO the site always shows the shop’s current one."
 msgstr ""
 
-#: modules/tables/builder-editor.php:469
+#: modules/tables/builder-editor.php:476
 msgid "The editor shows the value of now; the site always shows the shop’s current one."
 msgstr ""
 
-#: modules/tables/builder-editor.php:470
+#: modules/tables/builder-editor.php:477
 msgid "Value"
 msgstr ""
 
-#: modules/tables/builder-editor.php:471 modules/tables/builder-editor.php:523 modules/tables/builder-editor.php:574
-#: modules/templates/mod.php:137
+#: modules/tables/builder-editor.php:478 modules/tables/builder-editor.php:530 modules/tables/builder-editor.php:581
+#: modules/templates/mod.php:139
 msgid "Label"
 msgstr ""
 
-#: modules/tables/builder-editor.php:472
+#: modules/tables/builder-editor.php:479
 msgid "Show the value"
 msgstr ""
 
-#: modules/tables/builder-editor.php:473
+#: modules/tables/builder-editor.php:480
 msgid "Inside"
 msgstr ""
 
-#: modules/tables/builder-editor.php:474 modules/tables/builder-editor.php:721
+#: modules/tables/builder-editor.php:481 modules/tables/builder-editor.php:728
 msgid "Height"
 msgstr ""
 
-#: modules/tables/builder-editor.php:475 modules/tables/builder-editor.php:667
+#: modules/tables/builder-editor.php:482 modules/tables/builder-editor.php:674
 msgid "Width"
 msgstr ""
 
-#: modules/tables/builder-editor.php:477
+#: modules/tables/builder-editor.php:484
 msgid "Ends"
 msgstr ""
 
 #. translators: %s: the time zone of the site, as Europe/Berlin or +01:00
-#: modules/tables/builder-editor.php:479
+#: modules/tables/builder-editor.php:486
 #, php-format
 msgid "Time of the site (%s): the offer ends at the same moment for every visitor."
 msgstr ""
 
-#: modules/tables/builder-editor.php:480
+#: modules/tables/builder-editor.php:487
 msgid "The visitor’s local time."
 msgstr ""
 
-#: modules/tables/builder-editor.php:481
+#: modules/tables/builder-editor.php:488
 msgid "Counts down with PRO. Without PRO the text shows the end date."
 msgstr ""
 
-#: modules/tables/builder-editor.php:482
+#: modules/tables/builder-editor.php:489
 msgid "Text before"
 msgstr ""
 
-#: modules/tables/builder-editor.php:484
+#: modules/tables/builder-editor.php:491
 msgid "Text when it ends"
 msgstr ""
 
-#: modules/tables/builder-editor.php:493
+#: modules/tables/builder-editor.php:500
 msgid "Tiles"
 msgstr ""
 
-#: modules/tables/builder-editor.php:494
+#: modules/tables/builder-editor.php:501 modules/tables/builder-editor.php:831
 msgid "Outline"
 msgstr ""
 
-#: modules/tables/builder-editor.php:496
+#: modules/tables/builder-editor.php:503
 msgid "Four words, separated by commas: days, hours, minutes, seconds."
 msgstr ""
 
-#: modules/tables/builder-editor.php:498
+#: modules/tables/builder-editor.php:505
 msgid "Stars"
 msgstr ""
 
-#: modules/tables/builder-editor.php:499
+#: modules/tables/builder-editor.php:506
 msgid "Show the number"
 msgstr ""
 
-#: modules/tables/builder-editor.php:502
+#: modules/tables/builder-editor.php:509
 msgid "Statistics"
 msgstr ""
 
-#: modules/tables/builder-editor.php:503
+#: modules/tables/builder-editor.php:510
 msgid "Count views and clicks"
 msgstr ""
 
-#: modules/tables/builder-editor.php:504
+#: modules/tables/builder-editor.php:511
 msgid "Views of each plan and clicks on its buttons, per day. Nothing about visitors is kept: no IP address, no cookie. Your own visits and bots are not counted. Counts start when the table is saved."
 msgstr ""
 
-#: modules/tables/builder-editor.php:505
+#: modules/tables/builder-editor.php:512
 msgid "Needs Pricing Tables PRO 1.9.0 or later."
 msgstr ""
 
 #. translators: %d: a number of days
-#: modules/tables/builder-editor.php:508
+#: modules/tables/builder-editor.php:515
 #, php-format
 msgid "%d days"
 msgstr ""
 
-#: modules/tables/builder-editor.php:509
+#: modules/tables/builder-editor.php:516
 msgid "Refresh"
 msgstr ""
 
-#: modules/tables/builder-editor.php:510 modules/tables/builder-editor.php:686
+#: modules/tables/builder-editor.php:517 modules/tables/builder-editor.php:693
 msgid "Reset"
 msgstr ""
 
-#: modules/tables/builder-editor.php:511
+#: modules/tables/builder-editor.php:518
 msgid "Delete the views and clicks counted for this table? This cannot be undone."
 msgstr ""
 
-#: modules/tables/builder-editor.php:512
+#: modules/tables/builder-editor.php:519
 msgid "The statistics could not be loaded."
 msgstr ""
 
-#: modules/tables/builder-editor.php:513
+#: modules/tables/builder-editor.php:520
 msgid "Loading…"
 msgstr ""
 
-#: modules/tables/builder-editor.php:514
+#: modules/tables/builder-editor.php:521
 msgid "Nothing counted in these days yet."
 msgstr ""
 
-#: modules/tables/builder-editor.php:515
+#: modules/tables/builder-editor.php:522
 msgid "Views"
 msgstr ""
 
-#: modules/tables/builder-editor.php:516
+#: modules/tables/builder-editor.php:523
 msgid "Clicks"
 msgstr ""
 
-#: modules/tables/builder-editor.php:517
+#: modules/tables/builder-editor.php:524
 msgid "Click rate"
 msgstr ""
 
 #. translators: %s: a date
-#: modules/tables/builder-editor.php:519
+#: modules/tables/builder-editor.php:526
 #, php-format
 msgid "Counted since %s."
 msgstr ""
 
-#: modules/tables/builder-editor.php:520
+#: modules/tables/builder-editor.php:527
 msgid "Usage pricing"
 msgstr ""
 
-#: modules/tables/builder-editor.php:522
+#: modules/tables/builder-editor.php:529
 msgid "Visitors choose how many (users, seats, GB); the price of every plan follows. Set the price per unit in each plan. Shown on the site."
 msgstr ""
 
-#: modules/tables/builder-editor.php:524
+#: modules/tables/builder-editor.php:531
 msgid "Users"
 msgstr ""
 
-#: modules/tables/builder-editor.php:525 modules/tables/builder-editor.php:581
+#: modules/tables/builder-editor.php:532 modules/tables/builder-editor.php:588
 msgid "From"
 msgstr ""
 
-#: modules/tables/builder-editor.php:526
+#: modules/tables/builder-editor.php:533
 msgid "To"
 msgstr ""
 
-#: modules/tables/builder-editor.php:527
+#: modules/tables/builder-editor.php:534
 msgid "Step"
 msgstr ""
 
-#: modules/tables/builder-editor.php:528
+#: modules/tables/builder-editor.php:535
 msgid "At first"
 msgstr ""
 
-#: modules/tables/builder-editor.php:529
+#: modules/tables/builder-editor.php:536
 msgid "Price by usage"
 msgstr ""
 
-#: modules/tables/builder-editor.php:530
+#: modules/tables/builder-editor.php:537
 msgid "Base price"
 msgstr ""
 
-#: modules/tables/builder-editor.php:531
+#: modules/tables/builder-editor.php:538
 msgid "Per unit"
 msgstr ""
 
-#: modules/tables/builder-editor.php:532
+#: modules/tables/builder-editor.php:539
 msgid "Price = base + per unit × the value of the slider."
 msgstr ""
 
-#: modules/tables/builder-editor.php:533
+#: modules/tables/builder-editor.php:540
 msgid "Needs a Price object in this plan (Objects → Price)."
 msgstr ""
 
-#: modules/tables/builder-editor.php:534
+#: modules/tables/builder-editor.php:541
 msgid "Who sees it"
 msgstr ""
 
-#: modules/tables/builder-editor.php:535
+#: modules/tables/builder-editor.php:542
 msgid "Show to"
 msgstr ""
 
-#: modules/tables/builder-editor.php:536
+#: modules/tables/builder-editor.php:543
 msgid "Everyone"
 msgstr ""
 
-#: modules/tables/builder-editor.php:537
+#: modules/tables/builder-editor.php:544
 msgid "Logged in"
 msgstr ""
 
-#: modules/tables/builder-editor.php:538
+#: modules/tables/builder-editor.php:545
 msgid "Not logged in"
 msgstr ""
 
-#: modules/tables/builder-editor.php:539 modules/tables/builder-editor.php:580
+#: modules/tables/builder-editor.php:546 modules/tables/builder-editor.php:587
 msgid "Works with PRO. Without PRO the plan is always shown."
 msgstr ""
 
-#: modules/tables/builder-editor.php:540
+#: modules/tables/builder-editor.php:547
 msgid "Only with URL parameter"
 msgstr ""
 
-#: modules/tables/builder-editor.php:541
+#: modules/tables/builder-editor.php:548
 msgid "For example a plan only for a campaign link. With a page cache plugin, addresses with this parameter must be cached apart (see its settings)."
 msgstr ""
 
-#: modules/tables/builder-editor.php:542
+#: modules/tables/builder-editor.php:549
 msgid "Group heading"
 msgstr ""
 
-#: modules/tables/builder-editor.php:543
+#: modules/tables/builder-editor.php:550
 msgid "Visitors open and close the rows below it, down to the next heading (PRO)."
 msgstr ""
 
-#: modules/tables/builder-editor.php:544
+#: modules/tables/builder-editor.php:551
 msgid "Visitors open and close the rows below it, down to the next heading."
 msgstr ""
 
-#: modules/tables/builder-editor.php:545
+#: modules/tables/builder-editor.php:552
 msgid "Groups start closed"
 msgstr ""
 
-#: modules/tables/builder-editor.php:546
+#: modules/tables/builder-editor.php:553
 msgid "For rows marked \"Group heading\" (Row panel). Shown on the site."
 msgstr ""
 
-#: modules/tables/builder-editor.php:547
+#: modules/tables/builder-editor.php:554
 msgid "Plans come in"
 msgstr ""
 
-#: modules/tables/builder-editor.php:548
+#: modules/tables/builder-editor.php:555
 msgid "Fade"
 msgstr ""
 
-#: modules/tables/builder-editor.php:549
+#: modules/tables/builder-editor.php:556
 msgid "Rise"
 msgstr ""
 
-#: modules/tables/builder-editor.php:550 modules/tables/builder-editor.php:741
+#: modules/tables/builder-editor.php:557 modules/tables/builder-editor.php:748
 msgid "Zoom"
 msgstr ""
 
-#: modules/tables/builder-editor.php:551
+#: modules/tables/builder-editor.php:558
 msgid "One after another, when the table scrolls into view (not for visitors who turned motion off). Shown on the site."
 msgstr ""
 
-#: modules/tables/builder-editor.php:552
+#: modules/tables/builder-editor.php:559
 msgid "Sticky plan headers"
 msgstr ""
 
-#: modules/tables/builder-editor.php:553
+#: modules/tables/builder-editor.php:560
 msgid "Plan names stay at the top of the window while a long table scrolls. Shown on the site."
 msgstr ""
 
-#: modules/tables/builder-editor.php:554 modules/tables/builder-editor.php:632
+#: modules/tables/builder-editor.php:561 modules/tables/builder-editor.php:639
 msgid "Space above"
 msgstr ""
 
-#: modules/tables/builder-editor.php:555
+#: modules/tables/builder-editor.php:562
 msgid "For a fixed menu of the theme; the WordPress toolbar is counted already."
 msgstr ""
 
-#: modules/tables/builder-editor.php:557
+#: modules/tables/builder-editor.php:564
 msgid "Gap between plans"
 msgstr ""
 
-#: modules/tables/builder-editor.php:558 modules/tables/builder-editor.php:717
+#: modules/tables/builder-editor.php:565 modules/tables/builder-editor.php:724
 msgid "Corner radius"
 msgstr ""
 
-#: modules/tables/builder-editor.php:559 modules/tables/builder-editor.php:720
+#: modules/tables/builder-editor.php:566 modules/tables/builder-editor.php:727
 msgid "Shadow"
 msgstr ""
 
-#: modules/tables/builder-editor.php:560
+#: modules/tables/builder-editor.php:567
 msgid "Soft"
 msgstr ""
 
-#: modules/tables/builder-editor.php:561
+#: modules/tables/builder-editor.php:568
 msgid "Medium"
 msgstr ""
 
-#: modules/tables/builder-editor.php:562
+#: modules/tables/builder-editor.php:569
 msgid "Strong"
 msgstr ""
 
-#: modules/tables/builder-editor.php:563 modules/tables/builder-editor.php:607 modules/tables/builder-editor.php:718
+#: modules/tables/builder-editor.php:570 modules/tables/builder-editor.php:614 modules/tables/builder-editor.php:725
 msgid "Border"
 msgstr ""
 
-#: modules/tables/builder-editor.php:564 modules/tables/builder-editor.php:719
+#: modules/tables/builder-editor.php:571 modules/tables/builder-editor.php:726
 msgid "Border colour"
 msgstr ""
 
-#: modules/tables/builder-editor.php:565
+#: modules/tables/builder-editor.php:572
 msgid "For every plan of the table. Nothing set: the look of the template."
 msgstr ""
 
-#: modules/tables/builder-editor.php:566
+#: modules/tables/builder-editor.php:573
 msgid "Shown on"
 msgstr ""
 
-#: modules/tables/builder-editor.php:567
+#: modules/tables/builder-editor.php:574
 msgid "Hidden parts are faded on the canvas and left out on the site."
 msgstr ""
 
-#: modules/tables/builder-editor.php:573
+#: modules/tables/builder-editor.php:580
 msgid "A ring, a shadow and a label above the plan."
 msgstr ""
 
-#: modules/tables/builder-editor.php:575
+#: modules/tables/builder-editor.php:582
 msgid "The same for every featured plan of the table."
 msgstr ""
 
-#: modules/tables/builder-editor.php:576
+#: modules/tables/builder-editor.php:583
 msgid "Keep the same height when switching options"
 msgstr ""
 
-#: modules/tables/builder-editor.php:577
+#: modules/tables/builder-editor.php:584
 msgid "Prices, buttons and rows take the height of their tallest option, so the table does not jump when visitors switch. Shown on the site."
 msgstr ""
 
-#: modules/tables/builder-editor.php:578
+#: modules/tables/builder-editor.php:585
 msgid "Show on dates"
 msgstr ""
 
-#: modules/tables/builder-editor.php:579
+#: modules/tables/builder-editor.php:586
 msgid "The plan is shown only between these dates (the visitor’s date). The editor always shows it."
 msgstr ""
 
-#: modules/tables/builder-editor.php:585
+#: modules/tables/builder-editor.php:592
 msgid "The switch works with PRO. A switch made with PRO stays in the table."
 msgstr ""
 
-#: modules/tables/builder-editor.php:588
+#: modules/tables/builder-editor.php:595
 msgid "Options"
 msgstr ""
 
-#: modules/tables/builder-editor.php:590
+#: modules/tables/builder-editor.php:597
 msgid "Default option"
 msgstr ""
 
-#: modules/tables/builder-editor.php:591
+#: modules/tables/builder-editor.php:598
 msgid "Rename option"
 msgstr ""
 
-#: modules/tables/builder-editor.php:592
+#: modules/tables/builder-editor.php:599
 msgid "Move option"
 msgstr ""
 
-#: modules/tables/builder-editor.php:593
+#: modules/tables/builder-editor.php:600
 msgid "Delete option"
 msgstr ""
 
-#: modules/tables/builder-editor.php:594
+#: modules/tables/builder-editor.php:601
 msgid "Add option"
 msgstr ""
 
-#: modules/tables/builder-editor.php:595
+#: modules/tables/builder-editor.php:602
 msgid "Option"
 msgstr ""
 
-#: modules/tables/builder-editor.php:596
+#: modules/tables/builder-editor.php:603
 msgid "A new option starts as a copy of what each box shows now. The dot marks the option visitors see first."
 msgstr ""
 
-#: modules/tables/builder-editor.php:598
+#: modules/tables/builder-editor.php:605
 msgid "Heading"
 msgstr ""
 
-#: modules/tables/builder-editor.php:599
+#: modules/tables/builder-editor.php:606
 msgid "Choose your billing"
 msgstr ""
 
-#: modules/tables/builder-editor.php:601
+#: modules/tables/builder-editor.php:608
 msgid "Buttons"
 msgstr ""
 
-#: modules/tables/builder-editor.php:602
+#: modules/tables/builder-editor.php:609
 msgid "Radio"
 msgstr ""
 
-#: modules/tables/builder-editor.php:604 modules/tables/builder-editor.php:643
+#: modules/tables/builder-editor.php:611 modules/tables/builder-editor.php:650
 msgid "Position"
 msgstr ""
 
-#: modules/tables/builder-editor.php:605 modules/tables/builder-editor.php:614 modules/tables/builder-editor.php:675
-#: modules/tables/builder-editor.php:747
+#: modules/tables/builder-editor.php:612 modules/tables/builder-editor.php:621 modules/tables/builder-editor.php:682
+#: modules/tables/builder-editor.php:754
 msgid "Bottom"
 msgstr ""
 
-#: modules/tables/builder-editor.php:606 modules/tables/builder-editor.php:713
+#: modules/tables/builder-editor.php:613 modules/tables/builder-editor.php:720
 msgid "Align"
 msgstr ""
 
-#: modules/tables/builder-editor.php:608
+#: modules/tables/builder-editor.php:615
 msgid "Chosen option"
 msgstr ""
 
-#: modules/tables/builder-editor.php:609
+#: modules/tables/builder-editor.php:616
 msgid "Chosen text"
 msgstr ""
 
-#: modules/tables/builder-editor.php:610
+#: modules/tables/builder-editor.php:617
 msgid "Other text"
 msgstr ""
 
-#: modules/tables/builder-editor.php:611
+#: modules/tables/builder-editor.php:618
 msgid "Vertical align"
 msgstr ""
 
-#: modules/tables/builder-editor.php:612 modules/tables/builder-editor.php:646 modules/tables/builder-editor.php:673
-#: modules/tables/builder-editor.php:745
+#: modules/tables/builder-editor.php:619 modules/tables/builder-editor.php:653 modules/tables/builder-editor.php:680
+#: modules/tables/builder-editor.php:752
 msgid "Top"
 msgstr ""
 
-#: modules/tables/builder-editor.php:613 modules/tables/builder-editor.php:746
+#: modules/tables/builder-editor.php:620 modules/tables/builder-editor.php:753
 msgid "Middle"
 msgstr ""
 
-#: modules/tables/builder-editor.php:615
+#: modules/tables/builder-editor.php:622
 msgid "Where the content of the row sits when another plan makes the row taller."
 msgstr ""
 
-#: modules/tables/builder-editor.php:616
+#: modules/tables/builder-editor.php:623
 msgid "Layout"
 msgstr ""
 
-#: modules/tables/builder-editor.php:617
+#: modules/tables/builder-editor.php:624
 msgid "Place in the line"
 msgstr ""
 
-#: modules/tables/builder-editor.php:619
+#: modules/tables/builder-editor.php:626
 msgid "Inline"
 msgstr ""
 
-#: modules/tables/builder-editor.php:620
+#: modules/tables/builder-editor.php:627
 msgid "Block"
 msgstr ""
 
-#: modules/tables/builder-editor.php:621
+#: modules/tables/builder-editor.php:628
 msgid "Inline: next to the other objects of the cell, side by side. Block: on a line of its own."
 msgstr ""
 
-#: modules/tables/builder-editor.php:622
+#: modules/tables/builder-editor.php:629
 msgid "Styling the switch: PRO"
 msgstr ""
 
-#: modules/tables/builder-editor.php:623
+#: modules/tables/builder-editor.php:630
 msgid "Free shows the switch in the look of the template. Its colours, shape, size, font, spacing and place are PRO."
 msgstr ""
 
-#: modules/tables/builder-editor.php:624
+#: modules/tables/builder-editor.php:631
 msgid "Table font"
 msgstr ""
 
-#: modules/tables/builder-editor.php:627
+#: modules/tables/builder-editor.php:634
 msgid "Rounding"
 msgstr ""
 
-#: modules/tables/builder-editor.php:633
+#: modules/tables/builder-editor.php:640
 msgid "Space below"
 msgstr ""
 
-#: modules/tables/builder-editor.php:635
+#: modules/tables/builder-editor.php:642
 msgid "Border width"
 msgstr ""
 
-#: modules/tables/builder-editor.php:636
+#: modules/tables/builder-editor.php:643
 msgid "Save badge text"
 msgstr ""
 
-#: modules/tables/builder-editor.php:637
+#: modules/tables/builder-editor.php:644
 msgid "Save badge place"
 msgstr ""
 
-#: modules/tables/builder-editor.php:638
+#: modules/tables/builder-editor.php:645
 msgid "Beside the name"
 msgstr ""
 
-#: modules/tables/builder-editor.php:639
+#: modules/tables/builder-editor.php:646
 msgid "Above the option"
 msgstr ""
 
-#: modules/tables/builder-editor.php:641
+#: modules/tables/builder-editor.php:648
 msgid "SALE!"
 msgstr ""
 
-#: modules/tables/builder-editor.php:644
+#: modules/tables/builder-editor.php:651
 msgid "Left side"
 msgstr ""
 
-#: modules/tables/builder-editor.php:645
+#: modules/tables/builder-editor.php:652
 msgid "Top left corner"
 msgstr ""
 
-#: modules/tables/builder-editor.php:647
+#: modules/tables/builder-editor.php:654
 msgid "Top right corner"
 msgstr ""
 
-#: modules/tables/builder-editor.php:648
+#: modules/tables/builder-editor.php:655
 msgid "Right side"
 msgstr ""
 
-#: modules/tables/builder-editor.php:652
+#: modules/tables/builder-editor.php:659
 msgid "CSS classes"
 msgstr ""
 
-#: modules/tables/builder-editor.php:653
+#: modules/tables/builder-editor.php:660
 msgid "Separate classes with spaces. The classes of the plugin itself are kept and not shown here."
 msgstr ""
 
-#: modules/tables/builder-editor.php:654
+#: modules/tables/builder-editor.php:661
 msgid "Inline style"
 msgstr ""
 
-#: modules/tables/builder-editor.php:656
+#: modules/tables/builder-editor.php:663
 msgid "Find an icon"
 msgstr ""
 
-#: modules/tables/builder-editor.php:657
+#: modules/tables/builder-editor.php:664
 msgid "Type to find more icons"
 msgstr ""
 
-#: modules/tables/builder-editor.php:658
+#: modules/tables/builder-editor.php:665
 msgid "No icon found"
 msgstr ""
 
-#: modules/tables/builder-editor.php:659
+#: modules/tables/builder-editor.php:666
 msgid "Icon size"
 msgstr ""
 
-#: modules/tables/builder-editor.php:661
+#: modules/tables/builder-editor.php:668
 msgid "Choose an image"
 msgstr ""
 
-#: modules/tables/builder-editor.php:662
+#: modules/tables/builder-editor.php:669
 msgid "Use this image"
 msgstr ""
 
-#: modules/tables/builder-editor.php:663
+#: modules/tables/builder-editor.php:670
 msgid "The media library is not available for your account."
 msgstr ""
 
-#: modules/tables/builder-editor.php:664
+#: modules/tables/builder-editor.php:671
 msgid "Alt text"
 msgstr ""
 
-#: modules/tables/builder-editor.php:666
+#: modules/tables/builder-editor.php:673
 msgid "YouTube / Vimeo"
 msgstr ""
 
-#: modules/tables/builder-editor.php:668
+#: modules/tables/builder-editor.php:675
 msgid "Align this cell"
 msgstr ""
 
-#: modules/tables/builder-editor.php:670
+#: modules/tables/builder-editor.php:677
 msgid "This cell"
 msgstr ""
 
-#: modules/tables/builder-editor.php:671
+#: modules/tables/builder-editor.php:678
 msgid "Spacing"
 msgstr ""
 
-#: modules/tables/builder-editor.php:672
+#: modules/tables/builder-editor.php:679
 msgid "Auto"
 msgstr ""
 
-#: modules/tables/builder-editor.php:677
+#: modules/tables/builder-editor.php:684
 msgid "Set each side"
 msgstr ""
 
-#: modules/tables/builder-editor.php:678
+#: modules/tables/builder-editor.php:685
 msgid "Same on all sides"
 msgstr ""
 
-#: modules/tables/builder-editor.php:679
+#: modules/tables/builder-editor.php:686
 msgid "All screens"
 msgstr ""
 
-#: modules/tables/builder-editor.php:680
+#: modules/tables/builder-editor.php:687
 msgid "Reset spacing"
 msgstr ""
 
-#: modules/tables/builder-editor.php:681
+#: modules/tables/builder-editor.php:688
 msgid "Screen"
 msgstr ""
 
-#: modules/tables/builder-editor.php:682
+#: modules/tables/builder-editor.php:689
 msgid "Empty: as the design has it. Tablet and phone values change only that screen."
 msgstr ""
 
-#: modules/tables/builder-editor.php:683
+#: modules/tables/builder-editor.php:690
 msgid "Empty: the value of all screens."
 msgstr ""
 
-#: modules/tables/builder-editor.php:684
+#: modules/tables/builder-editor.php:691
 msgid "Inside (padding)"
 msgstr ""
 
-#: modules/tables/builder-editor.php:685
+#: modules/tables/builder-editor.php:692
 msgid "Outside (margin)"
 msgstr ""
 
-#: modules/tables/builder-editor.php:687
+#: modules/tables/builder-editor.php:694
 msgid "Space between tiles"
 msgstr ""
 
-#: modules/tables/builder-editor.php:688
+#: modules/tables/builder-editor.php:695
 msgid "Tile padding, top and bottom"
 msgstr ""
 
-#: modules/tables/builder-editor.php:689
+#: modules/tables/builder-editor.php:696
 msgid "Tile padding, sides"
 msgstr ""
 
-#: modules/tables/builder-editor.php:690
+#: modules/tables/builder-editor.php:697
 msgid "Space under the text before"
 msgstr ""
 
-#: modules/tables/builder-editor.php:691
+#: modules/tables/builder-editor.php:698
 msgid "Size of the text before"
 msgstr ""
 
-#: modules/tables/builder-editor.php:692
+#: modules/tables/builder-editor.php:699
 msgid "Size of the labels"
 msgstr ""
 
-#: modules/tables/builder-editor.php:693 modules/tables/builder-editor.php:696
+#: modules/tables/builder-editor.php:700 modules/tables/builder-editor.php:703 modules/tables/builder-editor.php:911
 msgid "All"
 msgstr ""
 
-#: modules/tables/builder-editor.php:694
+#: modules/tables/builder-editor.php:701
 msgid "Shown as picture, name, price."
 msgstr ""
 
-#: modules/tables/builder-editor.php:695
+#: modules/tables/builder-editor.php:702
 msgid "Lines"
 msgstr ""
 
-#: modules/tables/builder-editor.php:697
+#: modules/tables/builder-editor.php:704
 msgid "A long name breaks into lines; 1 or 2 cut it with \"…\"."
 msgstr ""
 
-#: modules/tables/builder-editor.php:698
+#: modules/tables/builder-editor.php:705
 msgid "Sale price colour"
 msgstr ""
 
-#: modules/tables/builder-editor.php:700
+#: modules/tables/builder-editor.php:707
 msgid "Shown struck through while the product is on sale."
 msgstr ""
 
-#: modules/tables/builder-editor.php:701
+#: modules/tables/builder-editor.php:708
 msgid "Old price colour"
 msgstr ""
 
-#: modules/tables/builder-editor.php:702
+#: modules/tables/builder-editor.php:709
 msgid "Old price size"
 msgstr ""
 
-#: modules/tables/builder-editor.php:703 modules/tables/builder-editor.php:726
+#: modules/tables/builder-editor.php:710 modules/tables/builder-editor.php:733
 msgid "Shape"
 msgstr ""
 
-#: modules/tables/builder-editor.php:704
+#: modules/tables/builder-editor.php:711
 msgid "As in the shop"
 msgstr ""
 
-#: modules/tables/builder-editor.php:705
+#: modules/tables/builder-editor.php:712
 msgid "1:1 and 4:3 fill the shape without stretching the picture."
 msgstr ""
 
-#: modules/tables/builder-editor.php:706
+#: modules/tables/builder-editor.php:713
 msgid "Parts"
 msgstr ""
 
-#: modules/tables/builder-editor.php:707
+#: modules/tables/builder-editor.php:714
 msgid "Space between parts"
 msgstr ""
 
-#: modules/tables/builder-editor.php:709
+#: modules/tables/builder-editor.php:716
 msgid "Regular"
 msgstr ""
 
-#: modules/tables/builder-editor.php:710
+#: modules/tables/builder-editor.php:717
 msgid "Semi-bold"
 msgstr ""
 
-#: modules/tables/builder-editor.php:712
+#: modules/tables/builder-editor.php:719
 msgid "Extra bold"
 msgstr ""
 
-#: modules/tables/builder-editor.php:715
+#: modules/tables/builder-editor.php:722
 msgid "Center"
 msgstr ""
 
-#: modules/tables/builder-editor.php:722 modules/tables/mod.php:99
+#: modules/tables/builder-editor.php:729 modules/tables/mod.php:99
 msgid "Cancel"
 msgstr ""
 
-#: modules/tables/builder-editor.php:724
+#: modules/tables/builder-editor.php:731
 msgid "Original"
 msgstr ""
 
-#: modules/tables/builder-editor.php:725
+#: modules/tables/builder-editor.php:732
 msgid "W:H"
 msgstr ""
 
-#: modules/tables/builder-editor.php:727
+#: modules/tables/builder-editor.php:734
 msgid "Empty: as the picture is. Drag the handles on the canvas too: a corner keeps the shape, Shift is free."
 msgstr ""
 
-#: modules/tables/builder-editor.php:728
+#: modules/tables/builder-editor.php:735
 msgid "The video takes the width of the cell (or the width above) and its height follows the shape."
 msgstr ""
 
-#: modules/tables/builder-editor.php:729
+#: modules/tables/builder-editor.php:736
 msgid "Choose a shape or a height first: the picture then fills that frame."
 msgstr ""
 
-#: modules/tables/builder-editor.php:730
+#: modules/tables/builder-editor.php:737
 msgid "Crop"
 msgstr ""
 
-#: modules/tables/builder-editor.php:731
+#: modules/tables/builder-editor.php:738
 msgid "Crop on the canvas"
 msgstr ""
 
-#: modules/tables/builder-editor.php:732
+#: modules/tables/builder-editor.php:739
 msgid "Or double-click the picture. Drag it inside the frame, zoom with the slider, then Done or Esc. The file is not changed."
 msgstr ""
 
-#: modules/tables/builder-editor.php:733 modules/tables/builder-editor.php:734
+#: modules/tables/builder-editor.php:740 modules/tables/builder-editor.php:741
 msgid "Fit"
 msgstr ""
 
-#: modules/tables/builder-editor.php:735
+#: modules/tables/builder-editor.php:742
 msgid "Cover"
 msgstr ""
 
-#: modules/tables/builder-editor.php:736
+#: modules/tables/builder-editor.php:743
 msgid "Contain"
 msgstr ""
 
-#: modules/tables/builder-editor.php:739
+#: modules/tables/builder-editor.php:746
 msgid "Scale down"
 msgstr ""
 
-#: modules/tables/builder-editor.php:740
+#: modules/tables/builder-editor.php:747
 msgid "Focus point"
 msgstr ""
 
-#: modules/tables/builder-editor.php:742
+#: modules/tables/builder-editor.php:749
 msgid "Place in the cell"
 msgstr ""
 
-#: modules/tables/builder-editor.php:743
+#: modules/tables/builder-editor.php:750
 msgid "Across"
 msgstr ""
 
-#: modules/tables/builder-editor.php:744
+#: modules/tables/builder-editor.php:751
 msgid "Up and down"
 msgstr ""
 
-#: modules/tables/builder-editor.php:749
+#: modules/tables/builder-editor.php:756
 msgid "Reset size and crop"
 msgstr ""
 
-#: modules/tables/builder-editor.php:750
-msgid "A YouTube or Vimeo link, a link to a video file (mp4, webm) or any embed link."
-msgstr ""
-
-#: modules/tables/builder-editor.php:751
-msgid "Google rich results"
-msgstr ""
-
-#: modules/tables/builder-editor.php:752
-msgid "Schema.org for Google"
-msgstr ""
-
-#: modules/tables/builder-editor.php:753
-msgid "Tells Google the plans and the prices of this table (JSON-LD, on the site only). Leave it off when Rank Math, Yoast or WooCommerce already mark this page as a product."
-msgstr ""
-
-#: modules/tables/builder-editor.php:754
-msgid "Each plan is"
-msgstr ""
-
-#: modules/tables/builder-editor.php:755
-msgid "A product"
-msgstr ""
-
-#: modules/tables/builder-editor.php:756
-msgid "A service"
-msgstr ""
-
 #: modules/tables/builder-editor.php:757
-msgid "Currency code"
+msgid "Available in PRO. Click to see what PRO gives."
 msgstr ""
 
 #: modules/tables/builder-editor.php:758
-msgid "Three letters (USD, EUR, GBP…). Empty: read from the sign of every price ($ = USD). Plans without a price are left out."
+msgid "Filter"
 msgstr ""
 
 #: modules/tables/builder-editor.php:759
-msgid "Header of the table"
+msgid "State"
 msgstr ""
 
 #: modules/tables/builder-editor.php:760
-msgid "Title"
+msgid "On hover"
 msgstr ""
 
 #: modules/tables/builder-editor.php:761
-msgid "Table name"
+msgid "Transition"
 msgstr ""
 
 #: modules/tables/builder-editor.php:762
-msgid "Text under it"
+msgid "How long the picture takes to change, to the hover look and back. 0: at once."
+msgstr ""
+
+#: modules/tables/builder-editor.php:763
+msgid "Off by default. Pick an effect: the squares show it on this picture."
+msgstr ""
+
+#: modules/tables/builder-editor.php:764
+msgid "When the pointer is over the picture, on the site and on the canvas. Off: as at rest. Original: the picture without a filter."
 msgstr ""
 
 #: modules/tables/builder-editor.php:765
-msgid "Plus"
+msgid "Grayscale"
 msgstr ""
 
 #: modules/tables/builder-editor.php:766
-msgid "Arrow"
+msgid "Sepia"
 msgstr ""
 
 #: modules/tables/builder-editor.php:767
-msgid "Icon side"
+msgid "Blur"
 msgstr ""
 
 #: modules/tables/builder-editor.php:768
-msgid "When opened"
+msgid "Brightness"
 msgstr ""
 
 #: modules/tables/builder-editor.php:769
-msgid "Turns into a minus"
+msgid "Contrast"
 msgstr ""
 
 #: modules/tables/builder-editor.php:770
-msgid "Turns into a cross"
+msgid "Saturation"
 msgstr ""
 
 #: modules/tables/builder-editor.php:771
-msgid "Background on hover"
+msgid "Hue"
 msgstr ""
 
 #: modules/tables/builder-editor.php:772
-msgid "Title colour"
+msgid "Invert"
 msgstr ""
 
 #: modules/tables/builder-editor.php:773
-msgid "Title size"
+msgid "Opacity"
+msgstr ""
+
+#: modules/tables/builder-editor.php:774
+msgid "A YouTube or Vimeo link, a link to a video file (mp4, webm) or any embed link."
 msgstr ""
 
 #: modules/tables/builder-editor.php:775
-msgid "Text size"
+msgid "Google rich results"
 msgstr ""
 
 #: modules/tables/builder-editor.php:776
-msgid "Padding"
+msgid "Schema.org for Google"
 msgstr ""
 
 #: modules/tables/builder-editor.php:777
-msgid "Back to the plain header"
+msgid "Tells Google the plans and the prices of this table (JSON-LD, on the site only). Leave it off when Rank Math, Yoast or WooCommerce already mark this page as a product."
 msgstr ""
 
 #: modules/tables/builder-editor.php:778
-msgid "Closed"
+msgid "Each plan is"
 msgstr ""
 
 #: modules/tables/builder-editor.php:779
+msgid "A product"
+msgstr ""
+
+#: modules/tables/builder-editor.php:780
+msgid "A service"
+msgstr ""
+
+#: modules/tables/builder-editor.php:781
+msgid "Currency code"
+msgstr ""
+
+#: modules/tables/builder-editor.php:782
+msgid "Three letters (USD, EUR, GBP…). Empty: read from the sign of every price ($ = USD). Plans without a price are left out."
+msgstr ""
+
+#: modules/tables/builder-editor.php:783
+msgid "Header of the table"
+msgstr ""
+
+#: modules/tables/builder-editor.php:784
+msgid "Title"
+msgstr ""
+
+#: modules/tables/builder-editor.php:785
+msgid "Table name"
+msgstr ""
+
+#: modules/tables/builder-editor.php:786
+msgid "Text under it"
+msgstr ""
+
+#: modules/tables/builder-editor.php:789
+msgid "Plus"
+msgstr ""
+
+#: modules/tables/builder-editor.php:790
+msgid "Arrow"
+msgstr ""
+
+#: modules/tables/builder-editor.php:791
+msgid "Icon side"
+msgstr ""
+
+#: modules/tables/builder-editor.php:792
+msgid "When opened"
+msgstr ""
+
+#: modules/tables/builder-editor.php:793
+msgid "Turns into a minus"
+msgstr ""
+
+#: modules/tables/builder-editor.php:794
+msgid "Turns into a cross"
+msgstr ""
+
+#: modules/tables/builder-editor.php:795
+msgid "Background on hover"
+msgstr ""
+
+#: modules/tables/builder-editor.php:796
+msgid "Title colour"
+msgstr ""
+
+#: modules/tables/builder-editor.php:797
+msgid "Title size"
+msgstr ""
+
+#: modules/tables/builder-editor.php:799
+msgid "Text size"
+msgstr ""
+
+#: modules/tables/builder-editor.php:800
+msgid "Padding"
+msgstr ""
+
+#: modules/tables/builder-editor.php:801
+msgid "Back to the plain header"
+msgstr ""
+
+#: modules/tables/builder-editor.php:802
+msgid "Closed"
+msgstr ""
+
+#: modules/tables/builder-editor.php:803
 msgid "Opened"
 msgstr ""
 
+#. translators: categories, styles and features below are filters of the template library (pricing table templates)
+#: modules/tables/builder-editor.php:817
+msgid "SaaS & Apps"
+msgstr ""
+
+#: modules/tables/builder-editor.php:817
+msgid "Hosting & Cloud"
+msgstr ""
+
+#: modules/tables/builder-editor.php:817
+msgid "Telecom & Internet"
+msgstr ""
+
+#: modules/tables/builder-editor.php:817
+msgid "Agency & Freelance"
+msgstr ""
+
+#: modules/tables/builder-editor.php:818 modules/tables/builder-editor.php:835
+msgid "Comparison"
+msgstr ""
+
+#: modules/tables/builder-editor.php:818
+msgid "Shop & Digital"
+msgstr ""
+
+#: modules/tables/builder-editor.php:818
+msgid "Restaurants & Food"
+msgstr ""
+
+#: modules/tables/builder-editor.php:819
+msgid "Fitness & Sport"
+msgstr ""
+
+#: modules/tables/builder-editor.php:819
+msgid "Beauty & Wellness"
+msgstr ""
+
+#: modules/tables/builder-editor.php:819
+msgid "Education & Courses"
+msgstr ""
+
+#: modules/tables/builder-editor.php:819
+msgid "Kids & Family"
+msgstr ""
+
+#: modules/tables/builder-editor.php:820
+msgid "Events & Tickets"
+msgstr ""
+
+#: modules/tables/builder-editor.php:820
+msgid "Travel & Hotels"
+msgstr ""
+
+#: modules/tables/builder-editor.php:820
+msgid "Real Estate"
+msgstr ""
+
+#: modules/tables/builder-editor.php:821
+msgid "Medical & Dental"
+msgstr ""
+
+#: modules/tables/builder-editor.php:821
+msgid "Legal & Finance"
+msgstr ""
+
+#: modules/tables/builder-editor.php:821
+msgid "Insurance"
+msgstr ""
+
+#: modules/tables/builder-editor.php:821
+msgid "Photo & Creative"
+msgstr ""
+
+#: modules/tables/builder-editor.php:821
+msgid "Music & Audio"
+msgstr ""
+
+#: modules/tables/builder-editor.php:822
+msgid "Weddings"
+msgstr ""
+
+#: modules/tables/builder-editor.php:822
+msgid "Memberships & Clubs"
+msgstr ""
+
+#: modules/tables/builder-editor.php:822
+msgid "Nonprofit & Donations"
+msgstr ""
+
+#: modules/tables/builder-editor.php:823
+msgid "Games & Streaming"
+msgstr ""
+
+#: modules/tables/builder-editor.php:823
+msgid "Crypto & Fintech"
+msgstr ""
+
+#: modules/tables/builder-editor.php:823
+msgid "Coworking"
+msgstr ""
+
+#: modules/tables/builder-editor.php:824
+msgid "Home Services"
+msgstr ""
+
+#: modules/tables/builder-editor.php:824
+msgid "Pets & Vets"
+msgstr ""
+
+#: modules/tables/builder-editor.php:824
+msgid "Auto & Transport"
+msgstr ""
+
+#: modules/tables/builder-editor.php:824
+msgid "Sales & Holidays"
+msgstr ""
+
+#: modules/tables/builder-editor.php:825
+msgid "Universal"
+msgstr ""
+
+#: modules/tables/builder-editor.php:828
+msgid "Minimal"
+msgstr ""
+
+#: modules/tables/builder-editor.php:828
+msgid "Flat"
+msgstr ""
+
+#: modules/tables/builder-editor.php:828
+msgid "Gradient"
+msgstr ""
+
+#: modules/tables/builder-editor.php:829
+msgid "Glass"
+msgstr ""
+
+#: modules/tables/builder-editor.php:829
+msgid "Neon"
+msgstr ""
+
+#: modules/tables/builder-editor.php:829
+msgid "Editorial"
+msgstr ""
+
+#: modules/tables/builder-editor.php:829
+msgid "Luxury"
+msgstr ""
+
+#: modules/tables/builder-editor.php:830
+msgid "Playful"
+msgstr ""
+
+#: modules/tables/builder-editor.php:830
+msgid "Pastel"
+msgstr ""
+
+#: modules/tables/builder-editor.php:830
+msgid "Retro"
+msgstr ""
+
+#: modules/tables/builder-editor.php:830
+msgid "Corporate"
+msgstr ""
+
+#: modules/tables/builder-editor.php:830
+msgid "Photo"
+msgstr ""
+
+#: modules/tables/builder-editor.php:831
+msgid "Illustrated"
+msgstr ""
+
+#: modules/tables/builder-editor.php:831
+msgid "Bento"
+msgstr ""
+
+#: modules/tables/builder-editor.php:831
+msgid "Mono"
+msgstr ""
+
+#: modules/tables/builder-editor.php:834
+msgid "Billing switch"
+msgstr ""
+
+#: modules/tables/builder-editor.php:834
+msgid "3+ options switch"
+msgstr ""
+
+#: modules/tables/builder-editor.php:834
+msgid "Currency switch"
+msgstr ""
+
+#: modules/tables/builder-editor.php:835
+msgid "Horizontal"
+msgstr ""
+
+#: modules/tables/builder-editor.php:835
+msgid "Single offer"
+msgstr ""
+
+#: modules/tables/builder-editor.php:835
+msgid "Two plans"
+msgstr ""
+
+#: modules/tables/builder-editor.php:836
+msgid "4+ plans"
+msgstr ""
+
+#: modules/tables/builder-editor.php:836
+msgid "Enterprise card"
+msgstr ""
+
+#: modules/tables/builder-editor.php:837
+msgid "Sale price"
+msgstr ""
+
+#: modules/tables/builder-editor.php:837
+msgid "Images"
+msgstr ""
+
+#: modules/tables/builder-editor.php:837
+msgid "Icons"
+msgstr ""
+
+#: modules/tables/builder-editor.php:837
+msgid "Ribbon"
+msgstr ""
+
+#: modules/tables/builder-editor.php:837
+msgid "Phone tabs"
+msgstr ""
+
+#: modules/tables/builder-editor.php:838
+msgid "Ratings"
+msgstr ""
+
+#: modules/tables/builder-editor.php:838
+msgid "Team"
+msgstr ""
+
+#: modules/tables/builder-editor.php:838
+msgid "Menu list"
+msgstr ""
+
+#. translators: words the template search finds the category "SaaS & Apps" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:843
+msgid "software subscription"
+msgstr ""
+
+#. translators: words the template search finds the category "Hosting & Cloud" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:845
+msgid "hosting server"
+msgstr ""
+
+#. translators: words the template search finds the category "Agency & Freelance" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:847
+msgid "agency design"
+msgstr ""
+
+#. translators: words the template search finds the category "Comparison" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:849
+msgid "compare features"
+msgstr ""
+
+#. translators: words the template search finds the category "Shop & Digital" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:851
+msgid "shop product"
+msgstr ""
+
+#. translators: words the template search finds the category "Restaurants & Food" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:853
+msgid "restaurant menu"
+msgstr ""
+
+#. translators: words the template search finds the category "Fitness & Sport" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:855
+msgid "gym fitness"
+msgstr ""
+
+#. translators: words the template search finds the category "Beauty & Wellness" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:857
+msgid "salon spa"
+msgstr ""
+
+#. translators: words the template search finds the category "Education & Courses" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:859
+msgid "course school"
+msgstr ""
+
+#. translators: words the template search finds the category "Events & Tickets" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:861
+msgid "event ticket"
+msgstr ""
+
+#. translators: words the template search finds the category "Travel & Hotels" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:863
+msgid "travel hotel"
+msgstr ""
+
+#. translators: words the template search finds the category "Real Estate" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:865
+msgid "property rent"
+msgstr ""
+
+#. translators: words the template search finds the category "Medical & Dental" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:867
+msgid "clinic doctor"
+msgstr ""
+
+#. translators: words the template search finds the category "Legal & Finance" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:869
+msgid "lawyer insurance"
+msgstr ""
+
+#. translators: words the template search finds the category "Photo & Creative" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:871
+msgid "photographer studio"
+msgstr ""
+
+#. translators: words the template search finds the category "Weddings" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:873
+msgid "wedding"
+msgstr ""
+
+#. translators: words the template search finds the category "Memberships & Clubs" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:875
+msgid "membership club"
+msgstr ""
+
+#. translators: words the template search finds the category "Nonprofit & Donations" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:877
+msgid "donation charity"
+msgstr ""
+
+#. translators: words the template search finds the category "Games & Streaming" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:879
+msgid "game streaming"
+msgstr ""
+
+#. translators: words the template search finds the category "Crypto & Fintech" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:881
+msgid "bank fees"
+msgstr ""
+
+#. translators: words the template search finds the category "Coworking" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:883
+msgid "office desk"
+msgstr ""
+
+#. translators: words the template search finds the category "Home Services" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:885
+msgid "cleaning repair"
+msgstr ""
+
+#. translators: words the template search finds the category "Auto & Transport" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:887
+msgid "car taxi"
+msgstr ""
+
+#. translators: words the template search finds the category "Sales & Holidays" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:889
+msgid "sale discount"
+msgstr ""
+
+#. translators: words the template search finds the category "Telecom & Internet" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:891
+msgid "mobile internet"
+msgstr ""
+
+#. translators: words the template search finds the category "Insurance" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:893
+msgid "insurance cover"
+msgstr ""
+
+#. translators: words the template search finds the category "Pets & Vets" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:895
+msgid "pet dog"
+msgstr ""
+
+#. translators: words the template search finds the category "Kids & Family" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:897
+msgid "kids family"
+msgstr ""
+
+#. translators: words the template search finds the category "Music & Audio" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:899
+msgid "music lessons"
+msgstr ""
+
+#. translators: words the template search finds the category "Universal" by: lowercase, separated by spaces; more words people would type are welcome
+#: modules/tables/builder-editor.php:901
+msgid "any business"
+msgstr ""
+
+#: modules/tables/builder-editor.php:905
+msgid "Choose a template"
+msgstr ""
+
+#. translators: %d: number of templates
+#: modules/tables/builder-editor.php:908
+#, php-format
+msgid "%d templates"
+msgstr ""
+
+#: modules/tables/builder-editor.php:909
+msgid "Search: gym, dark, comparison…"
+msgstr ""
+
+#: modules/tables/builder-editor.php:910
+msgid "Search the templates"
+msgstr ""
+
+#: modules/tables/builder-editor.php:912
+msgid "Free"
+msgstr ""
+
+#: modules/tables/builder-editor.php:913
+msgid "Sort"
+msgstr ""
+
+#: modules/tables/builder-editor.php:914
+msgid "Recommended"
+msgstr ""
+
+#: modules/tables/builder-editor.php:915
+msgid "Newest"
+msgstr ""
+
+#: modules/tables/builder-editor.php:916
+msgid "A–Z"
+msgstr ""
+
+#: modules/tables/builder-editor.php:917
+msgid "Filters"
+msgstr ""
+
+#: modules/tables/builder-editor.php:918 modules/tables/mod.php:100 modules/tables/views/tpl/builderPage.php:166
+#: modules/upsell/views/tpl/upsellWindows.php:22
+msgid "Close"
+msgstr ""
+
+#: modules/tables/builder-editor.php:919
+msgid "Category"
+msgstr ""
+
+#: modules/tables/builder-editor.php:921
+msgid "Has"
+msgstr ""
+
+#: modules/tables/builder-editor.php:922
+msgid "Show templates"
+msgstr ""
+
+#: modules/tables/builder-editor.php:923
+msgid "All categories"
+msgstr ""
+
+#. translators: %d: number of templates shown
+#: modules/tables/builder-editor.php:926
+#, php-format
+msgid "%d shown"
+msgstr ""
+
+#: modules/tables/builder-editor.php:927 modules/tables/views/tpl/builderPage.php:148
+msgid "Remove"
+msgstr ""
+
+#: modules/tables/builder-editor.php:928
+msgid "Clear all"
+msgstr ""
+
+#: modules/tables/builder-editor.php:929
+msgid "No template matches"
+msgstr ""
+
+#: modules/tables/builder-editor.php:930
+msgid "Try another word or clear the filters."
+msgstr ""
+
+#. translators: the colour sets of a template (dots in the preview and in the Design tab)
+#: modules/tables/builder-editor.php:933
+msgid "Colours"
+msgstr ""
+
+#: modules/tables/builder-editor.php:934
+msgid "The template’s colours"
+msgstr ""
+
+#: modules/tables/builder-editor.php:935
+msgid "NEW"
+msgstr ""
+
+#: modules/tables/builder-editor.php:936
+msgid "Update PRO"
+msgstr ""
+
+#: modules/tables/builder-editor.php:937 modules/tables/views/tpl/builderPage.php:144
+#: modules/tables/views/tpl/builderPage.php:148
+msgid "Apply"
+msgstr ""
+
+#: modules/tables/builder-editor.php:938
+msgid "Use"
+msgstr ""
+
+#: modules/tables/builder-editor.php:939 modules/tables/builder-editor.php:961
+msgid "Preview"
+msgstr ""
+
+#: modules/tables/builder-editor.php:940
+msgid "1 plan"
+msgstr ""
+
+#. translators: %d: number of plans
+#: modules/tables/builder-editor.php:942
+#, php-format
+msgid "%d plans"
+msgstr ""
+
+#: modules/tables/builder-editor.php:947
+msgid "Previous"
+msgstr ""
+
+#: modules/tables/builder-editor.php:948
+msgid "Next"
+msgstr ""
+
+#: modules/tables/builder-editor.php:949
+msgid "This is a PRO template. With Pricing Tables PRO you get every PRO template, and new ones with its updates."
+msgstr ""
+
+#: modules/tables/builder-editor.php:950
+msgid "Free templates stay free."
+msgstr ""
+
+#: modules/tables/builder-editor.php:951
+msgid "This template comes with a newer Pricing Tables PRO: update PRO on the Plugins page."
+msgstr ""
+
+#: modules/tables/builder-editor.php:952
+msgid "Name of the table"
+msgstr ""
+
+#: modules/tables/builder-editor.php:953
+msgid "Use this template"
+msgstr ""
+
+#: modules/tables/builder-editor.php:954
+msgid "Apply to my table"
+msgstr ""
+
+#: modules/tables/builder-editor.php:955
+msgid "Your texts, prices and switch stay; the look changes. Undo brings the table back."
+msgstr ""
+
+#: modules/tables/builder-editor.php:957
+msgid "A picture: the live preview comes with PRO"
+msgstr ""
+
+#: modules/tables/builder-editor.php:958
+msgid "The live table: the switch and the phone layout work"
+msgstr ""
+
+#: modules/tables/builder-editor.php:959
+msgid "No preview for this template."
+msgstr ""
+
+#: modules/tables/builder-editor.php:960
+msgid "Loading the preview…"
+msgstr ""
+
+#: modules/tables/builder-editor.php:962
+msgid "Give the table a name."
+msgstr ""
+
+#: modules/tables/builder-editor.php:963
+msgid "That did not work. Try again."
+msgstr ""
+
 #. translators: %s: the name of the table
-#: modules/tables/builder-editor.php:886
+#: modules/tables/builder-editor.php:1087
 #, php-format
 msgid "%s — Pricing Tables by Supsystic"
 msgstr ""
@@ -3572,11 +4245,11 @@ msgstr ""
 msgid "The template could not be deleted."
 msgstr ""
 
-#: modules/tables/controller.php:231
+#: modules/tables/controller.php:233 modules/tables/controller.php:266 modules/tables/controller.php:306
 msgid "This template is not available."
 msgstr ""
 
-#: modules/tables/controller.php:268
+#: modules/tables/controller.php:332
 msgid "Done, redirecting to new Table..."
 msgstr ""
 
@@ -3600,11 +4273,7 @@ msgstr ""
 msgid "Insert"
 msgstr ""
 
-#: modules/tables/mod.php:100 modules/tables/views/tpl/builderPage.php:165 modules/upsell/views/tpl/upsellWindows.php:22
-msgid "Close"
-msgstr ""
-
-#: modules/tables/mod.php:119 modules/templates/mod.php:143
+#: modules/tables/mod.php:119 modules/templates/mod.php:145
 msgid "Edit"
 msgstr ""
 
@@ -3634,35 +4303,35 @@ msgstr ""
 msgid "Rated %1$s out of %2$s"
 msgstr ""
 
-#: modules/tables/models/tables.php:46
+#: modules/tables/models/tables.php:54
 msgid "Please select Table template from list below"
 msgstr ""
 
-#: modules/tables/models/tables.php:49 modules/tables/models/tables.php:625
+#: modules/tables/models/tables.php:57 modules/tables/models/tables.php:688
 msgid "Please enter Name"
 msgstr ""
 
-#: modules/tables/models/tables.php:562
+#: modules/tables/models/tables.php:625
 msgid "Name can not be empty"
 msgstr ""
 
-#: modules/tables/models/tables.php:602
+#: modules/tables/models/tables.php:665
 msgid "Provided data was corrupted"
 msgstr ""
 
-#: modules/tables/models/tables.php:622
+#: modules/tables/models/tables.php:685
 msgid "Where is ID?"
 msgstr ""
 
-#: modules/tables/views/tables.php:67
+#: modules/tables/views/tables.php:87
 msgid "Modify Table Template"
 msgstr ""
 
-#: modules/tables/views/tables.php:84
+#: modules/tables/views/tables.php:104
 msgid "Open the table in the builder"
 msgstr ""
 
-#: modules/tables/views/tables.php:272
+#: modules/tables/views/tables.php:292
 msgid "A malicious script with (document.createElement, String.fromCharCode, getScript) was found in your table. The table may be corrupted. Perhaps as a result of a hacker attack (SQL injection, XSS, CSRF). We recommend that you delete this table and restore not corrupted table from backup or create a new one. We also recommend updating the plugin version to the latest. If you have any questions, please contact our technical support. We apologize for the inconvenience."
 msgstr ""
 
@@ -3682,8 +4351,8 @@ msgstr ""
 msgid "Redo (Ctrl+Shift+Z)"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:36 modules/tables/views/tpl/builderPage.php:169
-#: modules/tables/views/tpl/builderPage.php:170
+#: modules/tables/views/tpl/builderPage.php:36 modules/tables/views/tpl/builderPage.php:170
+#: modules/tables/views/tpl/builderPage.php:171
 msgid "History"
 msgstr ""
 
@@ -3719,11 +4388,11 @@ msgstr ""
 msgid "Switch option you are editing"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:55 modules/templates/mod.php:139
+#: modules/tables/views/tpl/builderPage.php:55 modules/templates/mod.php:141
 msgid "Shortcode"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:57 modules/templates/mod.php:144
+#: modules/tables/views/tpl/builderPage.php:57 modules/templates/mod.php:146
 msgid "Copy shortcode"
 msgstr ""
 
@@ -3775,119 +4444,115 @@ msgstr ""
 msgid "Table canvas"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:105
-msgid "Select parent (Esc)"
+#: modules/tables/views/tpl/builderPage.php:103
+msgid "Drag to move it anywhere in the table"
 msgstr ""
 
 #: modules/tables/views/tpl/builderPage.php:106
-msgid "Duplicate (Ctrl+D)"
+msgid "Select parent (Esc)"
 msgstr ""
 
 #: modules/tables/views/tpl/builderPage.php:107
+msgid "Duplicate (Ctrl+D)"
+msgstr ""
+
+#: modules/tables/views/tpl/builderPage.php:108
 msgid "Delete (Del)"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:110
+#: modules/tables/views/tpl/builderPage.php:111
 msgid "Drag to change the width of the plans"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:112
+#: modules/tables/views/tpl/builderPage.php:113
 msgid "Drag to move the row"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:113
+#: modules/tables/views/tpl/builderPage.php:114
 msgid "Add a row below (all plans)"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:114
+#: modules/tables/views/tpl/builderPage.php:115
 msgid "Delete row (all plans)"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:116
+#: modules/tables/views/tpl/builderPage.php:117
 msgid "Add a plan"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:117
+#: modules/tables/views/tpl/builderPage.php:118
 msgid "Add a row to every plan"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:120
+#: modules/tables/views/tpl/builderPage.php:121
 msgid "Text formatting"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:124
+#: modules/tables/views/tpl/builderPage.php:125
 msgid "Bold (Ctrl+B)"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:125
+#: modules/tables/views/tpl/builderPage.php:126
 msgid "Italic (Ctrl+I)"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:137
+#: modules/tables/views/tpl/builderPage.php:138
 msgid "Pin the toolbar to the top"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:139
+#: modules/tables/views/tpl/builderPage.php:140
 msgid "https://… or type to search the site"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:140
+#: modules/tables/views/tpl/builderPage.php:141
 msgid "Posts and pages"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:142
+#: modules/tables/views/tpl/builderPage.php:143
 msgid "Add rel=\"nofollow\""
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:143 modules/tables/views/tpl/builderPage.php:147
-msgid "Apply"
-msgstr ""
-
-#: modules/tables/views/tpl/builderPage.php:146
+#: modules/tables/views/tpl/builderPage.php:147
 msgid "Tooltip text"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:147
-msgid "Remove"
-msgstr ""
-
-#: modules/tables/views/tpl/builderPage.php:156
+#: modules/tables/views/tpl/builderPage.php:157
 msgid "Double-click"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:156
+#: modules/tables/views/tpl/builderPage.php:157
 msgid "text to edit"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:156
+#: modules/tables/views/tpl/builderPage.php:157
 msgid "select parent"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:156
+#: modules/tables/views/tpl/builderPage.php:157
 msgid "undo"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:158
+#: modules/tables/views/tpl/builderPage.php:159
 msgid "HTML and CSS"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:163
+#: modules/tables/views/tpl/builderPage.php:164
 msgid "Discard draft"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:164
+#: modules/tables/views/tpl/builderPage.php:165
 msgid "Apply to canvas"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:167
+#: modules/tables/views/tpl/builderPage.php:168
 msgid "Code"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:175
+#: modules/tables/views/tpl/builderPage.php:176
 msgid "Inspector"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:179
+#: modules/tables/views/tpl/builderPage.php:180
 msgid "Find a setting"
 msgstr ""
 
@@ -3914,6 +4579,10 @@ msgstr ""
 
 #: modules/tables/views/tpl/tablesAddNewAdmin.php:58
 msgid "Change Template"
+msgstr ""
+
+#: modules/tables/views/tpl/tablesAddNewLibrary.php:10
+msgid "The templates need JavaScript."
 msgstr ""
 
 #: modules/tables/views/tpl/tablesAdmin.php:11 modules/tables/views/tpl/tablesAdmin.php:14
@@ -3970,43 +4639,43 @@ msgstr ""
 msgid "Select table:"
 msgstr ""
 
-#: modules/templates/mod.php:136
+#: modules/templates/mod.php:138
 msgid "ID"
 msgstr ""
 
-#: modules/templates/mod.php:138
+#: modules/templates/mod.php:140
 msgid "Date Created"
 msgstr ""
 
-#: modules/templates/mod.php:141
+#: modules/templates/mod.php:143
 msgid "Current Table"
 msgstr ""
 
-#: modules/templates/mod.php:142
+#: modules/templates/mod.php:144
 msgid "You have no Tables for now."
 msgstr ""
 
 #. translators: %s: the name of the table
-#: modules/templates/mod.php:147
+#: modules/templates/mod.php:149
 #, php-format
 msgid "Delete the table \"%s\"? This cannot be undone."
 msgstr ""
 
 #. translators: %d: how many tables (always more than one)
-#: modules/templates/mod.php:149
+#: modules/templates/mod.php:151
 #, php-format
 msgid "Delete %d tables? This cannot be undone."
 msgstr ""
 
-#: modules/templates/mod.php:150
+#: modules/templates/mod.php:152
 msgid "This is same template that was used for Table before"
 msgstr ""
 
-#: modules/templates/mod.php:151
+#: modules/templates/mod.php:153
 msgid "Some changes were not-saved. Are you sure you want to leave?"
 msgstr ""
 
-#: modules/templates/mod.php:152
+#: modules/templates/mod.php:154
 msgid "Error"
 msgstr ""
 
@@ -4059,11 +4728,11 @@ msgid "Also in PRO"
 msgstr ""
 
 #: modules/upsell/views/upsell.php:13
-msgid "35+ PRO templates"
+msgid "450+ PRO templates"
 msgstr ""
 
 #: modules/upsell/views/upsell.php:14
-msgid "35+ more pricing table templates"
+msgid "450+ more pricing table templates"
 msgstr ""
 
 #: modules/upsell/views/upsell.php:15
@@ -4071,7 +4740,7 @@ msgid "Ready designs for hosting, SaaS, restaurants, agencies, teams and more. P
 msgstr ""
 
 #: modules/upsell/views/upsell.php:17
-msgid "35+ PRO templates on top of the 7 free ones"
+msgid "450+ PRO templates on top of the 30+ free ones"
 msgstr ""
 
 #: modules/upsell/views/upsell.php:18

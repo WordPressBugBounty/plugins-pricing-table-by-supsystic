@@ -8,7 +8,7 @@
 class designPts extends modulePts
 {
   // Bumped when the files change, so browsers do not keep the old ones
-  const ASSETS_VERSION = 'ds-20';
+  const ASSETS_VERSION = 'ds-23';
   public function init()
   {
     parent::init();

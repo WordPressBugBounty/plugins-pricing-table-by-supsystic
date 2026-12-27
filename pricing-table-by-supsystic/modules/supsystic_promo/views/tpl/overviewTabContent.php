@@ -55,7 +55,7 @@ $heroMock = '<div class="pts-ov-mock">' .
 			<div class="pts-overview-license-banner-content">
 				<span class="pts-overview-pill"><?php esc_html_e('PRO enabled', 'pricing-table-by-supsystic'); ?></span>
 				<h2><?php esc_html_e('Your complete pricing toolkit is active.', 'pricing-table-by-supsystic'); ?></h2>
-				<p><?php esc_html_e('50+ templates, the switch with any number of options, payment buttons, countdowns, the usage slider, live shop prices, views and clicks of every plan and your own templates are ready in the builder.', 'pricing-table-by-supsystic'); ?></p>
+				<p><?php esc_html_e('500+ templates, the switch with any number of options, payment buttons, countdowns, the usage slider, live shop prices, views and clicks of every plan and your own templates are ready in the builder.', 'pricing-table-by-supsystic'); ?></p>
 				<a class="button button-primary" href="<?php echo esc_url($listUrl); ?>"><i class="fa fa-arrow-right"></i> <?php esc_html_e('Open your tables', 'pricing-table-by-supsystic'); ?></a>
 			</div>
 		</section>
@@ -118,7 +118,7 @@ $heroMock = '<div class="pts-ov-mock">' .
 				</div>
 				<div class="pts-overview-capability-grid">
 					<article><i class="fa fa-pencil"></i><h3><?php esc_html_e('Visual editor', 'pricing-table-by-supsystic'); ?></h3><p><?php esc_html_e('Click any cell to change its text, font, color and size. Undo and redo keep every step safe.', 'pricing-table-by-supsystic'); ?></p></article>
-					<article><i class="fa fa-th-large"></i><h3><?php esc_html_e('Templates', 'pricing-table-by-supsystic'); ?></h3><p><?php echo $isPro ? esc_html__('50+ templates for hosting, SaaS, shops, restaurants and teams; switch a table to another one at any time and keep its texts.', 'pricing-table-by-supsystic') : esc_html__('7 templates to start from, 50+ with PRO; switch a table to another one at any time and keep its texts.', 'pricing-table-by-supsystic'); ?></p></article>
+					<article><i class="fa fa-th-large"></i><h3><?php esc_html_e('Templates', 'pricing-table-by-supsystic'); ?></h3><p><?php echo $isPro ? esc_html__('500+ templates for hosting, SaaS, shops, restaurants and teams; switch a table to another one at any time and keep its texts.', 'pricing-table-by-supsystic') : esc_html__('7 templates to start from, 50+ with PRO; switch a table to another one at any time and keep its texts.', 'pricing-table-by-supsystic'); ?></p></article>
 					<article><i class="fa fa-certificate"></i><h3><?php esc_html_e('Badges and buttons', 'pricing-table-by-supsystic'); ?></h3><p><?php esc_html_e('Mark the plan to sell with a ring and a label or a badge, add buy buttons with any link, icons and tooltips.', 'pricing-table-by-supsystic'); ?></p></article>
 					<article><i class="fa fa-usd"></i><h3><?php esc_html_e('Prices that sell', 'pricing-table-by-supsystic'); ?></h3><p><?php esc_html_e('A price with the old price struck through, the currency and the period; ratings with stars next to it.', 'pricing-table-by-supsystic'); ?></p></article>
 					<article><i class="fa fa-mobile"></i><h3><?php esc_html_e('Responsive tables', 'pricing-table-by-supsystic'); ?></h3><p><?php esc_html_e('On phones plans stack, swipe, turn into tabs or show a label on every row; preview desktop, tablet and phone in the builder.', 'pricing-table-by-supsystic'); ?></p></article>
@@ -147,7 +147,7 @@ $heroMock = '<div class="pts-ov-mock">' .
 				</div>
 				<?php if (!$isPro) { ?>
 					<div class="pts-overview-suite-upgrade">
-						<div><strong><?php esc_html_e('Make the page sell', 'pricing-table-by-supsystic'); ?></strong><span><?php esc_html_e('35+ more templates and every PRO tool above, in the same builder; your tables stay as they are.', 'pricing-table-by-supsystic'); ?></span></div>
+						<div><strong><?php esc_html_e('Make the page sell', 'pricing-table-by-supsystic'); ?></strong><span><?php esc_html_e('450+ more templates and every PRO tool above, in the same builder; your tables stay as they are.', 'pricing-table-by-supsystic'); ?></span></div>
 						<a class="button pts-overview-suite-upgrade-button" href="<?php echo esc_url($proUrl); ?>" target="_blank" rel="noopener"><i class="fa fa-star"></i> <?php esc_html_e('Get PRO', 'pricing-table-by-supsystic'); ?></a>
 					</div>
 				<?php } ?>
@@ -170,10 +170,10 @@ $heroMock = '<div class="pts-ov-mock">' .
 				<div>
 					<span class="pts-overview-pill"><?php echo $isPro ? esc_html__('PRO enabled', 'pricing-table-by-supsystic') : esc_html__('Built to sell', 'pricing-table-by-supsystic'); ?></span>
 					<h2><?php echo $isPro ? esc_html__('Everything is ready for your next pricing page.', 'pricing-table-by-supsystic') : esc_html__('Go beyond a simple price list.', 'pricing-table-by-supsystic'); ?></h2>
-					<p><?php echo $isPro ? esc_html__('Start from one of 50+ templates and publish the table with a block, a widget or a shortcode.', 'pricing-table-by-supsystic') : esc_html__('PRO turns the table into a sales page: 35+ more templates, a switch with any options, payment buttons, countdowns, the usage slider and the numbers of every plan.', 'pricing-table-by-supsystic'); ?></p>
+					<p><?php echo $isPro ? esc_html__('Start from one of 500+ templates and publish the table with a block, a widget or a shortcode.', 'pricing-table-by-supsystic') : esc_html__('PRO turns the table into a sales page: 35+ more templates, a switch with any options, payment buttons, countdowns, the usage slider and the numbers of every plan.', 'pricing-table-by-supsystic'); ?></p>
 				</div>
 				<div class="pts-overview-pro-list">
-					<span><i class="fa fa-check"></i> <?php esc_html_e('50+ templates', 'pricing-table-by-supsystic'); ?></span>
+					<span><i class="fa fa-check"></i> <?php esc_html_e('500+ templates', 'pricing-table-by-supsystic'); ?></span>
 					<span><i class="fa fa-check"></i> <?php esc_html_e('A switch with any number of options', 'pricing-table-by-supsystic'); ?></span>
 					<span><i class="fa fa-check"></i> <?php esc_html_e('PayPal, Stripe (Link), Paddle, Gumroad and Mollie buttons', 'pricing-table-by-supsystic'); ?></span>
 					<span><i class="fa fa-check"></i> <?php esc_html_e('Countdowns and scheduled plans', 'pricing-table-by-supsystic'); ?></span>

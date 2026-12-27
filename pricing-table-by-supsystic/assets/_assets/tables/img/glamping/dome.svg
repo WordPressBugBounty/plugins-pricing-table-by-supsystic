@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A glamping dome under stars">
+  <rect width="320" height="200" fill="#1e2a44"/>
+  <circle cx="60" cy="30" r="1.6" fill="#fff"/><circle cx="120" cy="52" r="1.2" fill="#fff"/><circle cx="210" cy="24" r="1.6" fill="#fff"/><circle cx="270" cy="60" r="1.2" fill="#fff"/><circle cx="240" cy="42" r="16" fill="#f8e7b0"/>
+  <path d="M0 160 Q160 140 320 160 L320 200 L0 200 Z" fill="#3c5a3f"/>
+  <path d="M96 160 A64 64 0 0 1 224 160 Z" fill="#f2ece2"/><path d="M128 160 A32 46 0 0 1 192 160 M110 132 L210 132 M160 96 L160 160" stroke="#d8cfc0" stroke-width="2" fill="none"/>
+  <path d="M148 160 A12 18 0 0 1 172 160 Z" fill="#f6c27a"/>
+</svg>

@@ -494,7 +494,7 @@ function ptsGetMainPromoPopup() {
     modal: true,
     autoOpen: false,
     width: 540,
-    height: 200,
+    height: 'auto',
     open: function () {
       jQuery('#ptsOptWndTemplateTxt').hide();
       jQuery('#ptsOptWndOptionTxt').show();

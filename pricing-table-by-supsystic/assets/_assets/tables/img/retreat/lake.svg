@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A house by a lake">
+  <rect width="320" height="200" fill="#e8eef3"/>
+  <circle cx="90" cy="54" r="22" fill="#f8dcb4"/>
+  <path d="M0 120 L70 70 L130 112 L190 64 L260 108 L320 82 L320 130 L0 130 Z" fill="#a9bccb"/>
+  <rect y="128" width="320" height="72" fill="#7fa3ba"/>
+  <path d="M40 150 h70 M150 162 h90 M60 178 h60 M210 186 h70" stroke="#d6e4ec" stroke-width="3" stroke-linecap="round"/>
+  <rect x="208" y="98" width="62" height="32" fill="#f4efe6"/>
+  <path d="M200 100 L239 76 L278 100 Z" fill="#46617a"/>
+  <rect x="230" y="108" width="14" height="22" fill="#f3c77a"/>
+  <path d="M196 130 h90" stroke="#6b5040" stroke-width="5"/>
+</svg>

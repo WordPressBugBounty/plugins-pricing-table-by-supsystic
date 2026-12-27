@@ -77,6 +77,39 @@ ptsBlockBase.prototype.setRaw = function (jqueryHtml) {
   if (this.getParam('font_family')) {
     this._setFont(this.getParam('font_family'));
   }
+  // the fonts of a newer template, with their weights (param tpl_fonts); none: nothing is loaded, as before
+  if (this.getParam('tpl_fonts')) {
+    this._setTplFonts(this.getParam('tpl_fonts'));
+  }
+};
+/**
+ * Param tpl_fonts of a template: Google families with weights, "Inter:wght@400;600;700|Fraunces:ital,wght@0,600;1,600"
+ * (Google Fonts CSS2 API, display=swap). Anything else in the value is ignored.
+ */
+ptsBlockBase.prototype._setTplFonts = function (spec) {
+  var fam = [],
+    first = '';
+  String(spec)
+    .split('|')
+    .slice(0, 4)
+    .forEach(function (f) {
+      var m = /^([A-Za-z0-9 ]{1,40})(?::((?:ital,)?wght@[0-9;,.]{1,60}))?$/.exec(jQuery.trim(f));
+      if (!m) return;
+      if (!first) first = m[1];
+      fam.push('family=' + encodeURIComponent(m[1]).replace(/%20/g, '+') + (m[2] ? ':' + m[2] : ''));
+    });
+  if (!fam.length) return;
+  var href = 'https://fonts.googleapis.com/css2?' + fam.join('&') + '&display=swap';
+  var $link = this._$.find('link.ptsTplFonts');
+  if (!$link.length) {
+    $link = jQuery('<link class="ptsTplFonts" rel="stylesheet" type="text/css"/>').appendTo(this._$);
+  }
+  if ($link.attr('href') === href) return;
+  var self = this;
+  $link.off('load.ptsFont').on('load.ptsFont', function () {
+    self._refreshAfterFont(first);
+  });
+  $link.attr('href', href);
 };
 ptsBlockBase.prototype._initElements = function () {
   this._initElementsForArea(this._$);
@@ -682,8 +715,9 @@ ptsBlock_price_table.prototype._initA11y = function () {
   this._a11yInited = true;
   var self = this,
     T = typeof ptsA11y !== 'undefined' && ptsA11y ? ptsA11y : {};
-  var YES = /(^|\s)fa-(check|check-circle|check-circle-o|check-square|check-square-o)(\s|$)/,
-    NO = /(^|\s)fa-(times|close|remove|times-circle|times-circle-o|ban|minus-circle)(\s|$)/;
+  // Font Awesome 4.7 and 6 names
+  var YES = /(^|\s)fa-(check|check-circle|check-circle-o|check-square|check-square-o|circle-check|square-check|check-double)(\s|$)/,
+    NO = /(^|\s)fa-(times|close|remove|times-circle|times-circle-o|ban|minus-circle|xmark|circle-xmark|square-xmark|rectangle-xmark|circle-minus)(\s|$)/;
   var icons = function () {
     self._$.find('.ptsIcon, .ptsStars i').each(function () {
       if (this.tagName === 'I') return void this.setAttribute('aria-hidden', 'true');

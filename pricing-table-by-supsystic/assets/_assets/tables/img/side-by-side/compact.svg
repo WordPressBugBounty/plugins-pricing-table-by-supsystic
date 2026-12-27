@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="A compact coffee machine">
+  <ellipse cx="160" cy="226" rx="80" ry="8" fill="rgba(20,20,30,0.14)"/>
+  <rect x="104" y="40" width="112" height="186" rx="16" fill="#2b2f3a"/>
+  <rect x="160" y="40" width="56" height="186" rx="16" fill="#000" opacity="0.12"/>
+  <rect x="118" y="56" width="84" height="30" rx="8" fill="#3b4252"/><circle cx="140" cy="71" r="6" fill="#e5e7eb"/><circle cx="160" cy="71" r="6" fill="#9ca3af"/><circle cx="180" cy="71" r="6" fill="#9ca3af"/>
+  <rect x="128" y="100" width="64" height="16" rx="5" fill="#111827"/><rect x="152" y="116" width="16" height="12" fill="#111827"/>
+  <rect x="138" y="160" width="44" height="40" rx="6" fill="#f8fafc"/><rect x="182" y="168" width="10" height="20" rx="5" fill="none" stroke="#f8fafc" stroke-width="5"/>
+  <rect x="114" y="204" width="92" height="12" rx="4" fill="#3b4252"/>
+</svg>

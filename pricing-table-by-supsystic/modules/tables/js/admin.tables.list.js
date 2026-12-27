@@ -1,6 +1,7 @@
 jQuery(document).ready(function () {
   var tblId = 'ptsPagesTbl';
   // The list of tables (not the export list, which shares this script) gets the shortcode and the row actions
+  var ptsNarrow = jQuery(window).width() < 600;
   var isTablesList = jQuery('#ptsPagesRemoveGroupBtn').length > 0,
     colNames = [toeLangPts('ID'), toeLangPts('Label'), toeLangPts('Date Created')],
     colModel = [
@@ -11,8 +12,14 @@ jQuery(document).ready(function () {
   if (isTablesList) {
     colNames.splice(2, 0, toeLangPts('Shortcode'));
     colModel.splice(2, 0, { name: 'pts_shortcode', index: 'pts_shortcode', sortable: false, search: false, align: 'center', formatter: ptsListShortcodeCell });
+    // the live picture of every table, between the label and the shortcode (loaded when its row is in view)
+    if (typeof ptsThumbUrl !== 'undefined' && ptsThumbUrl) {
+      colNames.splice(2, 0, toeLangPts('Preview'));
+      colModel.splice(2, 0, { name: 'pts_preview', index: 'pts_preview', sortable: false, search: false, width: '196', fixed: true, align: 'center', formatter: ptsListThumbCell });
+    }
     colNames.push(toeLangPts('Actions'));
-    colModel.push({ name: 'pts_actions', index: 'pts_actions', sortable: false, search: false, width: '122', fixed: true, align: 'center', formatter: ptsListActionsCell });
+    // on a phone the smaller buttons (admin.css) leave the name of the table more room
+    colModel.push({ name: 'pts_actions', index: 'pts_actions', sortable: false, search: false, width: ptsNarrow ? '96' : '122', fixed: true, align: 'center', formatter: ptsListActionsCell });
   }
   jQuery('#' + tblId).jqGrid({
     url: ptsTblDataUrl,
@@ -41,7 +48,7 @@ jQuery(document).ready(function () {
     height: '100%',
     emptyrecords: '', //toeLangPts('You have no Tables for now.')
     multiselect: true,
-    multiselectWidth: 44,
+    multiselectWidth: ptsNarrow ? 36 : 44,
     onSelectRow: function (rowid, e) {
       var tblId = jQuery(this).attr('id'),
         selectedRowIds = jQuery('#' + tblId).jqGrid('getGridParam', 'selarrrow'),
@@ -69,6 +76,7 @@ jQuery(document).ready(function () {
     },
     loadComplete: function () {
       var tblId = jQuery(this).attr('id');
+      ptsListThumbs(this);
       if (this.p.reccount === 0) {
         jQuery(this).hide();
         jQuery('#' + tblId + 'Nav_right').hide();
@@ -90,6 +98,10 @@ jQuery(document).ready(function () {
     $grid.jqGrid(width < (isTablesList ? 1100 : 600) ? 'hideCol' : 'showCol', 'date_created');
     if (isTablesList) {
       $grid.jqGrid(width < 600 ? 'hideCol' : 'showCol', 'pts_shortcode');
+    }
+    // The pictures go before the shortcode: the label keeps its room on small screens
+    if (isTablesList && $grid.jqGrid('getColProp', 'pts_preview').name) {
+      $grid.jqGrid(width < 760 ? 'hideCol' : 'showCol', 'pts_preview');
     }
     // On a phone the name of the table needs the room of the ID column
     $grid.jqGrid(width < 360 ? 'hideCol' : 'showCol', 'id');
@@ -222,3 +234,142 @@ function ptsListCopyText(text) {
   } catch (e) {}
   $tmp.remove();
 }
+
+// The live picture of a table (1.16.0): the table itself in a small iframe (tablesPts::renderThumbPage prints it alone
+// for a user who may manage the tables), loaded when its row comes into view, three at a time, scaled so the whole
+// table fits the frame. The iframe is only a picture: no focus, hidden from screen readers, clicks do not reach it.
+function ptsListThumbCell(cellValue, options, row) {
+  var id = parseInt(row.id, 10);
+  if (!id || typeof ptsThumbUrl === 'undefined' || !ptsThumbUrl) {
+    return '';
+  }
+  var src = String(ptsThumbUrl).replace('__ID__', String(id)).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  return '<span class="ptsThumb" aria-hidden="true"><span class="ptsThumbPh"><i></i><i></i><i></i></span><span class="ptsThumbLive" data-src="' + src + '"></span></span>';
+}
+var ptsThumbQueue = [],
+  ptsThumbRunning = 0;
+function ptsThumbFit(box, frame) {
+  try {
+    var doc = frame.contentDocument,
+      shell = doc && doc.querySelector('.ptsThumbBox');
+    if (!shell) {
+      return false;
+    }
+    // the table as visitors see it: its container (or the whole block of an older table)
+    var block = shell.querySelector('.ptsBlock'),
+      card = (block && (block.querySelector('.ptsContainer') || block)) || shell.querySelector('.ptsTableFrontedShell');
+    if (!card) {
+      return false;
+    }
+    var r = card.getBoundingClientRect();
+    if (!r.width || !r.height) {
+      return false;
+    }
+    // a table with nothing to see keeps the stand-in
+    if (!(card.innerText || '').trim() && !card.querySelector('img, svg, video, iframe, i, button')) {
+      return false;
+    }
+    var bw = box.clientWidth,
+      bh = box.clientHeight,
+      pad = 8,
+      s = Math.min((bw - pad * 2) / r.width, (bh - pad * 2) / r.height, 1),
+      x = (bw - r.width * s) / 2 - r.left * s,
+      y = (bh - r.height * s) / 2 - r.top * s;
+    frame.style.transform = 'translate(' + x + 'px, ' + y + 'px) scale(' + s + ')';
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+function ptsThumbNext() {
+  while (ptsThumbRunning < 3 && ptsThumbQueue.length) {
+    (function (box) {
+      ptsThumbRunning++;
+      var frame = document.createElement('iframe'),
+        done = false,
+        finish = function () {
+          if (done) {
+            return;
+          }
+          done = true;
+          ptsThumbRunning--;
+          ptsThumbNext();
+        };
+      frame.setAttribute('tabindex', '-1');
+      frame.setAttribute('aria-hidden', 'true');
+      frame.setAttribute('scrolling', 'no');
+      frame.setAttribute('title', '');
+      frame.addEventListener('load', function () {
+        // the table's own scripts draw it (switch, rows lined up): give them a moment, then fit; fonts, pictures and
+        // scripts may still change its size later: fit again when the page changes
+        var refit = function () {
+          box.classList.toggle('ptsReady', ptsThumbFit(box, frame));
+        };
+        setTimeout(function () {
+          refit();
+          finish();
+          try {
+            var win = frame.contentWindow,
+              doc = frame.contentDocument;
+            if (win && win.ResizeObserver && doc && doc.body) {
+              var t = null,
+                ro = new win.ResizeObserver(function () {
+                  clearTimeout(t);
+                  t = setTimeout(refit, 120);
+                });
+              ro.observe(doc.body);
+            }
+            if (doc && doc.fonts && doc.fonts.ready) {
+              doc.fonts.ready.then(refit);
+            }
+          } catch (e) {}
+          setTimeout(refit, 2500);
+        }, 900);
+      });
+      setTimeout(finish, 15000);
+      frame.src = box.getAttribute('data-src');
+      box.appendChild(frame);
+    })(ptsThumbQueue.shift());
+  }
+}
+function ptsListThumbs(grid) {
+  var boxes = [].slice.call(grid.querySelectorAll('.ptsThumbLive[data-src]'));
+  if (!boxes.length) {
+    return;
+  }
+  var take = function (box) {
+    if (box.getAttribute('data-queued')) {
+      return;
+    }
+    box.setAttribute('data-queued', '1');
+    ptsThumbQueue.push(box);
+    ptsThumbNext();
+  };
+  if (!('IntersectionObserver' in window)) {
+    boxes.forEach(take);
+    return;
+  }
+  var io = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          io.unobserve(en.target);
+          take(en.target);
+        }
+      });
+    },
+    { rootMargin: '200px' }
+  );
+  boxes.forEach(function (b) {
+    io.observe(b);
+  });
+}
+// a new window size changes the pictures' frames: fit again
+jQuery(window).on('resize', function () {
+  clearTimeout(window.ptsThumbResize);
+  window.ptsThumbResize = setTimeout(function () {
+    [].forEach.call(document.querySelectorAll('.ptsThumbLive.ptsReady iframe'), function (f) {
+      ptsThumbFit(f.parentNode, f);
+    });
+  }, 160);
+});

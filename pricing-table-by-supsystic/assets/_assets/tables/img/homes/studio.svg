@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A small studio flat in a city block">
+  <rect width="320" height="200" fill="#e9eef3"/>
+  <rect y="176" width="320" height="24" fill="#c7cfd8"/>
+  <rect x="100" y="30" width="120" height="146" fill="#d98c5f"/>
+  <g fill="#f6efe3"><rect x="116" y="46" width="24" height="22"/><rect x="116" y="82" width="24" height="22"/><rect x="116" y="118" width="24" height="22"/><rect x="148" y="46" width="24" height="22"/><rect x="148" y="82" width="24" height="22"/><rect x="148" y="118" width="24" height="22"/><rect x="180" y="46" width="24" height="22"/><rect x="180" y="82" width="24" height="22"/><rect x="180" y="118" width="24" height="22"/></g>
+  <rect x="148" y="82" width="24" height="22" fill="#fde68a"/>
+  <rect x="148" y="146" width="24" height="30" fill="#5b3a26"/>
+</svg>

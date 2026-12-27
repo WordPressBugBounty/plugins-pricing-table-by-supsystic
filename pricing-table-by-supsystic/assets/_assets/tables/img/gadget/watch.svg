@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="A smart watch">
+  <ellipse cx="160" cy="228" rx="50" ry="8" fill="rgba(40,30,20,0.14)"/>
+  <rect x="132" y="18" width="56" height="70" rx="12" fill="#374151"/>
+  <rect x="132" y="152" width="56" height="70" rx="12" fill="#374151"/>
+  <rect x="112" y="64" width="96" height="112" rx="28" fill="#1f2937"/>
+  <rect x="122" y="74" width="76" height="92" rx="20" fill="#111827"/>
+  <path d="M138 128 l12 0 l7 -16 l10 30 l8 -14 l15 0" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="208" y="104" width="8" height="24" rx="3" fill="#4b5563"/>
+</svg>

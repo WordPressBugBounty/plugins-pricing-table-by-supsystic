@@ -10,11 +10,11 @@ class upsellViewPts extends viewPts
     return [
       'templates' => [
         'icon' => 'fa-th-large',
-        'chip' => __('35+ PRO templates', 'pricing-table-by-supsystic'),
-        'title' => __('35+ more pricing table templates', 'pricing-table-by-supsystic'),
+        'chip' => __('450+ PRO templates', 'pricing-table-by-supsystic'),
+        'title' => __('450+ more pricing table templates', 'pricing-table-by-supsystic'),
         'text' => __('Ready designs for hosting, SaaS, restaurants, agencies, teams and more. Pick one, type your prices and publish.', 'pricing-table-by-supsystic'),
         'points' => [
-          __('35+ PRO templates on top of the 7 free ones', 'pricing-table-by-supsystic'),
+          __('450+ PRO templates on top of the 30+ free ones', 'pricing-table-by-supsystic'),
           __('Horizontal, comparison and team layouts', 'pricing-table-by-supsystic'),
           __('Switch a table to another template at any time', 'pricing-table-by-supsystic'),
           __('Every text, color, icon and button stays editable', 'pricing-table-by-supsystic'),

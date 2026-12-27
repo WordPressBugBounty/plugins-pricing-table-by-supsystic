@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="Dunes and a camel caravan">
+  <rect width="320" height="200" fill="#fde7c4"/>
+  <circle cx="78" cy="60" r="26" fill="#f59e0b"/>
+  <path d="M0 140 Q80 96 170 132 T320 118 L320 200 L0 200 Z" fill="#e9b872"/>
+  <path d="M0 168 Q110 136 220 160 T320 156 L320 200 L0 200 Z" fill="#d79c52"/>
+  <g fill="#7a4a24"><path d="M190 128 q6 -16 16 -4 q8 -10 14 4 l2 14 h-4 l-2 -8 h-18 l-2 8 h-4 z"/><path d="M226 132 q6 -16 16 -4 q8 -10 14 4 l2 14 h-4 l-2 -8 h-18 l-2 8 h-4 z"/></g>
+</svg>

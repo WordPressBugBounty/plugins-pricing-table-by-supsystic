@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="A plate of food">
+  <ellipse cx="160" cy="126" rx="112" ry="104" fill="rgba(40,30,20,0.10)"/>
+  <circle cx="160" cy="120" r="104" fill="#ffffff"/>
+  <circle cx="160" cy="120" r="104" fill="none" stroke="#e7e1d8" stroke-width="2"/>
+  <circle cx="160" cy="120" r="78" fill="none" stroke="#efeae3" stroke-width="2"/>
+  <ellipse cx="150" cy="128" rx="54" ry="30" fill="#8a4b2a"/>
+  <ellipse cx="146" cy="122" rx="44" ry="20" fill="#a65e33"/>
+  <path d="M110 96 q14 -12 28 0 q14 -12 28 0" fill="none" stroke="#4d7c0f" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="204" cy="104" r="14" fill="#f5d36b"/><circle cx="212" cy="132" r="12" fill="#f0c24b"/><circle cx="196" cy="152" r="11" fill="#e9b53a"/>
+  <path d="M104 160 q56 18 112 -4" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+</svg>

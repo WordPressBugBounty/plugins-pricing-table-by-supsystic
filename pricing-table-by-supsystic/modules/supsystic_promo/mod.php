@@ -119,179 +119,19 @@ class supsystic_promoPts extends modulePts
     }
     return $mainLink;
   }
+  /**
+   * Without PRO the template rows of PRO (installed while it was active) are not offered. The PRO tiles of the
+   * library come from its index (classes/tplLibrary.php), with their webp pictures; the old list of PRO names with
+   * jpg pictures is gone.
+   */
   public function checkProTpls($list)
   {
     if (!$this->isPro()) {
-      $imgsPath = framePts::_()->getModule('tables')->getAssetsUrl() . 'img/prev/';
-      $promoList = [
-        [
-          'label' => 'Izar',
-          'img' => 'imagine.jpg',
-        ],
-        [
-          'label' => 'Keid',
-          'img' => 'iconic.jpg',
-        ],
-        [
-          'label' => 'Wezen',
-          'img' => 'winner.jpg',
-        ],
-        [
-          'label' => 'Extended Table',
-          'img' => 'extended-table.jpg',
-        ],
-        [
-          'label' => 'Arrakis',
-          'img' => 'big-brother.jpg',
-        ],
-        [
-          'label' => 'Alcor',
-          'img' => 'ati.jpg',
-        ],
-        [
-          'label' => 'Toliman',
-          'img' => 'triangle-header.jpg',
-        ],
-        [
-          'label' => 'Matas',
-          'img' => 'plans.jpg',
-        ],
-        [
-          'label' => 'Toliman',
-          'img' => 'triangle-header.jpg',
-        ],
-        [
-          'label' => 'Coxa',
-          'img' => 'clean.jpg',
-        ],
-        [
-          'label' => 'Atik',
-          'img' => 'veggy.jpg',
-        ],
-        [
-          'label' => 'Hihal',
-          'img' => 'product-compare.jpg',
-        ],
-        [
-          'label' => 'Deneb',
-          'img' => 'easy-columns.jpg',
-        ],
-        [
-          'label' => 'Exponential',
-          'img' => 'exponential.jpg',
-        ],
-        [
-          'label' => 'Vote Classic',
-          'img' => 'vote-classic.jpg',
-        ],
-        [
-          'label' => 'Team 1',
-          'img' => 'team-1.jpg',
-        ],
-        [
-          'label' => 'Team 2',
-          'img' => 'team-1.jpg',
-        ],
-        [
-          'label' => 'Comfort',
-          'img' => 'comfort.jpg',
-        ],
-        [
-          'label' => 'Dr House',
-          'img' => 'dr-house.jpg',
-        ],
-        [
-          'label' => 'Low Price',
-          'img' => 'low-price.jpg',
-        ],
-        [
-          'label' => 'Pizza 1',
-          'img' => 'pizza1.jpg',
-        ],
-        [
-          'label' => 'Pizza 2',
-          'img' => 'pizza2.jpg',
-        ],
-        [
-          'label' => 'Model Agency',
-          'img' => 'model-agency.jpg',
-        ],
-        [
-          'label' => 'Mini',
-          'img' => 'mini.jpg',
-        ],
-        [
-          'label' => 'Hosting Tools',
-          'img' => 'hosting-tools.jpg',
-        ],
-        [
-          'label' => 'Startup',
-          'img' => 'startup.jpg',
-        ],
-        [
-          'label' => 'Try',
-          'img' => 'try.jpg',
-        ],
-        [
-          'label' => 'Express',
-          'img' => 'express.jpg',
-        ],
-        [
-          'label' => 'Retro',
-          'img' => 'retro.jpg',
-        ],
-        [
-          'label' => 'Taxi',
-          'img' => 'taxi.jpg',
-        ],
-        [
-          'label' => 'Prezzo',
-          'img' => 'prezzo.jpg',
-        ],
-        [
-          'label' => 'Server Hosting',
-          'img' => 'server-hosting.jpg',
-        ],
-        [
-          'label' => 'Horizontal',
-          'img' => 'horisontal-template.png',
-        ],
-        [
-          'label' => 'Swans',
-          'img' => 'swans.jpg',
-        ],
-        [
-          'label' => 'Danskin',
-          'img' => 'danskin.jpg',
-        ],
-        [
-          'label' => 'Carmen',
-          'img' => 'carmen.jpg',
-        ],
-        [
-          'label' => 'Cinnamon',
-          'img' => 'cinnamon.jpg',
-        ],
-        [
-          'label' => 'Ancer',
-          'img' => 'ancer.jpg',
-        ],
-        [
-          'label' => 'Vega',
-          'img' => 'vega.jpg',
-        ],
-      ];
-      foreach ($promoList as $i => $t) {
-        $promoList[$i]['img_url'] = $imgsPath . $promoList[$i]['img'];
-        $promoList[$i]['promo'] = strtolower(str_replace([' ', '!'], '', $t['label']));
-        $promoList[$i]['promo_link'] = $this->generateMainLink('utm_source=plugin&utm_medium=' . $promoList[$i]['promo'] . '&utm_campaign=pricing_table');
-      }
       foreach ($list as $i => $t) {
         if (isset($t['is_pro']) && (int) $t['is_pro']) {
           unset($list[$i]);
         }
       }
-      $list = array_merge($list, $promoList);
     }
     return $list;
   }

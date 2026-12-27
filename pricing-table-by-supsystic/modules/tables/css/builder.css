@@ -129,6 +129,9 @@ kbd { font: 11px/1 Consolas, monospace; background: var(--kbd); border: 1px soli
 [data-theme=dark] .otile .pro, [data-theme=dark] .tag-pro { box-shadow: inset 0 0 0 1px rgba(127, 248, 239, .28); }
 .btn .tag-pro { margin-left: 6px; vertical-align: 1px; }
 .tag-pro, .tag-new { position: static; display: inline-block; vertical-align: 1px; margin-left: 4px; }
+.ed a.tag-pro, .ed a.tag-pro:visited { color: #7ff8ef; }
+a.tag-pro { text-decoration: none; cursor: pointer; transition: filter .15s ease, box-shadow .15s ease; }
+.ed a.tag-pro:hover, .ed a.tag-pro:focus-visible { color: #7ff8ef; filter: brightness(1.25); box-shadow: 0 0 0 2px color-mix(in srgb, #7ff8ef 35%, transparent); outline: none; }
 .ghost { position: fixed; z-index: 100; pointer-events: none; padding: 8px 12px; border-radius: 9px; background: var(--acc); color: #fff; font-weight: 700; box-shadow: var(--shadow); transform: translate(-50%, -120%); display: flex; align-items: center; gap: 8px; }
 
 /* Structure tree */
@@ -154,6 +157,18 @@ kbd { font: 11px/1 Consolas, monospace; background: var(--kbd); border: 1px soli
 .dsec { margin-bottom: 18px; }
 .dsec h4 { margin: 2px 2px 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--mut); font-weight: 700; display: flex; align-items: center; gap: 6px; }
 .tpls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+.tplcur { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--surf2); padding: 8px; margin-bottom: 10px; }
+.tplcur img { width: 92px; height: 58px; object-fit: contain; background: #f4f5f8; border-radius: 6px; flex: 0 0 auto; }
+.tplcur .tpl-mine { width: 92px; text-align: center; font-size: 22px; color: var(--mut2); }
+.tplcur span { display: flex; flex-direction: column; min-width: 0; }
+.tplcur b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tplcur small { color: var(--mut); font-size: 11.5px; }
+/* the template's palettes: a light card with room inside (user 12-27) */
+.tplpalbox { border: 1px solid var(--line); border-radius: 10px; background: var(--surf2); padding: 10px 12px 12px; margin-bottom: 10px; }
+.tplpalbox .tplsimh { margin-top: 0; }
+.btn.tpllib { width: 100%; justify-content: center; margin-bottom: 12px; }
+.btn.tpllib small { opacity: .75; font-weight: 600; margin-left: 4px; }
+.tplsimh { margin: 4px 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mut2); }
 .tpl { border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--surf2); padding: 0; position: relative; }
 .tpl img { width: 100%; height: auto; display: block; }
 .tpl { cursor: pointer; }
@@ -206,6 +221,8 @@ kbd { font: 11px/1 Consolas, monospace; background: var(--kbd); border: 1px soli
 .chip .chip-t { padding: 0 8px; display: inline-flex; gap: 6px; align-items: center; }
 .chip button { border: 0; background: transparent; color: #fff; width: 24px; height: 25px; font-size: 11px; opacity: .9; }
 .chip button:hover { background: rgba(255,255,255,.18); opacity: 1; }
+.chip button.drag { cursor: grab; touch-action: none; border-right: 1px solid rgba(255,255,255,.22); }
+.chip button.drag:active { cursor: grabbing; }
 .chip button:disabled, .tn .ta button:disabled { opacity: .35; cursor: default; background: none; }
 .spot.editing .chip { display: none; }
 .rz { position: absolute; width: 10px; height: 10px; background: #fff; border: 2px solid var(--spot); border-radius: 2px; pointer-events: auto; display: none; }
@@ -241,6 +258,15 @@ kbd { font: 11px/1 Consolas, monospace; background: var(--kbd); border: 1px soli
 .mdxy b { font-size: 11px; color: var(--mut); font-weight: 600; }
 .fld .mdxy .pxf input[type=number] { width: 54px; }
 .mdwh { display: inline-flex; margin-top: 6px; }
+.mdflts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.mdflt { display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-width: 0; padding: 3px 2px; border: 1px solid var(--line2); border-radius: 9px; background: var(--surf2); color: var(--mut); cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+.mdflt:hover { border-color: var(--mut2); background: var(--surf3); }
+.mdflt.on { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc); background: var(--surf); color: var(--txt); }
+.mdflt img, .mdflt .ph { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; background: var(--surf3); }
+.mdflt .ph { background: linear-gradient(135deg, #f97316 0%, #ec4899 45%, #6366f1 100%); }
+.mdflt em { font-style: normal; font-size: 9px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mdflt.on em { color: var(--acc); }
+.segf .mdfdot { font-size: 6px; vertical-align: middle; margin-left: 3px; color: var(--acc); }
 /* the preview of the "Header first" header (Main → Loading) */
 .ptsTahPrevBox { margin: 2px 0 10px; padding: 10px; border: 1px dashed var(--line2); border-radius: 8px; background: #f8fafc; }
 .ptsTahPrevBox small { display: block; margin: 0 0 4px; color: #64748b; font-size: 11px; }

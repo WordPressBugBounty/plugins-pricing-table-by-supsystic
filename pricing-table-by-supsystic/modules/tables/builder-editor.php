@@ -13,7 +13,7 @@
 class ptsBuilderEditor
 {
   const FLAG = 'builder';
-  const ASSETS_VERSION = '1.0.44';
+  const ASSETS_VERSION = '1.0.66';
   private $module;
 
   public function __construct($module)
@@ -212,6 +212,11 @@ class ptsBuilderEditor
       ],
       // Design tab (pts-design.js)
       'design' => [
+        'allTpl' => __('All templates', 'pricing-table-by-supsystic'),
+        'similar' => __('Similar', 'pricing-table-by-supsystic'),
+        'popular' => __('Popular', 'pricing-table-by-supsystic'),
+        'current' => __('Current', 'pricing-table-by-supsystic'),
+        'lib' => self::libraryI18n(),
         'mine' => __('Mine', 'pricing-table-by-supsystic'),
         'myTpl' => __('My templates', 'pricing-table-by-supsystic'),
         'myTplName' => __('Name of the template', 'pricing-table-by-supsystic'),
@@ -315,6 +320,8 @@ class ptsBuilderEditor
         'font' => __('Font', 'pricing-table-by-supsystic'),
         'default' => __('Default', 'pricing-table-by-supsystic'),
         'background' => __('Background', 'pricing-table-by-supsystic'),
+        'tableBg' => __('Table background', 'pricing-table-by-supsystic'),
+        'planBg' => __('Plan background', 'pricing-table-by-supsystic'),
         'headerText' => __('Header text', 'pricing-table-by-supsystic'),
         'priceText' => __('Price text', 'pricing-table-by-supsystic'),
         'rowsText' => __('Rows text', 'pricing-table-by-supsystic'),
@@ -747,6 +754,23 @@ class ptsBuilderEditor
         'mdBottom' => __('Bottom', 'pricing-table-by-supsystic'),
         'mdTextAlign' => __('Text align', 'pricing-table-by-supsystic'),
         'mdReset' => __('Reset size and crop', 'pricing-table-by-supsystic'),
+        'proTagTip' => __('Available in PRO. Click to see what PRO gives.', 'pricing-table-by-supsystic'),
+        'mdFilter' => __('Filter', 'pricing-table-by-supsystic'),
+        'fltState' => __('State', 'pricing-table-by-supsystic'),
+        'fltHover' => __('On hover', 'pricing-table-by-supsystic'),
+        'fltSpeed' => __('Transition', 'pricing-table-by-supsystic'),
+        'fltSpeedNote' => __('How long the picture takes to change, to the hover look and back. 0: at once.', 'pricing-table-by-supsystic'),
+        'fltNoteD' => __('Off by default. Pick an effect: the squares show it on this picture.', 'pricing-table-by-supsystic'),
+        'fltNoteH' => __('When the pointer is over the picture, on the site and on the canvas. Off: as at rest. Original: the picture without a filter.', 'pricing-table-by-supsystic'),
+        'flt_grayscale' => __('Grayscale', 'pricing-table-by-supsystic'),
+        'flt_sepia' => __('Sepia', 'pricing-table-by-supsystic'),
+        'flt_blur' => __('Blur', 'pricing-table-by-supsystic'),
+        'flt_brightness' => __('Brightness', 'pricing-table-by-supsystic'),
+        'flt_contrast' => __('Contrast', 'pricing-table-by-supsystic'),
+        'flt_saturate' => __('Saturation', 'pricing-table-by-supsystic'),
+        'flt_hue' => __('Hue', 'pricing-table-by-supsystic'),
+        'flt_invert' => __('Invert', 'pricing-table-by-supsystic'),
+        'flt_opacity' => __('Opacity', 'pricing-table-by-supsystic'),
         'videoNote' => __('A YouTube or Vimeo link, a link to a video file (mp4, webm) or any embed link.', 'pricing-table-by-supsystic'),
         'schemaTitle' => __('Google rich results', 'pricing-table-by-supsystic'),
         'schemaOn' => __('Schema.org for Google', 'pricing-table-by-supsystic'),
@@ -781,6 +805,171 @@ class ptsBuilderEditor
     ];
   }
 
+  /**
+   * Texts of the template library (pts-library.js): the interface, and the names of the categories, styles and
+   * features (the index keeps them in English; the names of the templates are not translated). Also used by the
+   * page of a new table.
+   */
+  public static function libraryI18n()
+  {
+    $cats = [
+      /* translators: categories, styles and features below are filters of the template library (pricing table templates) */
+      'SaaS & Apps' => __('SaaS & Apps', 'pricing-table-by-supsystic'), 'Hosting & Cloud' => __('Hosting & Cloud', 'pricing-table-by-supsystic'), 'Telecom & Internet' => __('Telecom & Internet', 'pricing-table-by-supsystic'), 'Agency & Freelance' => __('Agency & Freelance', 'pricing-table-by-supsystic'),
+      'Comparison' => __('Comparison', 'pricing-table-by-supsystic'), 'Shop & Digital' => __('Shop & Digital', 'pricing-table-by-supsystic'), 'Restaurants & Food' => __('Restaurants & Food', 'pricing-table-by-supsystic'),
+      'Fitness & Sport' => __('Fitness & Sport', 'pricing-table-by-supsystic'), 'Beauty & Wellness' => __('Beauty & Wellness', 'pricing-table-by-supsystic'), 'Education & Courses' => __('Education & Courses', 'pricing-table-by-supsystic'), 'Kids & Family' => __('Kids & Family', 'pricing-table-by-supsystic'),
+      'Events & Tickets' => __('Events & Tickets', 'pricing-table-by-supsystic'), 'Travel & Hotels' => __('Travel & Hotels', 'pricing-table-by-supsystic'), 'Real Estate' => __('Real Estate', 'pricing-table-by-supsystic'),
+      'Medical & Dental' => __('Medical & Dental', 'pricing-table-by-supsystic'), 'Legal & Finance' => __('Legal & Finance', 'pricing-table-by-supsystic'), 'Insurance' => __('Insurance', 'pricing-table-by-supsystic'), 'Photo & Creative' => __('Photo & Creative', 'pricing-table-by-supsystic'), 'Music & Audio' => __('Music & Audio', 'pricing-table-by-supsystic'),
+      'Weddings' => __('Weddings', 'pricing-table-by-supsystic'), 'Memberships & Clubs' => __('Memberships & Clubs', 'pricing-table-by-supsystic'), 'Nonprofit & Donations' => __('Nonprofit & Donations', 'pricing-table-by-supsystic'),
+      'Games & Streaming' => __('Games & Streaming', 'pricing-table-by-supsystic'), 'Crypto & Fintech' => __('Crypto & Fintech', 'pricing-table-by-supsystic'), 'Coworking' => __('Coworking', 'pricing-table-by-supsystic'),
+      'Home Services' => __('Home Services', 'pricing-table-by-supsystic'), 'Pets & Vets' => __('Pets & Vets', 'pricing-table-by-supsystic'), 'Auto & Transport' => __('Auto & Transport', 'pricing-table-by-supsystic'), 'Sales & Holidays' => __('Sales & Holidays', 'pricing-table-by-supsystic'),
+      'Universal' => __('Universal', 'pricing-table-by-supsystic'),
+    ];
+    $styles = [
+      'Minimal' => __('Minimal', 'pricing-table-by-supsystic'), 'Classic' => __('Classic', 'pricing-table-by-supsystic'), 'Flat' => __('Flat', 'pricing-table-by-supsystic'), 'Gradient' => __('Gradient', 'pricing-table-by-supsystic'), 'Dark' => __('Dark', 'pricing-table-by-supsystic'),
+      'Glass' => __('Glass', 'pricing-table-by-supsystic'), 'Neon' => __('Neon', 'pricing-table-by-supsystic'), 'Bold' => __('Bold', 'pricing-table-by-supsystic'), 'Editorial' => __('Editorial', 'pricing-table-by-supsystic'), 'Luxury' => __('Luxury', 'pricing-table-by-supsystic'),
+      'Playful' => __('Playful', 'pricing-table-by-supsystic'), 'Pastel' => __('Pastel', 'pricing-table-by-supsystic'), 'Retro' => __('Retro', 'pricing-table-by-supsystic'), 'Corporate' => __('Corporate', 'pricing-table-by-supsystic'), 'Photo' => __('Photo', 'pricing-table-by-supsystic'),
+      'Illustrated' => __('Illustrated', 'pricing-table-by-supsystic'), 'Outline' => __('Outline', 'pricing-table-by-supsystic'), 'Bento' => __('Bento', 'pricing-table-by-supsystic'), 'Mono' => __('Mono', 'pricing-table-by-supsystic'),
+    ];
+    $feats = [
+      'Billing switch' => __('Billing switch', 'pricing-table-by-supsystic'), '3+ options switch' => __('3+ options switch', 'pricing-table-by-supsystic'), 'Currency switch' => __('Currency switch', 'pricing-table-by-supsystic'),
+      'Comparison' => __('Comparison', 'pricing-table-by-supsystic'), 'Horizontal' => __('Horizontal', 'pricing-table-by-supsystic'), 'Single offer' => __('Single offer', 'pricing-table-by-supsystic'), 'Two plans' => __('Two plans', 'pricing-table-by-supsystic'),
+      '4+ plans' => __('4+ plans', 'pricing-table-by-supsystic'), 'Enterprise card' => __('Enterprise card', 'pricing-table-by-supsystic'), 'Usage slider' => __('Usage slider', 'pricing-table-by-supsystic'), 'Countdown' => __('Countdown', 'pricing-table-by-supsystic'),
+      'Sale price' => __('Sale price', 'pricing-table-by-supsystic'), 'Images' => __('Images', 'pricing-table-by-supsystic'), 'Icons' => __('Icons', 'pricing-table-by-supsystic'), 'Ribbon' => __('Ribbon', 'pricing-table-by-supsystic'), 'Phone tabs' => __('Phone tabs', 'pricing-table-by-supsystic'),
+      'Ratings' => __('Ratings', 'pricing-table-by-supsystic'), 'Team' => __('Team', 'pricing-table-by-supsystic'), 'Menu list' => __('Menu list', 'pricing-table-by-supsystic'),
+    ];
+    // words a search finds a category by (English and the language of the admin)
+    $kw = [
+      /* translators: words the template search finds the category "SaaS & Apps" by: lowercase, separated by spaces; more words people would type are welcome */
+      'SaaS & Apps' => 'software app saas startup subscription tool ai ' . __('software subscription', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Hosting & Cloud" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Hosting & Cloud' => 'hosting server vps cloud domain wordpress cdn ' . __('hosting server', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Agency & Freelance" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Agency & Freelance' => 'agency freelancer design marketing studio packages ' . __('agency design', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Comparison" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Comparison' => 'compare comparison features versus matrix ' . __('compare features', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Shop & Digital" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Shop & Digital' => 'shop store product woocommerce license plugin bundle ' . __('shop product', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Restaurants & Food" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Restaurants & Food' => 'restaurant food menu cafe catering pizza meal ' . __('restaurant menu', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Fitness & Sport" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Fitness & Sport' => 'gym fitness yoga workout sport club trainer ' . __('gym fitness', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Beauty & Wellness" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Beauty & Wellness' => 'salon spa beauty nails barber massage skin ' . __('salon spa', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Education & Courses" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Education & Courses' => 'course school lesson class tutor learning ' . __('course school', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Events & Tickets" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Events & Tickets' => 'event ticket conference festival concert ' . __('event ticket', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Travel & Hotels" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Travel & Hotels' => 'travel tour hotel room resort booking ' . __('travel hotel', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Real Estate" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Real Estate' => 'real estate property agent rent apartment ' . __('property rent', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Medical & Dental" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Medical & Dental' => 'medical clinic dental doctor health vet ' . __('clinic doctor', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Legal & Finance" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Legal & Finance' => 'law lawyer legal accounting insurance finance tax ' . __('lawyer insurance', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Photo & Creative" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Photo & Creative' => 'photo photographer video music studio art ' . __('photographer studio', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Weddings" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Weddings' => 'wedding bride venue planner ' . __('wedding', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Memberships & Clubs" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Memberships & Clubs' => 'membership club family vip ' . __('membership club', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Nonprofit & Donations" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Nonprofit & Donations' => 'donation charity nonprofit sponsor fundraising ' . __('donation charity', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Games & Streaming" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Games & Streaming' => 'game gaming server streaming tv ' . __('game streaming', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Crypto & Fintech" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Crypto & Fintech' => 'crypto fintech bank vpn security fees trading ' . __('bank fees', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Coworking" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Coworking' => 'coworking office desk meeting room ' . __('office desk', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Home Services" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Home Services' => 'cleaning repair handyman moving pet home ' . __('cleaning repair', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Auto & Transport" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Auto & Transport' => 'car wash rental taxi auto service ' . __('car taxi', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Sales & Holidays" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Sales & Holidays' => 'sale black friday christmas new year discount offer ' . __('sale discount', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Telecom & Internet" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Telecom & Internet' => 'mobile phone sim esim internet broadband fiber wifi tv data ' . __('mobile internet', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Insurance" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Insurance' => 'insurance cover car health home travel life policy ' . __('insurance cover', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Pets & Vets" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Pets & Vets' => 'pet dog cat grooming daycare kennel vet puppy horse ' . __('pet dog', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Kids & Family" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Kids & Family' => 'kids children family nursery camp party babysitter toddler ' . __('kids family', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Music & Audio" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Music & Audio' => 'music audio beats mixing mastering lessons dj band rehearsal ' . __('music lessons', 'pricing-table-by-supsystic'),
+      /* translators: words the template search finds the category "Universal" by: lowercase, separated by spaces; more words people would type are welcome */
+      'Universal' => 'any business classic modern ' . __('any business', 'pricing-table-by-supsystic'),
+    ];
+    return [
+      'title' => __('Templates', 'pricing-table-by-supsystic'),
+      'titleNew' => __('Choose a template', 'pricing-table-by-supsystic'),
+      'titleChange' => __('Change template', 'pricing-table-by-supsystic'),
+      /* translators: %d: number of templates */
+      'count' => __('%d templates', 'pricing-table-by-supsystic'),
+      'search' => __('Search: gym, dark, comparison…', 'pricing-table-by-supsystic'),
+      'searchLabel' => __('Search the templates', 'pricing-table-by-supsystic'),
+      'all' => __('All', 'pricing-table-by-supsystic'),
+      'free' => __('Free', 'pricing-table-by-supsystic'),
+      'sort' => __('Sort', 'pricing-table-by-supsystic'),
+      'sortRec' => __('Recommended', 'pricing-table-by-supsystic'),
+      'sortNew' => __('Newest', 'pricing-table-by-supsystic'),
+      'sortAz' => __('A–Z', 'pricing-table-by-supsystic'),
+      'filters' => __('Filters', 'pricing-table-by-supsystic'),
+      'close' => __('Close', 'pricing-table-by-supsystic'),
+      'category' => __('Category', 'pricing-table-by-supsystic'),
+      'style' => __('Style', 'pricing-table-by-supsystic'),
+      'has' => __('Has', 'pricing-table-by-supsystic'),
+      'show' => __('Show templates', 'pricing-table-by-supsystic'),
+      'allCats' => __('All categories', 'pricing-table-by-supsystic'),
+      'mine' => __('My templates', 'pricing-table-by-supsystic'),
+      /* translators: %d: number of templates shown */
+      'shown' => __('%d shown', 'pricing-table-by-supsystic'),
+      'remove' => __('Remove', 'pricing-table-by-supsystic'),
+      'clear' => __('Clear all', 'pricing-table-by-supsystic'),
+      'none' => __('No template matches', 'pricing-table-by-supsystic'),
+      'noneHint' => __('Try another word or clear the filters.', 'pricing-table-by-supsystic'),
+      'current' => __('Current', 'pricing-table-by-supsystic'),
+      /* translators: the colour sets of a template (dots in the preview and in the Design tab) */
+      'colours' => __('Colours', 'pricing-table-by-supsystic'),
+      'ownColours' => __('The template’s colours', 'pricing-table-by-supsystic'),
+      'new' => __('NEW', 'pricing-table-by-supsystic'),
+      'updPro' => __('Update PRO', 'pricing-table-by-supsystic'),
+      'apply' => __('Apply', 'pricing-table-by-supsystic'),
+      'use' => __('Use', 'pricing-table-by-supsystic'),
+      'preview' => __('Preview', 'pricing-table-by-supsystic'),
+      'onePlan' => __('1 plan', 'pricing-table-by-supsystic'),
+      /* translators: %d: number of plans */
+      'plans' => __('%d plans', 'pricing-table-by-supsystic'),
+      'back' => __('All templates', 'pricing-table-by-supsystic'),
+      'desktop' => __('Desktop', 'pricing-table-by-supsystic'),
+      'tablet' => __('Tablet', 'pricing-table-by-supsystic'),
+      'phone' => __('Phone', 'pricing-table-by-supsystic'),
+      'prev' => __('Previous', 'pricing-table-by-supsystic'),
+      'next' => __('Next', 'pricing-table-by-supsystic'),
+      'lockNote' => __('This is a PRO template. With Pricing Tables PRO you get every PRO template, and new ones with its updates.', 'pricing-table-by-supsystic'),
+      'freeStay' => __('Free templates stay free.', 'pricing-table-by-supsystic'),
+      'updNote' => __('This template comes with a newer Pricing Tables PRO: update PRO on the Plugins page.', 'pricing-table-by-supsystic'),
+      'tableName' => __('Name of the table', 'pricing-table-by-supsystic'),
+      'useBtn' => __('Use this template', 'pricing-table-by-supsystic'),
+      'applyBtn' => __('Apply to my table', 'pricing-table-by-supsystic'),
+      'applyNote' => __('Your texts, prices and switch stay; the look changes. Undo brings the table back.', 'pricing-table-by-supsystic'),
+      'similar' => __('Similar', 'pricing-table-by-supsystic'),
+      'liveLocked' => __('A picture: the live preview comes with PRO', 'pricing-table-by-supsystic'),
+      'live' => __('The live table: the switch and the phone layout work', 'pricing-table-by-supsystic'),
+      'noPreview' => __('No preview for this template.', 'pricing-table-by-supsystic'),
+      'loading' => __('Loading the preview…', 'pricing-table-by-supsystic'),
+      'previewOf' => __('Preview', 'pricing-table-by-supsystic'),
+      'needName' => __('Give the table a name.', 'pricing-table-by-supsystic'),
+      'failed' => __('That did not work. Try again.', 'pricing-table-by-supsystic'),
+      'cats' => $cats,
+      'styles' => $styles,
+      'feats' => $feats,
+      'catOrder' => array_keys($cats),
+      'styleOrder' => array_keys($styles),
+      'featOrder' => array_keys($feats),
+      'kw' => $kw,
+    ];
+  }
   private function templates()
   {
     $out = [];
@@ -802,6 +991,10 @@ class ptsBuilderEditor
   private function render($table)
   {
     importClassPts('tplPts');
+    // the colours of Design > Look work in every table (tplLibraryPts::withLookCss); saved with the table's css
+    if (class_exists('tplLibraryPts')) {
+      $table['css'] = tplLibraryPts::withLookCss(isset($table['css']) ? $table['css'] : '');
+    }
     $view = $this->module->getView();
     $isPro = framePts::_()->getModule('supsystic_promo')->isPro();
     $renderEdit = $view->renderTable($table, true);
@@ -826,6 +1019,11 @@ class ptsBuilderEditor
       'canvasTable' => $canvasTable,
       // Design tab: the templates (PRO ones marked when PRO is not active, as the old template list)
       'templates' => $this->templates(),
+      // the template library (classes/tplLibrary.php): every template of Free and PRO, my templates are in templates
+      'library' => class_exists('tplLibraryPts') ? tplLibraryPts::library() : [],
+      // the palettes (with their variables) of the template the table is made from: the Colours of the Design tab
+      'tplPal' => class_exists('tplLibraryPts') ? tplLibraryPts::palettesOfRow((int) $table['original_id'], isset($table['css']) ? (string) $table['css'] : '') : null,
+      'proUrl' => framePts::_()->getModule('supsystic_promo')->generateMainLink('utm_source=plugin&utm_medium=templates&utm_campaign=pricing_table'),
       // the image of a new image object, as in the templates
       'exampleImg' => framePts::_()->getModule('tables')->getAssetsUrl() . 'img/example.jpg',
       // The same overrides as in canvasTable, for each reload of the canvas after a table setting
@@ -854,7 +1052,7 @@ class ptsBuilderEditor
       'shortcode' => '[' . PTS_SHORTCODE . ' id=' . (int) $table['id'] . ']',
       'i18n' => $this->i18n(),
     ];
-    wp_enqueue_style('pts-builder-fa', $tpl . 'css/font-awesome.min.css', [], PTS_VERSION);
+    wp_enqueue_style('pts-builder-fa', $tpl . 'css/font-awesome.min.css', [], PTS_VERSION . '-fa' . templatesPts::FONT_AWESOME_VERSION);
     wp_enqueue_style('pts-builder', $mod . 'css/builder.css', ['pts-builder-fa'], $ver);
     wp_enqueue_script('pts-builder-preview', $mod . 'js/builder-preview.js', [], PTS_VERSION, true);
     wp_enqueue_script('pts-engine', $mod . 'js/builder/pts-engine.js', [], $ver, true);
@@ -870,7 +1068,10 @@ class ptsBuilderEditor
     wp_enqueue_script('pts-inspector', $mod . 'js/builder/pts-inspector.js', ['pts-canvas', 'pts-icons'], $ver, true);
     wp_enqueue_script('pts-tree', $mod . 'js/builder/pts-tree.js', ['pts-canvas'], $ver, true);
     wp_enqueue_script('pts-palette', $mod . 'js/builder/pts-palette.js', ['pts-canvas'], $ver, true);
-    wp_enqueue_script('pts-design', $mod . 'js/builder/pts-design.js', ['pts-canvas'], $ver, true);
+    wp_enqueue_style('pts-library', $mod . 'css/pts-library.css', ['pts-builder'], $ver);
+    wp_enqueue_script(ptsBuilders::PREVIEW_SCRIPT, $mod . 'js/builder-preview.js', [], PTS_VERSION . ptsBuilders::ASSETS_VERSION, true);
+    wp_enqueue_script('pts-library', $mod . 'js/builder/pts-library.js', [ptsBuilders::PREVIEW_SCRIPT], $ver, true);
+    wp_enqueue_script('pts-design', $mod . 'js/builder/pts-design.js', ['pts-canvas', 'pts-library'], $ver, true);
     wp_enqueue_script('pts-bars', $mod . 'js/builder/pts-bars.js', ['pts-canvas'], $ver, true);
     wp_enqueue_script('pts-media', $mod . 'js/builder/pts-media.js', ['pts-canvas', 'pts-inspector'], $ver, true);
     wp_enqueue_script('pts-builder-app', $mod . 'js/builder/pts-app.js', ['pts-canvas', 'pts-inspector', 'pts-tree', 'pts-palette', 'pts-design', 'pts-bars', 'pts-media'], $ver, true);

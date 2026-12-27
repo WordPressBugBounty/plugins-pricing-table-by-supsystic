@@ -12,6 +12,11 @@ class tablesPts extends modulePts
     if (isset($_GET['pts_coupon'], $_GET['add-to-cart'])) {
       add_action('wp_loaded', [$this, 'payCouponHook'], 1);
     }
+    // The live picture of a table in "Show All Tables" (1.16.0): ?pts_thumb=ID&pts_tn=nonce prints that table alone
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the nonce is checked in renderThumbPage()
+    if (isset($_GET['pts_thumb'])) {
+      add_action('template_redirect', [$this, 'renderThumbPage'], 0);
+    }
     add_action('admin_bar_menu', [$this, 'addAdminBarNewItem'], 300);
     add_action('wp_ajax_wpseo_filter_shortcodes', [$this, 'do_filter']);
     // "Pricing Tables" in the page builders: Gutenberg block and Elementor widget (modules/tables/builders.php)
@@ -226,6 +231,53 @@ class tablesPts extends modulePts
   public function showPriceTable($params)
   {
     return do_shortcode($this->getView()->showTable($params));
+  }
+  /** The address of the live picture of a table (the list of tables shows it scaled down in an iframe) */
+  public static function thumbUrl()
+  {
+    return add_query_arg(['pts_thumb' => '__ID__', 'pts_tn' => wp_create_nonce('pts_thumb')], home_url('/'));
+  }
+  /**
+   * The live picture of a table: a site page (not the admin) that prints the table alone, as on the site, for a user
+   * who may manage the tables and with the nonce of the list; anybody else gets the site as usual. Nothing is saved.
+   */
+  public function renderThumbPage()
+  {
+    // phpcs:disable WordPress.Security.NonceVerification.Recommended -- checked right below
+    if (is_admin() || empty($_GET['pts_thumb'])) {
+      return;
+    }
+    $id = absint(wp_unslash($_GET['pts_thumb']));
+    $nonce = isset($_GET['pts_tn']) ? sanitize_text_field(wp_unslash($_GET['pts_tn'])) : '';
+    // phpcs:enable
+    $menu = framePts::_()->getModule('adminmenu');
+    $cap = $menu ? $menu->getMainCap() : 'manage_options';
+    if (!$id || !is_user_logged_in() || !current_user_can($cap) || !wp_verify_nonce($nonce, 'pts_thumb')) {
+      return;
+    }
+    show_admin_bar(false);
+    nocache_headers();
+    if (!headers_sent()) {
+      header('X-Robots-Tag: noindex, nofollow', true);
+      header('X-Frame-Options: SAMEORIGIN', true);
+    }
+    // the whole table even when it opens from its header on the site (render = 1)
+    $html = $this->showPriceTable(['id' => $id, 'render' => 1]);
+    ?><!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php echo esc_attr(get_bloginfo('charset')); ?>">
+<meta name="robots" content="noindex, nofollow">
+<?php wp_head(); ?>
+<style>html,body{margin:0!important;padding:0!important;background:#fff!important;min-height:0!important}body>*:not(.ptsThumbBox):not(script):not(style):not(link){display:none!important}.ptsThumbBox{box-sizing:border-box;width:100%;padding:24px}</style>
+</head>
+<body class="ptsThumbPage">
+<div class="ptsThumbBox"><?php echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the table's own markup, as the shortcode prints it on the site ?></div>
+<?php wp_footer(); ?>
+</body>
+</html>
+<?php
+    exit;
   }
   public function addAdminBarNewItem($wp_admin_bar)
   {

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="A plant in a pot">
+  <ellipse cx="160" cy="228" rx="52.800000000000004" ry="8" fill="rgba(40,30,20,0.14)"/>
+  <ellipse cx="160" cy="108.0" rx="15.0" ry="46.0" fill="#3f8f4f" transform="rotate(-60 160 154.0)"/>
+  <path d="M160 154.0 L160 71.2" stroke="#2f6e3b" stroke-width="2.0" transform="rotate(-60 160 154.0)"/>
+  <ellipse cx="160" cy="101.1" rx="15.0" ry="52.9" fill="#3f8f4f" transform="rotate(-25 160 154.0)"/>
+  <path d="M160 154.0 L160 58.8" stroke="#2f6e3b" stroke-width="2.0" transform="rotate(-25 160 154.0)"/>
+  <ellipse cx="160" cy="94.2" rx="15.0" ry="59.8" fill="#3f8f4f" transform="rotate(0 160 154.0)"/>
+  <path d="M160 154.0 L160 46.4" stroke="#2f6e3b" stroke-width="2.0" transform="rotate(0 160 154.0)"/>
+  <ellipse cx="160" cy="101.1" rx="15.0" ry="52.9" fill="#3f8f4f" transform="rotate(25 160 154.0)"/>
+  <path d="M160 154.0 L160 58.8" stroke="#2f6e3b" stroke-width="2.0" transform="rotate(25 160 154.0)"/>
+  <ellipse cx="160" cy="108.0" rx="15.0" ry="46.0" fill="#3f8f4f" transform="rotate(60 160 154.0)"/>
+  <path d="M160 154.0 L160 71.2" stroke="#2f6e3b" stroke-width="2.0" transform="rotate(60 160 154.0)"/>
+  <path d="M112.0 154.0 L208.0 154.0 L194.6 224.0 L125.4 224.0 Z" fill="#e07a5f"/>
+  <rect x="107.0" y="150.0" width="106.0" height="16.0" rx="4.0" fill="#c8664c"/>
+</svg>

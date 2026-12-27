@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="Cliffs above the sea">
+  <rect width="320" height="200" fill="#e0f0f7"/>
+  <circle cx="246" cy="48" r="20" fill="#fde68a"/>
+  <rect y="118" width="320" height="82" fill="#3b8fb5"/>
+  <path d="M30 150 h60 M150 170 h80 M230 140 h60" stroke="#bfe3f2" stroke-width="3" stroke-linecap="round"/>
+  <path d="M0 60 L60 70 L90 118 L0 118 Z" fill="#7c9b6d"/><path d="M0 118 L90 118 L70 200 L0 200 Z" fill="#a98a6a"/>
+  <rect x="18" y="44" width="16" height="22" fill="#ffffff"/><path d="M14 46 L26 34 L38 46 Z" fill="#c2410c"/>
+  <path d="M160 110 l20 0 l-4 6 l-12 0 z" fill="#ffffff"/><path d="M170 92 l0 18 l10 0 z" fill="#ffffff"/>
+</svg>

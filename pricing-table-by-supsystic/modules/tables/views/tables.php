@@ -37,6 +37,8 @@ class tablesViewPts extends viewPts
         'pts_nonce' => wp_create_nonce('pts_nonce'),
       ]),
     );
+    // the live pictures of the tables (1.16.0, tablesPts::renderThumbPage)
+    framePts::_()->addJSVar('admin.tables.list', 'ptsThumbUrl', tablesPts::thumbUrl());
     $this->assign('addNewLink', framePts::_()->getModule('options')->getTabUrl('tables_add_new'));
     return parent::getContent('tablesAdmin');
   }
@@ -56,6 +58,26 @@ class tablesViewPts extends viewPts
       $this->assign('editLink', $editLink);
       framePts::_()->addJSVar('admin.tables', 'ptsOriginalTable', $originalTable);
       dispatcherPts::addFilter('mainBreadcrumbs', [$this, 'modifyBreadcrumbsForChangeTpl']);
+    }
+    // A new table: the template library (classes/tplLibrary.php, js/builder/pts-library.js) on the page
+    // (the old change of template of change_for, linked from nowhere since the builder, shows the library too)
+    if (class_exists('tplLibraryPts') && class_exists('ptsBuilderEditor')) {
+      $mod = $this->getModule()->getModPath();
+      $ver = PTS_VERSION . '-' . ptsBuilderEditor::ASSETS_VERSION;
+      wp_enqueue_style('pts-library', $mod . 'css/pts-library.css', [], $ver);
+      wp_enqueue_script(ptsBuilders::PREVIEW_SCRIPT, $mod . 'js/builder-preview.js', [], PTS_VERSION . ptsBuilders::ASSETS_VERSION, true);
+      wp_enqueue_script('pts-library', $mod . 'js/builder/pts-library.js', [ptsBuilders::PREVIEW_SCRIPT], $ver, true);
+      $items = tplLibraryPts::library();
+      $promo = framePts::_()->getModule('supsystic_promo');
+      wp_add_inline_script('pts-library', 'window.ptsLibNew = ' . wp_json_encode([
+        'items' => $items,
+        'i18n' => ptsBuilderEditor::libraryI18n(),
+        'isPro' => tplLibraryPts::isPro(),
+        'ajaxUrl' => admin_url('admin-ajax.php'),
+        'nonce' => wp_create_nonce('pts_nonce'),
+        'proUrl' => $promo ? $promo->generateMainLink('utm_source=plugin&utm_medium=templates&utm_campaign=pricing_table') : '',
+      ]) . ';', 'before');
+      return parent::getContent('tablesAddNewLibrary');
     }
     $res = $this->getModel()->getTplsList();
     $this->assign('list', dispatcherPts::applyFilters('showTplsList', $res));

@@ -100,6 +100,7 @@ wp_print_head_scripts();
             <div class="spot sel" id="ptsSpSel">
               <div class="chip" id="ptsSelChip">
                 <span class="chip-t"></span>
+                <button type="button" class="drag" data-sel="drag" title="<?php esc_attr_e('Drag to move it anywhere in the table', 'pricing-table-by-supsystic'); ?>"><i class="fa fa-arrows"></i></button>
                 <button data-sel="up" title="<?php esc_attr_e('Move up', 'pricing-table-by-supsystic'); ?>"><i class="fa fa-arrow-up"></i></button>
                 <button data-sel="down" title="<?php esc_attr_e('Move down', 'pricing-table-by-supsystic'); ?>"><i class="fa fa-arrow-down"></i></button>
                 <button data-sel="parent" title="<?php esc_attr_e('Select parent (Esc)', 'pricing-table-by-supsystic'); ?>"><i class="fa fa-level-up"></i></button>

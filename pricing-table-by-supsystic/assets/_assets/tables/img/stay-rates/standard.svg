@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A hotel room with a double bed">
+  <rect width="320" height="200" fill="#efe6da"/>
+  <rect y="150" width="320" height="50" fill="#c9b49a"/>
+  <rect x="210" y="34" width="80" height="70" fill="#cfe3ee"/><path d="M250 34 v70 M210 69 h80" stroke="#ffffff" stroke-width="4"/>
+  <rect x="95.0" y="104" width="130" height="48" rx="8" fill="#ffffff"/>
+  <rect x="95.0" y="86" width="130" height="26" rx="8" fill="#8a6a4a"/>
+  <rect x="105.0" y="96" width="49.0" height="16" rx="6" fill="#f4efe8"/><rect x="166" y="96" width="49.0" height="16" rx="6" fill="#f4efe8"/>
+  <rect x="95.0" y="124" width="130" height="28" rx="6" fill="#b9a0c9"/>
+  <rect x="44" y="112" width="30" height="40" rx="4" fill="#a98a6a"/><circle cx="59" cy="104" r="8" fill="#f6c27a"/>
+</svg>

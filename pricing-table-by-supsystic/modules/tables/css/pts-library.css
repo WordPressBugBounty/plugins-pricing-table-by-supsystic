@@ -1,0 +1,154 @@
+/* Pricing Tables: the template library (the builder's Design tab, the page of a new table). Colours of the builder
+   (builder.css tokens, light / dark), with their light values where builder.css is not loaded. */
+.ptsLib { --l-surf: var(--surf, #fff); --l-surf2: var(--surf2, #f6f8fc); --l-line: var(--line, #e1e6f0); --l-txt: var(--txt, #1e293b); --l-mut: var(--mut, #64748b); --l-mut2: var(--mut2, #94a3b8); --l-acc: var(--acc, #4f46e5); --l-acct: var(--acct, #fff); --l-accs: var(--accs, #eef0ff); --l-stage: var(--stage, #e4e8f1);
+  font: 14px/1.45 Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--l-txt); box-sizing: border-box; }
+.ptsLib *, .ptsLib *::before, .ptsLib *::after { box-sizing: border-box; }
+.ptsLib button { font: inherit; color: inherit; cursor: pointer; }
+.ptsLibOverlay { position: fixed; inset: 0; z-index: 100050; background: rgba(15, 23, 42, .55); display: flex; align-items: stretch; justify-content: center; padding: 18px 24px; }
+.ptsLibOverlay[hidden] { display: none; }
+.ptsLibBox { position: relative; width: 100%; max-width: 1480px; background: var(--l-surf); border-radius: 18px; box-shadow: 0 30px 80px rgba(2, 6, 23, .45); display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+.ptsLibInline .ptsLibBox { box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 8px 24px rgba(15, 23, 42, .08); border: 1px solid var(--l-line); min-height: 70vh; }
+.ptsLibTop { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--l-line); flex-wrap: wrap; }
+.ptsLibTop h2 { margin: 0; font-size: 17px; font-weight: 700; white-space: nowrap; color: var(--l-txt); }
+.ptsLibTop .ptsLibCount { color: var(--l-mut); font-size: 13px; white-space: nowrap; }
+.ptsLibSearch { flex: 1; min-width: 160px; position: relative; }
+/* The fields carry .ptsLib + the type in their selectors: the plugin's admin.css (.supsystic-plugin input[type=…]) and
+   WordPress forms.css style every field of the admin pages, and must not reach these. */
+.ptsLib .ptsLibSearch input[type="search"] { width: 100%; height: 40px; min-height: 40px; margin: 0; border: 1px solid var(--l-line); border-radius: 10px; padding: 0 12px 0 38px; font: inherit; font-size: 14px; line-height: 38px; background: var(--l-surf2); color: var(--l-txt); outline: none; box-shadow: none; -webkit-appearance: none; appearance: none; }
+.ptsLib .ptsLibSearch input[type="search"]:focus { border-color: var(--l-acc); background: var(--l-surf); box-shadow: 0 0 0 3px var(--l-accs); outline: none; }
+.ptsLib .ptsLibSearch input[type="search"]::placeholder { color: var(--l-mut2); opacity: 1; }
+.ptsLibSearch .fa { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--l-mut2); font-size: 14px; line-height: 1; pointer-events: none; }
+.ptsLibSeg { display: inline-flex; background: var(--l-surf2); border: 1px solid var(--l-line); border-radius: 10px; padding: 3px; }
+.ptsLibSeg button { border: 0; background: none; padding: 6px 12px; border-radius: 8px; font-weight: 600; color: var(--l-mut); white-space: nowrap; }
+.ptsLibSeg button.on { background: var(--l-surf); color: var(--l-txt); box-shadow: 0 1px 2px rgba(15, 23, 42, .14); }
+.ptsLib select.ptsLibSort { height: 38px; min-height: 38px; margin: 0; border: 1px solid var(--l-line); border-radius: 10px; padding: 0 28px 0 10px; font: inherit; font-size: 14px; background-color: var(--l-surf); color: var(--l-txt); box-shadow: none; }
+.ptsLib select.ptsLibSort:focus { border-color: var(--l-acc); box-shadow: 0 0 0 3px var(--l-accs); outline: none; }
+.ptsLibX { width: 38px; height: 38px; border: 0; border-radius: 10px; background: var(--l-surf2); font-size: 18px; line-height: 1; color: var(--l-txt); }
+.ptsLibFbtn { display: none; height: 38px; border: 1px solid var(--l-line); border-radius: 10px; padding: 0 12px; background: var(--l-surf); font-weight: 600; }
+.ptsLibBody { display: grid; grid-template-columns: 236px 1fr; min-height: 0; }
+.ptsLibSide { border-right: 1px solid var(--l-line); overflow: auto; padding: 14px 12px 24px; }
+.ptsLibSide h3 { margin: 16px 8px 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--l-mut2); }
+.ptsLibSide h3:first-child { margin-top: 4px; }
+.ptsLibCat { display: flex; justify-content: space-between; gap: 8px; width: 100%; border: 0; background: none; padding: 6px 8px; border-radius: 8px; text-align: left; color: var(--l-txt); }
+.ptsLibCat:hover { background: var(--l-surf2); }
+.ptsLib .ptsLibCat.on { background: var(--l-accs); color: var(--l-acc); font-weight: 600; }
+.ptsLibCat span:last-child { color: var(--l-mut2); font-size: 12px; }
+.ptsLibCat.on span:last-child { color: var(--l-acc); }
+.ptsLibCat[disabled] { opacity: .38; cursor: default; }
+.ptsLibChips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 6px; }
+.ptsLibChip { border: 1px solid var(--l-line); background: var(--l-surf); border-radius: 999px; padding: 4px 10px; font-size: 12.5px; }
+.ptsLib .ptsLibChip.on { border-color: var(--l-acc); background: var(--l-acc); color: var(--l-acct); }
+.ptsLibChip[disabled] { opacity: .35; cursor: default; }
+.ptsLibMain { overflow: auto; padding: 16px 18px 28px; position: relative; }
+.ptsLibInline .ptsLibMain, .ptsLibInline .ptsLibSide { max-height: none; overflow: visible; }
+.ptsLibBar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; min-height: 26px; }
+.ptsLibBar .ptsLibTag { display: inline-flex; gap: 6px; align-items: center; background: var(--l-surf2); border-radius: 999px; padding: 3px 6px 3px 10px; font-size: 12.5px; }
+.ptsLibBar .ptsLibTag button { border: 0; background: var(--l-line); border-radius: 50%; width: 18px; height: 18px; font-size: 12px; line-height: 18px; padding: 0; }
+.ptsLibBar .ptsLibClear { border: 0; background: none; color: var(--l-acc); font-weight: 600; font-size: 12.5px; }
+.ptsLibBar .ptsLibRes { color: var(--l-mut); font-size: 12.5px; margin-right: 6px; }
+.ptsLibGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 16px; }
+.ptsLibTile { position: relative; border: 1px solid var(--l-line); border-radius: 14px; background: var(--l-surf); padding: 0; text-align: left; overflow: hidden; transition: box-shadow .15s, border-color .15s, transform .15s; }
+.ptsLibTile:hover, .ptsLibTile:focus-visible { border-color: var(--l-acc); box-shadow: 0 12px 30px -12px rgba(30, 41, 59, .35); transform: translateY(-1px); outline: none; }
+.ptsLibTile.cur { border-color: var(--l-acc); box-shadow: 0 0 0 2px var(--l-acc); }
+.ptsLibPic { aspect-ratio: 16 / 10; background: #f4f5f8; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.ptsLibPic img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.ptsLibPic .fa { font-size: 30px; color: #94a3b8; }
+.ptsLibMeta { padding: 9px 11px 11px; min-width: 0; }
+.ptsLibNm { font-weight: 650; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ptsLibSub { color: var(--l-mut); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ptsLibHov { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 16 / 10; display: flex; gap: 8px; align-items: center; justify-content: center; background: rgba(15, 23, 42, .42); opacity: 0; transition: opacity .15s; }
+.ptsLibTile:hover .ptsLibHov, .ptsLibTile:focus-visible .ptsLibHov { opacity: 1; }
+.ptsLibHov span { background: #fff; color: #0f172a; border-radius: 9px; padding: 8px 13px; font-weight: 650; font-size: 13px; }
+.ptsLibHov span.use { background: var(--l-acc); color: var(--l-acct); }
+.ptsLibPills { position: absolute; left: 8px; top: 8px; display: flex; gap: 5px; }
+.ptsLibPro { display: inline-block; background: linear-gradient(145deg, #26384c 0%, #1d2b3c 100%); color: #7ff8ef; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; border-radius: 999px; padding: 3px 8px; line-height: 1.2; }
+.ptsLibNew { display: inline-block; background: #dcfce7; color: #166534; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; border-radius: 999px; padding: 3px 8px; line-height: 1.2; }
+.ptsLibCur { display: inline-block; background: var(--l-acc); color: var(--l-acct); font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 3px 8px; line-height: 1.2; }
+.ptsLibUpd { display: inline-block; background: #fef3c7; color: #92400e; font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 3px 8px; line-height: 1.2; }
+.ptsLibEmpty { padding: 60px 20px; text-align: center; color: var(--l-mut); grid-column: 1 / -1; }
+.ptsLibEmpty b { display: block; color: var(--l-txt); font-size: 16px; margin-bottom: 6px; }
+/* preview */
+.ptsLibPv { position: absolute; inset: 0; z-index: 5; background: var(--l-surf); display: none; grid-template-columns: 1fr 320px; }
+.ptsLibPv.open { display: grid; }
+.ptsLibStage { background: var(--l-stage); position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.ptsLibStbar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--l-line); background: var(--l-surf2); flex-wrap: wrap; }
+.ptsLibStbar .ptsLibBack { border: 0; background: none; font-weight: 600; color: var(--l-mut); }
+.ptsLibStbar .ptsLibNav { margin-left: auto; display: flex; gap: 6px; }
+.ptsLibStbar .ptsLibNav button { width: 34px; height: 34px; border: 1px solid var(--l-line); background: var(--l-surf); border-radius: 9px; font-size: 16px; }
+.ptsLibView { flex: 1; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 24px; }
+.ptsLibFrameWrap { position: relative; transform-origin: top left; }
+.ptsLibFrame { display: block; border: 0; background: #fff; border-radius: 10px; box-shadow: 0 10px 30px -14px rgba(15, 23, 42, .35); }
+.ptsLibView.phone .ptsLibFrame { border: 10px solid #111; border-radius: 34px; }
+.ptsLibView img.ptsLibStill { max-width: 100%; max-width: min(100%, 720px); height: auto; border-radius: 10px; box-shadow: 0 10px 30px -14px rgba(15, 23, 42, .35); background: #fff; }
+.ptsLibNote { align-self: center; color: var(--l-mut); text-align: center; max-width: 380px; }
+.ptsLibSpin { align-self: center; color: var(--l-mut); }
+.ptsLibInfo { padding: 22px 22px 18px; overflow: auto; display: flex; flex-direction: column; gap: 14px; border-left: 1px solid var(--l-line); }
+.ptsLibInfo h2 { margin: 0; font-size: 22px; color: var(--l-txt); }
+.ptsLibInfo .ptsLibCat2 { color: var(--l-mut); }
+.ptsLibKv { display: flex; flex-wrap: wrap; gap: 6px; }
+.ptsLibKv span { background: var(--l-surf2); border-radius: 999px; padding: 3px 9px; font-size: 12px; }
+.ptsLibCta { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+/* The main buttons (Use / Apply, Show templates): white text on the indigo in every state and in both builder themes. */
+.ptsLib .ptsLibGo, .ptsLib .ptsLibDone { display: block; width: 100%; height: 46px; margin: 0; border: 0; border-radius: 11px; background: #4f46e5; color: #fff; font-weight: 700; font-size: 15px; line-height: 46px; padding: 0; text-align: center; text-shadow: none; box-shadow: none; transition: background-color .15s, box-shadow .15s; }
+.ptsLib .ptsLibGo:hover, .ptsLib .ptsLibDone:hover { background: #4338ca; color: #fff; }
+.ptsLib .ptsLibGo:active, .ptsLib .ptsLibDone:active { background: #3730a3; color: #fff; }
+.ptsLib .ptsLibGo:focus, .ptsLib .ptsLibDone:focus { color: #fff; outline: none; }
+.ptsLib .ptsLibGo:focus-visible, .ptsLib .ptsLibDone:focus-visible { color: #fff; box-shadow: 0 0 0 3px var(--l-surf), 0 0 0 5px #4f46e5; }
+.ptsLib .ptsLibGo[disabled], .ptsLib .ptsLibGo[disabled]:hover { background: #4f46e5; color: #fff; opacity: .6; cursor: default; }
+.ptsLib .ptsLibGo.get, .ptsLib .ptsLibGo.get:focus { background: linear-gradient(145deg, #26384c 0%, #1d2b3c 100%); color: #7ff8ef; }
+.ptsLib .ptsLibGo.get:hover, .ptsLib .ptsLibGo.get:active { background: linear-gradient(145deg, #2f4560 0%, #22344a 100%); color: #7ff8ef; }
+.ptsLib .ptsLibGo.get:focus-visible { box-shadow: 0 0 0 3px var(--l-surf), 0 0 0 5px #26384c; }
+.ptsLib .ptsLibDone { display: none; }
+.ptsLibCta small { color: var(--l-mut); text-align: center; }
+.ptsLibLock { background: var(--l-surf2); border: 1px solid var(--l-line); border-radius: 12px; padding: 12px; font-size: 13px; }
+.ptsLibName { display: flex; flex-direction: column; gap: 6px; }
+.ptsLibName label { font-size: 12px; color: var(--l-mut); font-weight: 600; }
+.ptsLib .ptsLibName input[type="text"] { width: 100%; height: 40px; min-height: 40px; margin: 0; border: 1px solid var(--l-line); border-radius: 10px; padding: 0 12px; font: inherit; font-size: 14px; background: var(--l-surf); color: var(--l-txt); box-shadow: none; }
+.ptsLib .ptsLibName input[type="text"]:focus { border-color: var(--l-acc); box-shadow: 0 0 0 3px var(--l-accs); outline: none; }
+/* palettes: dots of the colours of a template (the preview, the Design tab) */
+.ptsLibPal h4 { margin: 0 0 8px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--l-mut2); }
+.ptsLibDots { display: flex; flex-wrap: wrap; gap: 8px; }
+.ptsLibDots .ptsLibDot { width: 32px; height: 32px; margin: 0; padding: 3px; border: 2px solid transparent; border-radius: 50%; background: none; box-shadow: none; cursor: pointer; }
+.ptsLibDots .ptsLibDot:hover { border-color: var(--l-line, var(--line, #e1e6f0)); }
+.ptsLibDots .ptsLibDot.on { border-color: var(--l-acc, var(--acc, #4f46e5)); }
+.ptsLibDots .ptsLibDot:focus-visible { outline: 2px solid var(--l-acc, var(--acc, #4f46e5)); outline-offset: 2px; }
+.ptsLibDots .ptsLibDot span { display: block; width: 100%; height: 100%; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .14); }
+.ptsLibSim h4 { margin: 0 0 8px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--l-mut2); }
+.ptsLibSim .ptsLibSimRow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ptsLibSim button { border: 1px solid var(--l-line); border-radius: 9px; background: #f4f5f8; padding: 0; overflow: hidden; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; }
+.ptsLibSim img { max-width: 100%; max-height: 100%; }
+.ptsLibLive { position: absolute; right: 16px; bottom: 14px; background: rgba(15, 23, 42, .78); color: #e2e8f0; font-size: 12px; padding: 6px 10px; border-radius: 8px; pointer-events: none; }
+.ptsLibMsg { color: #b91c1c; font-size: 13px; }
+/* On the page an open preview takes the place of the list in the flow (the page is as tall as the table, not as the list
+   of templates under it); its bar and info stay in place (no sticky: the box and the plugin's admin shell clip their
+   content); Use is at the top of the info. */
+.ptsLibInline.ptsLibPvOn .ptsLibTop, .ptsLibInline.ptsLibPvOn .ptsLibBody { display: none; }
+.ptsLibInline.ptsLibPvOn .ptsLibBox { grid-template-rows: 1fr; }
+.ptsLibInline .ptsLibPv.open { position: relative; inset: auto; }
+.ptsLibInline .ptsLibView { overflow: visible; }
+.ptsLibInline .ptsLibInfo { align-self: start; }
+.ptsLibInline .ptsLibCta { margin-top: 4px; }
+@media (max-width: 760px) {
+  .ptsLibOverlay { padding: 0; }
+  .ptsLibBox { border-radius: 0; }
+  .ptsLibTop { gap: 8px; padding: 10px 12px; }
+  .ptsLibTop h2 { font-size: 16px; flex: 1 1 calc(100% - 56px); order: 1; }
+  .ptsLibTop .ptsLibCount, .ptsLibSort { display: none; }
+  .ptsLibX { order: 2; }
+  .ptsLibSearch { order: 3; flex: 1 1 calc(100% - 96px); min-width: 0; }
+  .ptsLibFbtn { order: 4; display: inline-block; height: 40px; }
+  .ptsLibTop > .ptsLibSeg { order: 5; }
+  .ptsLibBody { grid-template-columns: 1fr; }
+  .ptsLibSide { position: fixed; left: 0; right: 0; bottom: 0; max-height: 72vh; z-index: 30; background: var(--l-surf); border-radius: 18px 18px 0 0; box-shadow: none; transform: translateY(105%); visibility: hidden; transition: transform .2s, visibility 0s .2s; border-right: 0; padding-bottom: 12px; }
+  .ptsLibSide.open { transform: none; visibility: visible; box-shadow: 0 -20px 50px rgba(2, 6, 23, .35); transition: transform .2s; }
+  .ptsLib .ptsLibDone, .ptsLib .ptsLibDone:hover, .ptsLib .ptsLibDone:focus { position: sticky; bottom: 0; display: block; width: 100%; margin-top: 14px; height: 44px; line-height: 44px; box-shadow: 0 0 0 12px var(--l-surf), 0 -16px 18px 10px var(--l-surf); }
+  .ptsLibMain { padding: 12px; }
+  .ptsLibGrid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .ptsLibSub { display: none; }
+  .ptsLibPills .ptsLibPro, .ptsLibPills .ptsLibNew, .ptsLibPills .ptsLibCur { font-size: 9.5px; padding: 2px 6px; }
+  .ptsLibPv { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  .ptsLibInfo { border-left: 0; border-top: 1px solid var(--l-line); max-height: 46vh; padding: 14px; }
+  .ptsLibSim, .ptsLibLive { display: none; }
+  .ptsLibView { padding: 12px; }
+}
+

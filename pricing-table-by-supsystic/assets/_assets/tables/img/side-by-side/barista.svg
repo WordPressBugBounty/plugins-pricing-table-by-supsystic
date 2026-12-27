@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="A large barista coffee machine with a steam wand">
+  <ellipse cx="160" cy="226" rx="120" ry="9" fill="rgba(20,20,30,0.14)"/>
+  <rect x="54" y="56" width="212" height="170" rx="18" fill="#c0c6d0"/>
+  <rect x="160" y="56" width="106" height="170" rx="18" fill="#000" opacity="0.08"/>
+  <rect x="54" y="36" width="212" height="26" rx="10" fill="#9aa2af"/>
+  <rect x="78" y="40" width="40" height="16" rx="4" fill="#ffffff" opacity="0.7"/><rect x="128" y="40" width="40" height="16" rx="4" fill="#ffffff" opacity="0.7"/>
+  <circle cx="110" cy="96" r="16" fill="#1f2937"/><circle cx="110" cy="96" r="7" fill="#60a5fa"/>
+  <rect x="150" y="86" width="70" height="22" rx="6" fill="#1f2937"/><rect x="158" y="92" width="34" height="10" rx="3" fill="#34d399"/>
+  <rect x="92" y="124" width="86" height="16" rx="5" fill="#1f2937"/><rect x="128" y="140" width="14" height="10" fill="#1f2937"/>
+  <path d="M228 120 l10 0 l0 60 l-4 0 z" fill="#6b7280"/>
+  <rect x="112" y="168" width="46" height="36" rx="6" fill="#ffffff"/><rect x="158" y="176" width="10" height="18" rx="5" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <rect x="64" y="208" width="192" height="12" rx="4" fill="#6b7280"/>
+</svg>

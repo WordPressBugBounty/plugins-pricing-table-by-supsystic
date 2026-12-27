@@ -28,35 +28,127 @@
   Design.prototype.t = function (k, f) {
     return (this.T.design && this.T.design[k]) || f;
   };
-  Design.prototype.render = function () {
+  /** A text of the library (T.design.lib) */
+  Design.prototype.lt = function (k, f) {
+    return (this.T.design && this.T.design.lib && this.T.design.lib[k]) || f;
+  };
+  /** The palettes (with their variables) of the template of the table (a library template with two or more) or null */
+  Design.prototype._pals = function (cur) {
+    if (!cur || !cur.uid || cur.mine || !cur.pal || cur.pal.length < 2 || !root.PtsLibrary) return null;
+    var D = this.o.data || {};
+    if (!cur.palv && D.tplPal && D.tplPal.uid === cur.uid) cur.palv = D.tplPal.pal;
+    return cur.palv && cur.palv.length > 1 ? cur.palv : null;
+  };
+  /** The palette the table has now: its param tpl_palette, else the template's own colours */
+  Design.prototype._palNow = function (cur) {
+    var v = this.canvas.params.tpl_palette && this.canvas.params.tpl_palette.val;
+    return v && cur.pal.some(function (p) { return p.id === v; }) ? v : cur.pal[0].id;
+  };
+  /** Colours of the template for the table (Free): one step of the history; the own colours drop the block */
+  Design.prototype.palette = function (id) {
+    var cur = this.current(),
+      cv = this.canvas;
+    if (this.busy || !this._pals(cur) || this._palNow(cur) === id) return;
+    var block = root.PtsLibrary.paletteCss(this._pals(cur), id);
+    cv.change({ params: { tpl_palette: block ? id : null }, css: cv.cssWithTagged('pts palette', block) }, this.lt('colours', 'Colours'));
+    // a change does not draw the Design tab again (undo / redo do): the picked dot shows at once
+    this.render();
+  };
+  /** The library item (or my template) the table is made from: the one whose row is canvas.originalId */
+  Design.prototype.current = function () {
     var cur = this.canvas.originalId,
-      self = this,
-      pro = !!(this.o.data && this.o.data.isPro),
-      list = (this.o.data && this.o.data.templates) || [];
+      D = this.o.data || {};
+    if (!cur) return null;
+    var it = (D.library || []).filter(function (x) {
+      return x.id === cur && !x.mine;
+    })[0];
+    if (it) return it;
+    var m = (D.templates || []).filter(function (x) {
+      return x.id === cur && x.mine;
+    })[0];
+    return m ? { id: m.id, name: m.label, mine: true, img: '' } : null;
+  };
+  /** The library (PtsLibrary), made once: all templates, my templates (PRO) too; Apply = change(item) */
+  Design.prototype.lib = function () {
+    var self = this,
+      D = this.o.data || {};
+    if (!this._lib && root.PtsLibrary) {
+      var mine = (D.templates || [])
+        .filter(function (x) {
+          return x.mine;
+        })
+        .map(function (x) {
+          return { uid: '', id: x.id, name: x.label, mine: true, cat: '', styles: [], feats: [], plans: 0, img: '' };
+        });
+      this._lib = root.PtsLibrary.create({
+        items: (D.library || []).concat(mine),
+        i18n: (this.T && this.T.design && this.T.design.lib) || {},
+        isPro: !!D.isPro,
+        ajaxUrl: D.ajaxUrl,
+        nonce: D.nonce,
+        proUrl: D.proUrl || '',
+        mode: 'change',
+        current: this.canvas.originalId,
+        onUse: function (item, name, opts) {
+          return self.change(item, opts);
+        },
+      });
+    }
+    return this._lib;
+  };
+  Design.prototype.render = function () {
+    var self = this,
+      D = this.o.data || {},
+      pro = !!D.isPro,
+      cur = this.current(),
+      lib = D.library || [];
+    // a few of the same kind, for a quick look (they open in the library)
+    var sim = cur
+      ? lib
+          .filter(function (x) {
+            return x !== cur && !x.mine && x.img && (x.cat === cur.cat || (x.styles || []).some(function (s) { return (cur.styles || []).indexOf(s) >= 0; }));
+          })
+          .slice(0, 6)
+      : lib.filter(function (x) { return x.img; }).slice(0, 6);
+    var mine = (D.templates || []).filter(function (x) {
+      return x.mine;
+    });
     this.el.innerHTML =
       '<div class="dsec"><h4>' + esc(this.t('template', 'Template')) + '</h4>' +
       (this.busyId
-        ? '<p class="hint busy" role="status"><i class="fa fa-circle-o-notch fa-spin"></i> ' + esc(this.t('applying', 'Putting your table into %s…').replace('%s', this.busyLabel || '')) + '</p>'
+        ? '<p class="hint busy" role="status"><i class="fa fa-solid fa-circle-notch fa-spin"></i> ' + esc(this.t('applying', 'Putting your table into %s…').replace('%s', this.busyLabel || '')) + '</p>'
         : '<p class="hint" style="margin-top:-4px">' + esc(this.t('keeps', 'Changing the template keeps your texts, prices and buttons.')) + '</p>') +
-      '<div class="tpls">' +
-      list
-        .map(function (t) {
-          return (
-            '<button type="button" class="tpl' + (t.id === cur ? ' cur' : '') + (t.locked ? ' locked' : '') + (t.id === self.busyId ? ' busy' : '') + '" data-tpl="' + t.id + '" title="' + esc(t.label) + '"' + (self.busy ? ' disabled' : '') + '>' +
-            (t.id === self.busyId ? '<i class="tpl-spin fa fa-circle-o-notch fa-spin"></i>' : '') +
-            (t.img ? '<img src="' + esc(t.img) + '" alt="" loading="lazy">' : t.mine ? '<i class="tpl-mine fa fa-paint-brush"></i>' : '') +
-            '<span>' + esc(t.label) + (t.pro && !pro ? ' <span class="tag-pro">PRO</span>' : '') + (t.mine ? ' <span class="tag-mine">' + esc(self.t('mine', 'Mine')) + '</span>' : '') + '</span>' +
-            (t.mine && pro ? '<span class="tpl-del" role="button" data-deltpl="' + t.id + '" title="' + esc(self.t('myTplDel', 'Delete this template')) + '"><i class="fa fa-times"></i></span>' : '') +
-            '</button>'
-          );
-        })
-        .join('') +
-      '</div></div>' +
+      (cur
+        ? '<div class="tplcur">' + (cur.img ? '<img src="' + esc(cur.img) + '" alt="" loading="lazy">' : '<i class="tpl-mine fa fa-solid fa-paintbrush"></i>') + '<span><b>' + esc(cur.name) + '</b><small>' + esc(this.t('current', 'Current')) + '</small></span></div>'
+        : '') +
+      (this._pals(cur)
+        ? '<div class="tplpalbox"><h5 class="tplsimh">' + esc(this.lt('colours', 'Colours')) + '</h5><div class="ptsLibDots tplpal">' + root.PtsLibrary.dotsHtml(this._pals(cur), this._palNow(cur), this.lt.bind(this)) + '</div></div>'
+        : '') +
+      '<button type="button" class="btn pri tpllib" id="ptsLibOpen"' + (this.busy ? ' disabled' : '') + '><i class="fa fa-solid fa-table-cells-large"></i> ' + esc(this.t('allTpl', 'All templates')) + ' <small>' + esc(String(lib.length)) + '</small></button>' +
+      (sim.length
+        ? '<h5 class="tplsimh">' + esc(this.t(cur ? 'similar' : 'popular', cur ? 'Similar' : 'Popular')) + '</h5><div class="tpls">' +
+          sim
+            .map(function (t) {
+              return '<button type="button" class="tpl' + (t.locked ? ' locked' : '') + '" data-tplk="' + esc(t.uid) + '" title="' + esc(t.name) + '"' + (self.busy ? ' disabled' : '') + '><img src="' + esc(t.img) + '" alt="" loading="lazy"><span>' + esc(t.name) + (t.locked ? ' <span class="tag-pro">PRO</span>' : '') + '</span></button>';
+            })
+            .join('') +
+          '</div>'
+        : '') +
+      '</div>' +
       // B6 (PRO): the table as a template of the user
       '<div class="dsec"><h4>' + esc(this.t('myTpl', 'My templates')) + (pro ? '' : ' <span class="tag-pro">PRO</span>') + '</h4>' +
       '<p class="hint">' + esc(pro ? this.t('myTplNotePro', 'Your own design for other tables: they keep their texts and prices when they take it.') : this.t('myTplNote', 'Your own design for other tables: they keep their texts and prices when they take it. PRO.')) + '</p>' +
+      (mine.length
+        ? '<div class="tpls">' +
+          mine
+            .map(function (t) {
+              return '<button type="button" class="tpl' + (t.id === self.canvas.originalId ? ' cur' : '') + '" data-tpl="' + t.id + '" title="' + esc(t.label) + '"' + (self.busy ? ' disabled' : '') + '><i class="tpl-mine fa fa-solid fa-paintbrush"></i><span>' + esc(t.label) + ' <span class="tag-mine">' + esc(self.t('mine', 'Mine')) + '</span></span>' + (pro ? '<span class="tpl-del" role="button" data-deltpl="' + t.id + '" title="' + esc(self.t('myTplDel', 'Delete this template')) + '"><i class="fa fa-solid fa-xmark"></i></span>' : '') + '</button>';
+            })
+            .join('') +
+          '</div>'
+        : '') +
       '<div class="mytpl"><input type="text" id="ptsMyTplName" maxlength="120" placeholder="' + esc(this.t('myTplName', 'Name of the template')) + '"' + (pro ? '' : ' disabled') + '>' +
-      '<button type="button" class="btn sm" id="ptsMyTplSave"' + (pro && !this.busy ? '' : ' disabled') + '><i class="fa fa-floppy-o"></i> ' + esc(this.t('myTplSave', 'Save this table as a template')) + '</button></div></div>';
+      '<button type="button" class="btn sm" id="ptsMyTplSave"' + (pro && !this.busy ? '' : ' disabled') + '><i class="fa fa-solid fa-floppy-disk"></i> ' + esc(this.t('myTplSave', 'Save this table as a template')) + '</button></div></div>';
   };
   // ---------------------------------------------------------------- change of template
   // 1. The template is drawn with as many plans and rows as the table, with its own content: the canvas then shows
@@ -172,8 +264,12 @@
   /** Every part (header, price, button area, per place) and row cell of a model, by its place */
   Design.prototype.slots = function (model) {
     var cv = this.canvas,
-      out = [];
-    model.columns().forEach(function (col, i) {
+      out = [],
+      plan = 0;
+    // the place of a column: 0 = the description column, 1, 2… = the plans in order, so a table and a template meet
+    // plan to plan whether or not each of them has a description column
+    model.columns().forEach(function (col) {
+      var i = col.props.kind === 'desc' ? 0 : ++plan;
       ['header', 'desc', 'footer'].forEach(function (kind) {
         col
           .findAll(function (x) {
@@ -195,6 +291,12 @@
     var oldPlans = oldModel.plans(),
       plans = nm.plans();
     if (!plans.length) return false;
+    // the table's description column (the names of its rows) stays when the template has none: it comes along
+    var oldDesc = oldModel.descColumn ? oldModel.descColumn() : null;
+    if (oldDesc && nm.descColumn && !nm.descColumn()) {
+      plans[0].parent.insert(oldDesc.clone(), plans[0].index());
+      plans = nm.plans();
+    }
     while (plans.length < oldPlans.length) {
       var last = plans[plans.length - 1];
       last.parent.insert(last.clone(), last.index() + 1);
@@ -262,16 +364,34 @@
    * design's fonts, colours, weights, line heights and alignment gone. was: sizes the canvas showed before, by path */
   Design.prototype.typo = function (obj, d, was) {
     var keepColor = d && d.comp ? this.inkOf(d.comp) : null;
-    parasOf(obj).forEach(function (p, k) {
+    var mine = parasOf(obj);
+    // the template's paragraphs the texts go into, in order. Its extras (class ptsExtra: a "Save 58%" pill over the
+    // name) give way first when the text has fewer paragraphs, so the name still gets the name's look
+    var at = [];
+    if (d && d.paras.length) {
+      var skip = {},
+        drop = d.paras.length - mine.length;
+      d.paraCls.forEach(function (c, i) {
+        if (drop > 0 && /(^|\s)ptsExtra(\s|$)/.test(c || '')) {
+          skip[i] = 1;
+          drop--;
+        }
+      });
+      d.paras.forEach(function (x, i) {
+        if (!skip[i]) at.push(i);
+      });
+    }
+    mine.forEach(function (p, k) {
       var holders = textHolders(p);
-      var D = d && d.paras.length ? d.paras[Math.min(k, d.paras.length - 1)] : 0;
+      var di = at.length ? at[Math.min(k, at.length - 1)] : -1;
+      var D = di >= 0 ? d.paras[di] : 0;
       var old = holders.map(function (t) {
         return (was && was[pathIn(obj, t)]) || 0;
       });
       var om = Math.max.apply(null, [0].concat(old));
       // the template's css may style its paragraphs by class (Alcor: p.ptsPriceTitle / p.ptsPriceSubTitle)
-      if (p !== obj && d && d.paraCls.length) {
-        var pc = d.paraCls[Math.min(k, d.paraCls.length - 1)];
+      if (p !== obj && d && d.paraCls.length && di >= 0) {
+        var pc = d.paraCls[di];
         if (pc === undefined) {
           /* the template's text has no paragraphs */
         } else if (pc === null) p.remove('class');
@@ -328,8 +448,9 @@
   // what an icon means, for its colour: a check, a cross, or something else
   function iconSense(name) {
     name = String(name || '');
-    if (/^fa-(check|ok|thumbs-o-up|thumbs-up)/.test(name)) return 'yes';
-    if (/^fa-(times|close|remove|ban|minus|thumbs-o-down|thumbs-down)/.test(name)) return 'no';
+    // Font Awesome 4.7 and 6 names (data-icon holds the name only)
+    if (/^fa-(check|ok|thumbs-o-up|thumbs-up|circle-check|square-check)/.test(name)) return 'yes';
+    if (/^fa-(times|close|remove|ban|minus|thumbs-o-down|thumbs-down|xmark|circle-xmark|square-xmark|rectangle-xmark|circle-minus)/.test(name)) return 'no';
     return 'other';
   }
   /** The template's icons by meaning (the first of each), for icons with no icon of the template in their place */
@@ -431,9 +552,8 @@
     var self = this,
       olds = {};
     this._icons = this.iconsByMeaning(donors);
-    var descCols = nm.columns().map(function (c) {
-      return c.props.kind === 'desc';
-    });
+    // slots(): place 0 is the description column
+    var descCols = { 0: true };
     this.slots(oldModel).forEach(function (s) {
       olds[s.key] = s.comp;
     });
@@ -632,23 +752,34 @@
       go();
     });
   }
-  Design.prototype.change = function (tplId) {
+  /**
+   * item: a template of the library ({ uid, id, name … }) or the id of my template (a row). Returns a promise: resolved
+   * when the table is in the new template (or nothing was to do), rejected when it could not be used.
+   */
+  Design.prototype.change = function (item, opts) {
     var self = this,
       cv = this.canvas,
       D = this.o.data,
       t = this.t.bind(this);
-    var info = (D.templates || []).filter(function (x) {
-      return x.id === tplId;
-    })[0];
-    if (!info || this.busy) return;
+    // colours picked in the library's preview (a palette of the template): its css block goes in with the template
+    var palId = opts && opts.palette ? String(opts.palette) : '',
+      palBlock = palId && item && item.palv && root.PtsLibrary ? root.PtsLibrary.paletteCss(item.palv, palId) : null;
+    var uid = item && typeof item === 'object' && item.uid ? String(item.uid) : '';
+    var info = uid
+      ? { id: item.id || 0, label: item.name, locked: !!item.locked }
+      : (D.templates || []).filter(function (x) {
+          return x.id === (typeof item === 'object' && item ? item.id : item);
+        })[0];
+    if (!info || this.busy) return Promise.resolve(true);
     if (info.locked) {
-      if (info.link) root.open(info.link, '_blank', 'noopener');
+      if (D.proUrl) root.open(D.proUrl, '_blank', 'noopener');
       else this.o.toast(t('proOnly', 'This template is in PRO.'));
-      return;
+      return Promise.resolve(true);
     }
-    if (tplId === cv.originalId) return;
+    var tplId = info.id;
+    if (tplId && tplId === cv.originalId) return Promise.resolve(false);
     this.busy = true;
-    this.busyId = tplId;
+    this.busyId = tplId || uid;
     this.busyLabel = info.label;
     this.render();
     var stage = cv.o.stage,
@@ -664,15 +795,23 @@
     fd.append('reqType', 'ajax');
     fd.append('pl', 'pts');
     fd.append('pts_nonce', D.nonce);
-    fd.append('tpl_id', String(tplId));
+    if (uid) fd.append('tpl_uid', uid);
+    else fd.append('tpl_id', String(tplId));
     fd.append('view_id', String(D.table.view_id || ''));
-    fetch(D.ajaxUrl, { method: 'POST', body: fd, credentials: 'same-origin' })
+    return fetch(D.ajaxUrl, { method: 'POST', body: fd, credentials: 'same-origin' })
       .then(function (r) {
         return r.json();
       })
       .then(function (res) {
         if (!res || res.error || !res.data || !res.data.table) throw new Error((res && res.errors && res.errors.join(' ')) || 'template');
         var tpl = res.data.table;
+        // the row of the template (made from its file on first use): the table points to it once saved
+        tplId = +tpl.id || tplId;
+        if (uid) {
+          (D.library || []).forEach(function (x) {
+            if (x.uid === uid) x.id = tplId;
+          });
+        }
         var params = JSON.parse(JSON.stringify(tpl.params || {}));
         // the switch of the table stays: its options (as with the old change of template), whether it is on, its type,
         // place and heading; its colours are the template's when the template has them. The markup of the switch is
@@ -694,7 +833,11 @@
             params[k] = JSON.parse(JSON.stringify(cv.params[k]));
           });
         }
+        // a table with a description column keeps it shown (shape() brings it into a template without one)
+        if (cv.model.descColumn && cv.model.descColumn() && cv.params.enb_desc_col) params.enb_desc_col = JSON.parse(JSON.stringify(cv.params.enb_desc_col));
         delete params.old_html;
+        delete params.tpl_palette;
+        if (palBlock) params.tpl_palette = { val: palId };
         // the modern layout of the table stays (how its plans line up on phones is not a look of a template): its
         // settings and its css block
         var modernBlock = null;
@@ -731,6 +874,7 @@
                   })
                 : cv.css + modernBlock;
             }
+            if (palBlock) cv.css += '/*start for pts palette*/\n' + palBlock + '\n/*end for pts palette*/';
             cv.originalId = tplId;
           },
           // after the template is drawn: measure it, put the content in, draw, fit (current(): this step is still the
@@ -754,19 +898,22 @@
               });
           },
         );
-        if (!ok) {
-          done();
-          self.o.toast(t('failed', 'The template could not be used.'));
-          return;
-        }
+        if (!ok) throw new Error('template');
         return Promise.resolve(cv.pending).then(function () {
           return cv.drawn();
         });
       })
-      .then(done, function () {
-        done();
-        self.o.toast(t('failed', 'The template could not be used.'));
-      });
+      .then(
+        function () {
+          done();
+          if (self._lib) self._lib.setCurrent(cv.originalId);
+        },
+        function () {
+          done();
+          self.o.toast(t('failed', 'The template could not be used.'));
+          throw new Error(t('failed', 'The template could not be used.'));
+        },
+      );
   };
   Design.prototype._bind = function () {
     var self = this;
@@ -777,8 +924,13 @@
         return self.deleteMine(+del.getAttribute('data-deltpl'));
       }
       if (e.target.closest('#ptsMyTplSave')) return self.saveMine();
+      var pal = e.target.closest('[data-pal]');
+      if (pal) return self.palette(pal.getAttribute('data-pal'));
+      if (e.target.closest('#ptsLibOpen')) return self.lib() && self.lib().open();
+      var k = e.target.closest('[data-tplk]');
+      if (k) return self.lib() && self.lib().open(k.getAttribute('data-tplk'));
       var b = e.target.closest('[data-tpl]');
-      if (b) self.change(+b.getAttribute('data-tpl'));
+      if (b) self.change(+b.getAttribute('data-tpl')).catch(function () {});
     });
   };
 
@@ -797,6 +949,13 @@
     return fetch(D.ajaxUrl, { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) {
       return r.json();
     });
+  };
+  /** The library is made again on its next opening (my templates changed) */
+  Design.prototype._dropLib = function () {
+    if (this._lib) {
+      this._lib.destroy();
+      this._lib = null;
+    }
   };
   Design.prototype._toast = function (msg, bad) {
     if (this.o.toast) this.o.toast(msg, bad ? 'bad' : '');
@@ -820,6 +979,7 @@
       .then(function (res) {
         if (!res || res.error || !res.data || !res.data.template) return self._toast((res && res.errors && res.errors[0]) || self.t('error', 'Something went wrong. Please try again.'), true);
         (D.templates = D.templates || []).push(res.data.template);
+        self._dropLib();
         self.render();
         self._toast(self.t('myTplSaved', 'Saved as a template'));
       }, function (err) {
@@ -838,6 +998,7 @@
       D.templates = D.templates.filter(function (x) {
         return x.id !== id;
       });
+      self._dropLib();
       self.render();
     });
   };

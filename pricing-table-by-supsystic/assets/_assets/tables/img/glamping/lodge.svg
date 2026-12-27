@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A wooden safari lodge">
+  <rect width="320" height="200" fill="#f4e6cf"/>
+  <circle cx="250" cy="52" r="22" fill="#f59e0b"/>
+  <path d="M0 156 L320 156 L320 200 L0 200 Z" fill="#c8a46b"/>
+  <path d="M80 110 L160 70 L240 110 Z" fill="#f1e6d2"/><path d="M90 110 L230 110 L224 156 L96 156 Z" fill="#e8d8bc"/>
+  <path d="M140 156 L160 116 L180 156 Z" fill="#7a4f2b"/><path d="M84 156 v-46 M236 156 v-46" stroke="#7a4f2b" stroke-width="5"/>
+  <path d="M30 156 q4 -40 -8 -60 q22 20 8 60z M290 156 q6 -30 -4 -46 q18 16 4 46z" fill="#6b8f4e"/>
+</svg>

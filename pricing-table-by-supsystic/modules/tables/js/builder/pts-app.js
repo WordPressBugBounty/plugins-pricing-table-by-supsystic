@@ -880,6 +880,10 @@
         mb.head = head;
         return mb;
       }
+      // the switch picked on the canvas: its own settings (the Switch tab of the table settings), not an empty panel
+      if (sel.type === 'switch' && insp.toggleBody) {
+        return { head: head, tabs: [['toggle', insp.t('toggle', 'Switch')]], body: insp.toggleBody() };
+      }
       var body = '';
       if (sel.type === 'obj' && { txt: 1, btn: 1, pay: 1, texticon: 1, list: 1, price: 1 }[sel.comp.props.kind]) {
         body = '<p class="note">' + esc(T.editHint || 'Double-click the text on the canvas to edit it. The toolbar above it has font, size, bold, colour, link, tooltip and align.') + '</p><button class="btn sm" data-ib="edit"><i class="fa fa-i-cursor"></i> ' + esc(T.editText || 'Edit text') + '</button>';
@@ -1006,6 +1010,10 @@
     if (c === 'table') canvas.select(null);
     else if (c === 'col') canvas.select({ type: 'col', comp: comp.closest(function (p) { return p.type === 'column'; }) });
     else if (c === 'part') canvas.select({ type: 'part', comp: comp.closest(function (p) { return p.type === 'cell' || (p.type === 'part' && p.props.part !== 'rows'); }) });
+  });
+  // the handle of the chip: the selected object is dragged to any place of the table
+  $('#ptsSelChip').addEventListener('pointerdown', function (e) {
+    if (e.target.closest('[data-sel=drag]')) canvas.startObjectDrag(e, (T.tree && T.tree.moveObject) || 'Move object');
   });
   $('#ptsSelChip').addEventListener('click', function (e) {
     if (e.target.closest('[data-sel=parent]')) canvas.selectParent();

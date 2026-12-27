@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="A bag of coffee">
+  <ellipse cx="160.0" cy="228.0" rx="84.0" ry="10.0" fill="rgba(60,40,20,0.14)"/>
+  <path d="M91.0 54.0 L229.0 54.0 L235.0 212.0 Q235.0 222.0 225.0 222.0 L95.0 222.0 Q85.0 222.0 85.0 212.0 Z" fill="#c9a27a"/>
+  <path d="M160.0 54.0 L229.0 54.0 L235.0 212.0 Q235.0 222.0 225.0 222.0 L160.0 222.0 Z" fill="#000" opacity="0.06"/>
+  <rect x="89.0" y="32.0" width="142.0" height="24.0" rx="4.0" fill="#a98159"/>
+  <rect x="89.0" y="41.2" width="142.0" height="2.2" fill="#8f6a46" opacity="0.6"/>
+  <rect x="113.5" y="92.0" width="93.0" height="79.8" rx="6.0" fill="#f7f1e8"/>
+  <rect x="113.5" y="92.0" width="93.0" height="19.2" rx="6.0" fill="#24324a"/>
+  <rect x="113.5" y="103.2" width="93.0" height="8.0" fill="#24324a"/>
+  <ellipse cx="160.0" cy="138.3" rx="13.0" ry="17.2" transform="rotate(-24 160.0 138.3)" fill="#5b3a22"/>
+  <path d="M155.4 124.6 C167.2 133.1 152.8 143.5 164.6 151.9" transform="rotate(-24 160.0 138.3)" fill="none" stroke="#f7f1e8" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="134.0" y="160.6" width="52.1" height="2.4" rx="1" fill="#24324a" opacity="0.55"/>
+</svg>

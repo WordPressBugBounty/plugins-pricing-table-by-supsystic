@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A small city car">
+  <rect width="320" height="200" fill="#eef2f6"/>
+  <rect y="160" width="320" height="40" fill="#c9d1da"/>
+  <path d="M0 178 h40 M70 178 h40 M140 178 h40 M210 178 h40 M280 178 h40" stroke="#ffffff" stroke-width="4"/>
+  <path d="M107 112 L125 78 L187 78 L213 112 Z" fill="#ef4444"/><path d="M117 110 L131 86 L156 86 L156 110 Z M164 110 L164 86 L183 86 L203 110 Z" fill="#cfe3f0"/>
+  <rect x="85" y="110" width="150" height="38" rx="12" fill="#ef4444"/>
+  <circle cx="118" cy="150" r="16" fill="#1f2937"/><circle cx="118" cy="150" r="6" fill="#d1d5db"/>
+  <circle cx="202" cy="150" r="16" fill="#1f2937"/><circle cx="202" cy="150" r="6" fill="#d1d5db"/>
+  <rect x="223" y="120" width="10" height="7" rx="2" fill="#fde68a"/><rect x="87" y="120" width="8" height="7" rx="2" fill="#fca5a5"/>
+</svg>

@@ -89,17 +89,31 @@
       '" data-lbl="' +
       esc(words) +
       '"' +
-      (o.key ? ' title="params[' + esc(o.key) + ']"' : '') +
       '><label>' +
       (o.html ? label : esc(label)) +
-      // the PRO mark only while PRO is not active
-      (o.pro && !this.o.data.isPro ? ' <span class="tag-pro">PRO</span>' : '') +
+      // the PRO mark only while PRO is not active: it says what it is and opens the PRO window of the feature
+      (o.pro && !this.o.data.isPro ? ' ' + this.proTag(upsellOf(o.key, o)) : '') +
       '</label><div class="ctl">' +
       ctl +
       '</div>' +
       (o.note ? '<p class="note">' + esc(o.note) + '</p>' : '') +
       '</div>'
     );
+  };
+  /** The PRO window of a field (modules/upsell: toggle, schedule, ajax, access, templates); '' = the PRO page */
+  function upsellOf(key, o) {
+    if (o && o.upsell) return o.upsell;
+    key = String(key || '');
+    if (/^switch_|^toggle/.test(key)) return 'toggle';
+    if (/schedule/.test(key)) return 'schedule';
+    if (/^ajax/.test(key)) return 'ajax';
+    if (/^access|role/.test(key)) return 'access';
+    return '';
+  }
+  /** The PRO mark of a locked field: a hint on hover; a click opens the PRO window of the feature, else the PRO page */
+  Inspector.prototype.proTag = function (feature) {
+    var url = String(this.o.data.proUrl || 'https://supsystic.com/plugins/pricing-table/').replace('utm_medium=templates', 'utm_medium=builder_' + (feature || 'pro'));
+    return '<a class="tag-pro" href="' + esc(url) + '" target="_blank" rel="noopener"' + (feature ? ' data-pts-upsell="' + esc(feature) + '"' : '') + ' title="' + esc(this.t('proTagTip', 'Available in PRO. Click to see what PRO gives.')) + '">PRO</a>';
   };
   Inspector.prototype.S = function (title, body, tab) {
     return '<div class="sec" data-tab="' + esc(tab) + '"><h5>' + esc(title) + '</h5>' + body + '</div>';
@@ -393,7 +407,10 @@
       this.S(
         t('look', 'Look'),
         this.P('font_family', t('font', 'Font'), 'select', { opts: [['', t('default', 'Default')]].concat((this.o.data.fonts || []).map(function (f) { return [f, f]; })), def: '', words: 'font_family google' }) +
-          this.P('bg_color', t('background', 'Background'), 'color', { words: 'bg_color' }) +
+          // the table's own background (its frame: .ptsContainer) and the plans' background; both work in every template
+          // (the kit's frame css reads them), user 12-27
+          this.P('container_bg', t('tableBg', 'Table background'), 'color', { words: 'container_bg wrapper container table background colour color' }) +
+          this.P('bg_color', t('planBg', 'Plan background'), 'color', { words: 'bg_color background colour color' }) +
           this.P('text_color_header', t('headerText', 'Header text'), 'color', { words: 'colour color' }) +
           this.P('text_color_desc', t('priceText', 'Price text'), 'color', { words: 'colour color desc' }) +
           this.P('text_color', t('rowsText', 'Rows text'), 'color', { words: 'colour color' }),
@@ -2123,7 +2140,8 @@
       size = Math.max(10, Math.min(48, parseInt(v.size, 10) || 18));
     // the colour on every star too: templates colour the icons of their rows
     var icons = '';
-    for (var i = 0; i < of; i++) icons += '<i class="fa ' + (i < full ? 'fa-star' : i === full && half ? 'fa-star-half-o' : 'fa-star-o') + '" style="color: ' + color + ';"></i>';
+    // Font Awesome 6 (stars made before keep fa-star-half-o / fa-star-o: the v4 names of the css draw them)
+    for (var i = 0; i < of; i++) icons += '<i class="fa ' + (i < full ? 'fa-solid fa-star' : i === full && half ? 'fa-solid fa-star-half-stroke' : 'fa-regular fa-star') + '" style="color: ' + color + ';"></i>';
     return (
       '<p class="ptsStars" data-rating="' + r + '" data-of="' + of + '" style="margin: 0; line-height: 1; letter-spacing: 2px; color: ' + color + '; font-size: ' + size + 'px;">' +
       icons +
@@ -3907,11 +3925,20 @@
       return c.tag === 'a' && c.hasClass('ptsLink');
     });
   };
+  // the name class of an icon: Font Awesome 4.7 ("fa fa-check", tables made before) or 6 ("fa fa-solid fa-check"); the
+  // style, size and motion classes are not names
+  var FA_NOT_NAME = /^fa-(lg|xs|sm|xl|2xs|2xl|[1-9]0?x|fw|spin|spin-pulse|spin-reverse|pulse|beat|beat-fade|bounce|fade|flip|shake|border|inverse|stack.*|rotate-.*|flip-.*|swap-opacity|li|ul|solid|regular|brands|classic|sharp|light|thin|duotone)$/;
+  var FA_STYLES = ['fa-solid', 'fa-regular', 'fa-brands', 'fas', 'far', 'fab'];
   Inspector.prototype.iconName = function (shell) {
     var names = (shell ? shell.classes() : []).filter(function (c) {
-      return /^fa-/.test(c) && !/^fa-(lg|[2-5]x|fw|spin|pulse|border|inverse|stack.*|rotate-.*|flip-.*|li|ul)$/.test(c);
+      return /^fa-/.test(c) && !FA_NOT_NAME.test(c);
     });
     return names[0] || '';
+  };
+  /** "solid" | "regular" | "brands" of an icon of Font Awesome 6; '' for an icon of Font Awesome 4.7 */
+  Inspector.prototype.iconStyle = function (shell) {
+    var c = shell ? shell.classes() : [];
+    return c.indexOf('fa-brands') >= 0 || c.indexOf('fab') >= 0 ? 'brands' : c.indexOf('fa-regular') >= 0 || c.indexOf('far') >= 0 ? 'regular' : c.indexOf('fa-solid') >= 0 || c.indexOf('fas') >= 0 ? 'solid' : '';
   };
   /** Link of an icon as the old editor made it: the icon goes into a.ptsLink, and out again without an address */
   Inspector.prototype.setIconLink = function (obj, attr, val, label, mk) {
@@ -3953,30 +3980,46 @@
       cv = this.canvas;
     var shell = this.iconShell(obj),
       cur = this.iconName(shell),
+      curStyle = this.iconStyle(shell) || 'solid',
       link = this.iconLink(obj);
+    // Font Awesome 6.5.2: [style, name, other names]; the other names (the 4.7 ones among them) find an icon too
     var icons = root.PtsFaIcons || [];
     var grid = function (q) {
       q = (q || '').trim().toLowerCase();
-      var list = icons.filter(function (n) {
+      var list = icons.filter(function (o) {
+        var w = o[1] + ' ' + o[2] + ' ' + o[0];
         return !q || q.split(/\s+/).every(function (k) {
-          return n.indexOf(k) >= 0;
+          return w.indexOf(k) >= 0;
         });
       });
       return (
         list
           .slice(0, 120)
-          .map(function (n) {
-            return '<button type="button" class="ic-it' + (n === cur ? ' on' : '') + '" data-icon="' + esc(n) + '" title="' + esc(n.substr(3)) + '"><i class="fa ' + esc(n) + '"></i></button>';
+          .map(function (o) {
+            var on = cur === 'fa-' + o[1] && curStyle === o[0];
+            // "fa" too, as the icon gets it: the tile shows what the table will show
+            return '<button type="button" class="ic-it' + (on ? ' on' : '') + '" data-icon="fa-' + esc(o[0]) + ' fa-' + esc(o[1]) + '" title="' + esc(o[1].replace(/-/g, ' ')) + '"><i class="fa fa-' + esc(o[0]) + ' fa-' + esc(o[1]) + '"></i></button>';
           })
           .join('') + (list.length > 120 ? '<span class="note">' + esc(t('moreIcons', 'Type to find more icons')) + '</span>' : list.length ? '' : '<span class="note">' + esc(t('noIcons', 'No icon found')) + '</span>')
       );
     };
-    var pick = function (name) {
+    // "fa-solid fa-mug-hot": the icon keeps "fa" (the css of the templates styles ".ptsIcon .fa"), gets the style and
+    // the name; data-icon = the name (as before)
+    var pick = function (value) {
+      var parts = String(value).split(' '),
+        style = parts[0],
+        name = parts[1];
+      if (!name) return;
       cv.objectChange(obj, t('icon', 'Icon'), function (o) {
         var sh = self.iconShell(o),
           prev = self.iconName(sh);
         if (!sh) return;
         if (prev) sh.removeClass(prev);
+        FA_STYLES.forEach(function (c) {
+          if (sh.hasClass(c)) sh.removeClass(c);
+        });
+        if (!sh.hasClass('fa')) sh.addClass('fa');
+        sh.addClass(style);
         sh.addClass(name);
         o.set('data-icon', name);
       });
@@ -4110,7 +4153,36 @@
   // With a height or a shape the area of the object (.ptsElArea) is the frame (aspect-ratio, overflow hidden) and the
   // picture or the video fills it (object-fit / object-position; zoom = scale around the same point). An iframe is
   // always a frame (its height cannot follow its width otherwise): its shape is the chosen one, else its width / height.
-  var MD_KEYS = ['w', 'wu', 'h', 'r', 'tw', 'twu', 'th', 'tr', 'pw', 'pwu', 'ph', 'pr', 'fit', 'px', 'py', 'z', 'ah', 'av', 'ta'];
+  var MD_KEYS = ['w', 'wu', 'h', 'r', 'tw', 'twu', 'th', 'tr', 'pw', 'pwu', 'ph', 'pr', 'fit', 'px', 'py', 'z', 'ah', 'av', 'ta', 'fd', 'fh', 'ft'];
+  // Filters of a picture: fd = at rest, fh = on hover, "<effect>:<amount>" (fh=none: the picture as it is on hover).
+  // ft = the time of the change between them, ms (0–3000, default 500). Off by default: no key, no rule.
+  var MD_FLT = {
+    grayscale: { min: 0, max: 100, def: 100, unit: '%', f: 'grayscale', u: '%' },
+    sepia: { min: 0, max: 100, def: 100, unit: '%', f: 'sepia', u: '%' },
+    blur: { min: 0, max: 20, def: 3, unit: 'px', f: 'blur', u: 'px' },
+    brightness: { min: 0, max: 200, def: 130, unit: '%', f: 'brightness', u: '%' },
+    contrast: { min: 0, max: 200, def: 150, unit: '%', f: 'contrast', u: '%' },
+    saturate: { min: 0, max: 300, def: 200, unit: '%', f: 'saturate', u: '%' },
+    hue: { min: 0, max: 360, def: 90, unit: '°', f: 'hue-rotate', u: 'deg' },
+    invert: { min: 0, max: 100, def: 100, unit: '%', f: 'invert', u: '%' },
+    opacity: { min: 0, max: 100, def: 60, unit: '%', f: 'opacity', u: '%' },
+  };
+  var MD_FLT_ORDER = ['grayscale', 'sepia', 'blur', 'brightness', 'contrast', 'saturate', 'hue', 'invert', 'opacity'];
+  /** "grayscale:80" → { e: 'grayscale', a: 80 }; "none" → { e: 'none' }; else null */
+  function fltParse(v) {
+    if (v === 'none') return { e: 'none', a: 0 };
+    var m = /^([a-z]+):(\d{1,3})$/.exec(String(v || ''));
+    if (!m || !MD_FLT[m[1]]) return null;
+    var d = MD_FLT[m[1]];
+    return { e: m[1], a: Math.max(d.min, Math.min(d.max, +m[2])) };
+  }
+  /** The css filter of a value ('' when none) */
+  function fltCss(v) {
+    var p = fltParse(v);
+    if (!p || p.e === 'none') return p ? 'none' : '';
+    var d = MD_FLT[p.e];
+    return d.f + '(' + p.a + d.u + ')';
+  }
   var MD_FITS = ['cover', 'contain', 'fill', 'none', 'scale-down'];
   var MD_RATIOS = ['orig', '1:1', '4:3', '3:2', '16:9', '3:4', '2:3', '9:16'];
   function mdParse(s) {
@@ -4144,6 +4216,14 @@
           if (['top', 'middle', 'bottom'].indexOf(v) < 0) return;
         } else if (k === 'ta') {
           if (['left', 'center', 'right'].indexOf(v) < 0) return;
+        } else if (k === 'fd' || k === 'fh') {
+          var fp = fltParse(v);
+          if (!fp || (k === 'fd' && fp.e === 'none')) return;
+          v = fp.e === 'none' ? 'none' : fp.e + ':' + fp.a;
+        } else if (k === 'ft') {
+          var ms = parseInt(v, 10);
+          if (isNaN(ms)) return;
+          v = String(Math.max(0, Math.min(3000, ms)));
         }
         o[k] = v;
       });
@@ -4267,7 +4347,14 @@
           ah = parseInt(m.el.get('height'), 10);
         if (aw > 0 && ah > 0) info.ratio = aw + ':' + ah;
       }
-      base = base.concat(mdRules(o, mdEff(o, ''), info));
+      // size and crop: only when the object has them (a filter alone keeps the picture as the template draws it)
+      if (MD_KEYS.some(function (k) { return k !== 'fd' && k !== 'fh' && k !== 'ft' && o[k] !== undefined; })) base = base.concat(mdRules(o, mdEff(o, ''), info));
+      if ((o.fd || o.fh) && info.kind === 'img') {
+        var I = (area ? info.sel + ' .ptsElArea' : info.sel) + ' img';
+        var tt = (o.ft !== undefined ? +o.ft : 500) / 1000 + 's';
+        base.push(I + ' { ' + (o.fd ? 'filter: ' + fltCss(o.fd) + ' !important; ' : '') + 'transition: filter ' + tt + ' ease, transform ' + tt + ' ease, opacity ' + tt + ' ease !important; }');
+        if (o.fh) base.push(info.sel + ':hover img, ' + info.sel + ':focus-within img { filter: ' + fltCss(o.fh) + ' !important; }');
+      }
       if (['tw', 'twu', 'th', 'tr'].some(function (k) { return o[k] !== undefined; })) tab = tab.concat(mdRules(o, mdEff(o, 't'), info));
       if (['pw', 'pwu', 'ph', 'pr'].some(function (k) { return o[k] !== undefined; })) ph = ph.concat(mdRules(o, mdEff(o, 'p'), info));
       // the place in the cell, top to bottom (the cell lays its objects out in a column then)
@@ -4462,15 +4549,98 @@
       al('ah', [['left', '<i class="fa fa-align-left"></i>', t('alignLeft', 'Left')], ['center', '<i class="fa fa-align-center"></i>', t('alignCenter', 'Center')], ['right', '<i class="fa fa-align-right"></i>', t('alignRight', 'Right')]], t('mdAlignH', 'Across'), 'align horizontal left center right') +
         al('av', [['top', '<i class="fa fa-long-arrow-up"></i>', t('mdTop', 'Top')], ['middle', '<i class="fa fa-arrows-v"></i>', t('mdMiddle', 'Middle')], ['bottom', '<i class="fa fa-long-arrow-down"></i>', t('mdBottom', 'Bottom')]], t('mdAlignV', 'Up and down'), 'align vertical top middle bottom') +
         al('ta', [['left', '<i class="fa fa-align-left"></i>', t('alignLeft', 'Left')], ['center', '<i class="fa fa-align-center"></i>', t('alignCenter', 'Center')], ['right', '<i class="fa fa-align-right"></i>', t('alignRight', 'Right')]], t('mdTextAlign', 'Text align'), 'text-align') +
-        (obj.get('data-md')
+        (MD_KEYS.some(function (k) { return k !== 'fd' && k !== 'fh' && k !== 'ft' && o[k] !== undefined; })
           ? this.F('', this.btn('<i class="fa fa-undo"></i> ' + esc(t('mdReset', 'Reset size and crop')), function () {
-              self.setMedia(obj, {}, t('mdReset', 'Reset size and crop'));
+              // the filters stay
+              var keep = {};
+              if (o.fd) keep.fd = o.fd;
+              if (o.fh) keep.fh = o.fh;
+              if (o.ft) keep.ft = o.ft;
+              self.setMedia(obj, keep, t('mdReset', 'Reset size and crop'));
               self.render();
             }), { full: true, words: 'reset size crop' })
           : ''),
       'style',
     );
-    return sizeSec + cropSec + alignSec;
+    return sizeSec + cropSec + (kind === 'img' ? this.filterSec(obj, m, o, put) : '') + alignSec;
+  };
+  /**
+   * Filter section of a picture: at rest (Default) and on hover. Small squares show every effect on this same picture;
+   * a click picks it and shows its strength. Off by default (no rule at all).
+   */
+  Inspector.prototype.filterSec = function (obj, m, o, put) {
+    var self = this,
+      t = this.t.bind(this);
+    var st = this._fltState === 'h' ? 'h' : 'd',
+      key = 'f' + st,
+      p = fltParse(o[key]),
+      label = t('mdFilter', 'Filter');
+    var src = m && m.el ? m.el.get('src') || '' : '';
+    var dot = function (k) {
+      return o[k] ? ' <i class="fa fa-circle mdfdot"></i>' : '';
+    };
+    var seg = this.cSeg(st, [['d', esc(t('default', 'Default')) + dot('fd')], ['h', esc(t('fltHover', 'On hover')) + dot('fh')]], function (b) {
+      self._fltState = b.getAttribute('data-v');
+      self.render();
+    });
+    var tiles = [['', t('off', 'Off')]];
+    if (st === 'h') tiles.push(['none', t('mdOriginal', 'Original')]);
+    MD_FLT_ORDER.forEach(function (e) {
+      tiles.push([e, t('flt_' + e, e)]);
+    });
+    var sel = p ? p.e : '';
+    var grid =
+      '<div class="mdflts">' +
+      tiles
+        .map(function (x) {
+          var e = x[0],
+            css;
+          if (e === '') css = st === 'h' ? fltCss(o.fd) || 'none' : 'none';
+          else if (e === 'none') css = 'none';
+          else css = fltCss(e + ':' + (p && p.e === e ? p.a : MD_FLT[e].def));
+          var pic = src ? '<img src="' + esc(src) + '" alt="" loading="lazy" draggable="false" style="filter: ' + esc(css) + '">' : '<span class="ph" style="filter: ' + esc(css) + '"></span>';
+          return (
+            '<button type="button" class="mdflt' + (sel === e ? ' on' : '') + '" title="' + esc(x[1]) + '" aria-pressed="' + (sel === e ? 'true' : 'false') + '" data-hc="' + self.h(function () {
+              var ch = {};
+              ch[key] = e === '' ? '' : e === 'none' ? 'none' : e + ':' + (p && p.e === e ? p.a : MD_FLT[e].def);
+              put(ch, label);
+            }) + '">' + pic + '<em>' + esc(x[1]) + '</em></button>'
+          );
+        })
+        .join('') +
+      '</div>';
+    var amount = '';
+    if (p && MD_FLT[p.e]) {
+      var d = MD_FLT[p.e];
+      amount = this.F(t('flt_' + p.e, p.e), this.cNum(String(p.a), d.unit, function (x) {
+        var n = parseInt(x.value, 10);
+        if (isNaN(n)) return;
+        var ch = {};
+        ch[key] = p.e + ':' + Math.max(d.min, Math.min(d.max, n));
+        put(ch, label, 'mdf' + st, true);
+      }, d.min, d.max), { words: 'filter strength amount intensity' });
+    }
+    // the time of the change at rest ↔ on hover (both ways), while a hover filter is set
+    var speed = '';
+    if (st === 'h' && o.fh) {
+      speed = this.F(t('fltSpeed', 'Transition'), this.cNum(String(o.ft !== undefined ? o.ft : 500), 'ms', function (x) {
+        var n = parseInt(x.value, 10);
+        if (isNaN(n)) return;
+        put({ ft: Math.max(0, Math.min(3000, n)) }, label, 'mdft', true);
+      }, 0, 3000), { words: 'filter transition speed duration time smooth animation', note: t('fltSpeedNote', 'How long the picture takes to change, to the hover look and back. 0: at once.') });
+    }
+    return this.S(
+      label,
+      this.F(t('fltState', 'State'), seg, { full: true, words: 'filter hover default state' }) +
+        this.F('', grid, {
+          full: true,
+          words: 'filter effect grayscale black white sepia blur brightness contrast saturate saturation hue invert opacity transparent',
+          note: st === 'h' ? t('fltNoteH', 'When the pointer is over the picture, on the site and on the canvas. Off: as at rest. Original: the picture without a filter.') : t('fltNoteD', 'Off by default. Pick an effect: the squares show it on this picture.'),
+        }) +
+        amount +
+        speed,
+      'style',
+    );
   };
   Inspector.prototype.imgArea = function (obj) {
     return (

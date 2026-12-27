@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A large SUV">
+  <rect width="320" height="200" fill="#eef2f6"/>
+  <rect y="160" width="320" height="40" fill="#c9d1da"/>
+  <path d="M0 178 h40 M70 178 h40 M140 178 h40 M210 178 h40 M280 178 h40" stroke="#ffffff" stroke-width="4"/>
+  <path d="M66 112 L84 64 L228 64 L254 112 Z" fill="#334155"/><path d="M76 110 L90 72 L156 72 L156 110 Z M164 110 L164 72 L224 72 L244 110 Z" fill="#cfe3f0"/>
+  <rect x="50" y="110" width="220" height="38" rx="12" fill="#334155"/>
+  <circle cx="98" cy="150" r="16" fill="#1f2937"/><circle cx="98" cy="150" r="6" fill="#d1d5db"/>
+  <circle cx="222" cy="150" r="16" fill="#1f2937"/><circle cx="222" cy="150" r="6" fill="#d1d5db"/>
+  <rect x="258" y="120" width="10" height="7" rx="2" fill="#fde68a"/><rect x="52" y="120" width="8" height="7" rx="2" fill="#fca5a5"/>
+</svg>

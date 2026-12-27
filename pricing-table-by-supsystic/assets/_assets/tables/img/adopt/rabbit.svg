@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A rabbit">
+  <ellipse cx="160" cy="186" rx="60" ry="8" fill="rgba(0,0,0,0.1)"/>
+  <ellipse cx="160" cy="150" rx="48" ry="36" fill="#e7e2dc"/>
+  <circle cx="204" cy="158" r="12" fill="#ffffff"/>
+  <circle cx="160" cy="100" r="34" fill="#e7e2dc"/>
+  <ellipse cx="144" cy="46" rx="11" ry="32" fill="#e7e2dc"/><ellipse cx="176" cy="46" rx="11" ry="32" fill="#e7e2dc"/><ellipse cx="144" cy="48" rx="5" ry="24" fill="#f5c0cf"/><ellipse cx="176" cy="48" rx="5" ry="24" fill="#f5c0cf"/>
+  <circle cx="148" cy="98" r="5" fill="#1f1a17"/><circle cx="149.5" cy="96.5" r="1.6" fill="#ffffff"/>
+  <circle cx="172" cy="98" r="5" fill="#1f1a17"/><circle cx="173.5" cy="96.5" r="1.6" fill="#ffffff"/>
+  <path d="M156 112 h8 l-4 5 z" fill="#d97a96"/>
+</svg>

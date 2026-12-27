@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="A gift box">
+  <ellipse cx="160" cy="228" rx="65.076" ry="8" fill="rgba(40,30,20,0.14)"/>
+  <rect x="103.9" y="149.4" width="112.2" height="72.6" rx="4.0" fill="#d8b48a"/>
+  <rect x="160.0" y="149.4" width="56.1" height="72.6" rx="4.0" fill="#000" opacity="0.06"/>
+  <path d="M98.6 149.4 L221.4 149.4 L217.4 130.9 L107.9 130.9 Z" fill="#e8c9a2"/>
+  <rect x="154.1" y="130.9" width="11.9" height="91.1" fill="#e11d48"/>
+  <path d="M160 130.9 c-19.8 -22.4 -37.0 -4.0 -17.2 0 Z M160 130.9 c19.8 -22.4 37.0 -4.0 17.2 0 Z" fill="#e11d48"/>
+  <rect x="117.4" y="179.9" width="24.7" height="21.8" rx="2.0" fill="#fff" opacity="0.6"/>
+</svg>

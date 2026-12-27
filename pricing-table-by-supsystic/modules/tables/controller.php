@@ -217,7 +217,9 @@ class tablesControllerPts extends controllerPts
   public function builderTpl()
   {
     $res = new responsePts();
-    $tplId = (int) reqPts::getVar('tpl_id', 'post');
+    // a template of the library (unique_id): its row is made or brought up to date from its file when it may be used
+    $uid = isset($_POST['tpl_uid']) && is_string($_POST['tpl_uid']) && preg_match('/^[A-Za-z0-9]{8}$/', $_POST['tpl_uid']) ? $_POST['tpl_uid'] : '';
+    $tplId = $uid !== '' ? (class_exists('tplLibraryPts') ? tplLibraryPts::ensureRow($uid) : 0) : (int) reqPts::getVar('tpl_id', 'post');
     $tpl = $tplId ? $this->getModel()->supGetById($tplId) : null;
     $allowed = false;
     if ($tpl && (int) $tpl['original_id'] === 0) {
@@ -248,6 +250,68 @@ class tablesControllerPts extends controllerPts
     importClassPts('tplPts');
     $res->addData('renderEdit', $this->getView()->renderTable($tpl, true));
     $res->ajaxExec();
+  }
+  /**
+   * The live preview of the library: a template rendered as on a page (from its file, no row written), the tags of
+   * the plugin's CSS/JS it needs (a separate queue: nothing else of the admin) and the data its script starts it from
+   * (ptsBuilderPreview.initTable). Only a template the user may take (Free; PRO with PRO active).
+   */
+  public function tplPreview()
+  {
+    global $wp_styles, $wp_scripts;
+    $res = new responsePts();
+    $uid = isset($_POST['tpl_uid']) && is_string($_POST['tpl_uid']) && preg_match('/^[A-Za-z0-9]{8}$/', $_POST['tpl_uid']) ? $_POST['tpl_uid'] : '';
+    $table = $uid !== '' ? $this->getModel()->templatePreviewTable($uid) : null;
+    if (!$table) {
+      $res->pushError(__('This template is not available.', 'pricing-table-by-supsystic'));
+      return $res->ajaxExec();
+    }
+    $currentStyles = wp_styles();
+    $currentScripts = wp_scripts();
+    $wp_styles = new WP_Styles();
+    $wp_scripts = new WP_Scripts();
+    $wp_styles->registered = $currentStyles->registered;
+    $wp_scripts->registered = $currentScripts->registered;
+    $level = ob_get_level();
+    $html = '';
+    $assets = '';
+    $data = null;
+    try {
+      importClassPts('tplPts');
+      wp_enqueue_script('jquery');
+      // common.js / core.js first (the front end needs them), as the page of a table has them
+      framePts::_()->getModule('templates')->loadCoreJs();
+      $view = $this->getView();
+      $view->connectFrontendAssets($table);
+      $view->assign('renderedTable', $view->renderTable($table, false));
+      $html = (string) $view->getContent('tablesShowTable');
+      $rendered = $view->getRenderedTables();
+      $data = $rendered ? end($rendered) : null;
+      if (is_array($data)) {
+        unset($data['html'], $data['css']);
+      }
+      ob_start();
+      $wp_styles->do_items();
+      $wp_scripts->do_items();
+      $assets = (string) ob_get_clean();
+    } catch (\Throwable $e) {
+      while (ob_get_level() > $level) {
+        ob_end_clean();
+      }
+      $html = '';
+    }
+    $wp_styles = $currentStyles;
+    $wp_scripts = $currentScripts;
+    if ($html === '' || !is_array($data)) {
+      $res->pushError(__('This template is not available.', 'pricing-table-by-supsystic'));
+      return $res->ajaxExec();
+    }
+    $res->addData('html', $html);
+    $res->addData('assets', $assets);
+    $res->addData('table', $data);
+    // its palettes with their variables (the list of the library has only their dots)
+    $res->addData('pal', tplLibraryPts::palettes(tplLibraryPts::entry($uid)));
+    return $res->ajaxExec();
   }
   public function changeTpl()
   {
@@ -308,7 +372,8 @@ class tablesControllerPts extends controllerPts
     $res->addData('page', $page);
     $res->addData('total', $totalPages);
     $res->addData('rows', $data);
-    $res->addData('records', $model->getLastGetCount());
+    // all the tables (with a search: all those it finds), not the rows of this page: the pager says "1 - 10 of 23"
+    $res->addData('records', (int) $totalCount);
     $res = dispatcherPts::applyFilters($this->getCode() . '_getListForTblResults', $res);
     $res->ajaxExec();
   }
@@ -325,7 +390,7 @@ class tablesControllerPts extends controllerPts
   {
     return [
       PTS_USERLEVELS => [
-        PTS_ADMIN => ['getListForTbl', 'remove', 'removeGroup', 'clear', 'builderSave', 'builderCss', 'builderTpl', 'builderSaveTpl', 'builderDeleteTpl', 'exportForDb', 'updateLabel', 'changeTpl', 'saveAsCopy', 'getJSONExportTable', 'importJSONTable', 'createFromTpl'],
+        PTS_ADMIN => ['getListForTbl', 'remove', 'removeGroup', 'clear', 'builderSave', 'builderCss', 'builderTpl', 'tplPreview', 'builderSaveTpl', 'builderDeleteTpl', 'exportForDb', 'updateLabel', 'changeTpl', 'saveAsCopy', 'getJSONExportTable', 'importJSONTable', 'createFromTpl'],
       ],
     ];
   }

@@ -54,7 +54,7 @@
     var img = (this.o.data && this.o.data.exampleImg) || '';
     if (k === 'txt') return '<div class="ptsEl" data-el="table_cell_txt" data-type="txt"><p><span style="font-size: 12pt;">' + esc(this.t('yourText', 'Your Text')) + '</span></p></div>';
     if (k === 'img' || k === 'video') return '<div class="ptsEl ptsElImg ptsElWithArea" data-el="table_cell_img" data-type="img"><div class="ptsElArea"><img src="' + esc(img) + '" alt="" style="max-width: 100%; height: auto;"></div></div>';
-    if (k === 'icon') return '<div data-icon="fa-check" data-type="icon" data-el="table_cell_icon" class="ptsIcon ptsEl ptsElInput"><i class="fa fa-2x ptsInputShell fa-check"></i></div>';
+    if (k === 'icon') return '<div data-icon="fa-check" data-type="icon" data-el="table_cell_icon" class="ptsIcon ptsEl ptsElInput"><i class="fa fa-solid fa-2x ptsInputShell fa-check"></i></div>';
     if (k === 'btn') return '<div class="ptsActBtn ptsEl ptsElInput" data-el="btn"><a target="_blank" href="#" class="ptsEditArea ptsInputShell">' + esc(this.t('buttonText', 'Sign up')) + '</a></div>';
     // the price object: a text element the old front end shows as text (stage 6 item 4)
     if (k === 'price' && root.PtsInspector && root.PtsInspector.priceHtml)

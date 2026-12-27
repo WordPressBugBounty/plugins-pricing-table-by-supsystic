@@ -720,35 +720,224 @@
   color: var(--pts-ui-accent) !important;
 }
 
-/* ---------- Old jQuery UI dialogs: rounded frame, white title, button bar; the action button dark, Cancel plain ---------- */
+/* The name of a table wraps instead of ending in "…" (phones), the row actions take less room on narrow lists */
+.supsystic-plugin #ptsPagesTbl td[aria-describedby="ptsPagesTbl_label"] {
+  white-space: normal !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+@media (max-width: 600px) {
+  .supsystic-plugin #ptsPagesTbl .pts-row-actions {
+    gap: 3px;
+  }
+  .supsystic-plugin #ptsPagesTbl .pts-row-actions .button {
+    width: 28px;
+    height: 28px !important;
+    min-height: 28px !important;
+  }
+}
+
+/* The live picture of every table in "Show All Tables" (1.16.0): a stand-in until the table itself is drawn in a
+   small iframe (only a picture: no clicks, no focus) */
+.supsystic-plugin .ptsThumb {
+  position: relative;
+  display: block;
+  width: 176px;
+  height: 104px;
+  margin: 6px auto;
+  overflow: hidden;
+  border: 1px solid var(--pts-ui-line);
+  border-radius: 10px;
+  background: var(--pts-ui-surface);
+}
+.supsystic-plugin .ptsThumbPh {
+  position: absolute;
+  inset: 14px 18px;
+  display: flex;
+  gap: 8px;
+}
+.supsystic-plugin .ptsThumbPh i {
+  flex: 1;
+  border-radius: 6px;
+  background: linear-gradient(var(--pts-ui-line) 0 14px, transparent 14px 22px, var(--pts-ui-line-soft) 22px 30px, transparent 30px 38px, var(--pts-ui-line-soft) 38px 44px, transparent 44px 52px, var(--pts-ui-line-soft) 52px 58px, transparent 58px), #ffffff;
+  box-shadow: inset 0 0 0 1px var(--pts-ui-line-soft);
+}
+.supsystic-plugin .ptsThumbLive {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #ffffff;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.supsystic-plugin .ptsThumbLive.ptsReady {
+  opacity: 1;
+}
+.supsystic-plugin .ptsThumbLive iframe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1240px;
+  height: 2400px;
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* ---------- Old jQuery UI dialogs: a rounded card, the title with a round close button, a button bar; the action
+   button dark, Cancel plain. Some dialogs set their own inline styles when they open (js/core.js), so !important here ---------- */
 body.wp-admin .ui-dialog.ui-widget {
-  padding: 0;
+  box-sizing: border-box;
+  max-width: calc(100vw - 24px);
+  padding: 0 !important;
+  overflow: hidden;
   border: 1px solid var(--pts-ui-line) !important;
-  border-radius: 12px !important;
-  background: #fff;
-  box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.35) !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 28px 56px -20px rgba(15, 23, 42, 0.45) !important;
   font-family: inherit;
 }
 body.wp-admin .ui-dialog .ui-dialog-titlebar.ui-widget-header {
-  padding: 12px 16px !important;
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  height: auto !important;
+  min-height: 56px;
+  margin: 0 !important;
+  padding: 12px 12px 12px 20px !important;
   border: 0 !important;
   border-bottom: 1px solid var(--pts-ui-line) !important;
-  border-radius: 12px 12px 0 0 !important;
+  border-radius: 0 !important;
   background: #fff !important;
   color: var(--pts-ui-ink) !important;
-  font-size: 15px;
-  font-weight: 700;
+}
+/* The clearfix of jQuery UI would be two more flex items and push the title right */
+body.wp-admin .ui-dialog .ui-dialog-titlebar.ui-widget-header::before,
+body.wp-admin .ui-dialog .ui-dialog-titlebar.ui-widget-header::after {
+  content: none !important;
+  display: none !important;
+}
+body.wp-admin .ui-dialog .ui-dialog-titlebar .ui-dialog-title {
+  float: none;
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  color: var(--pts-ui-ink) !important;
+  font-family: inherit !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* The close button: one clean cross in a round button; the jQuery UI icon, the "Close" text and the old picture hidden */
+body.wp-admin .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close {
+  position: relative !important;
+  inset: auto !important;
+  display: inline-flex !important;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 32px !important;
+  height: 32px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--pts-ui-muted) !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  text-indent: 0 !important;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+body.wp-admin .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close > * {
+  display: none !important;
+}
+body.wp-admin .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close::before {
+  content: '' !important;
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 2l10 10M12 2L2 12' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 2l10 10M12 2L2 12' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+}
+body.wp-admin .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close::after {
+  content: none !important;
+}
+body.wp-admin .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close:hover {
+  background: var(--pts-ui-line-soft) !important;
+  color: var(--pts-ui-ink) !important;
+}
+body.wp-admin .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close:focus {
+  outline: none;
+}
+body.wp-admin .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close:focus-visible {
+  outline: 2px solid var(--pts-ui-accent);
+  outline-offset: 1px;
 }
 body.wp-admin .ui-dialog .ui-dialog-content {
-  padding: 16px !important;
+  box-sizing: border-box;
+  padding: 18px 20px 20px !important;
+  border: 0 !important;
+  background: #fff !important;
   color: var(--pts-ui-text);
   font-size: 14px;
+  line-height: 1.6;
+}
+body.wp-admin .ui-dialog .ui-dialog-content p:first-child {
+  margin-top: 0;
+}
+body.wp-admin .ui-dialog .ui-dialog-content p:last-child {
+  margin-bottom: 0;
+}
+body.wp-admin .ui-dialog .ui-dialog-content a:not(.button) {
+  color: var(--pts-ui-accent-dark);
+  font-weight: 600;
+}
+/* "Improve Free version": the Get PRO link inside the sentence is a small PRO pill in the brand style */
+body.wp-admin .ui-dialog #ptsOptInProWnd a.button {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 24px !important;
+  min-height: 0 !important;
+  margin: 0 2px !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--pts-ui-navy) !important;
+  box-shadow: none !important;
+  color: #7ff8ef !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 24px !important;
+  letter-spacing: 0.02em !important;
+  vertical-align: baseline !important;
+  text-decoration: none !important;
+}
+body.wp-admin .ui-dialog #ptsOptInProWnd a.button:hover,
+body.wp-admin .ui-dialog #ptsOptInProWnd a.button:focus {
+  background: var(--pts-ui-navy-hover) !important;
+  color: #fff !important;
 }
 body.wp-admin .ui-dialog .ui-dialog-buttonpane {
   margin: 0 !important;
-  padding: 10px 16px !important;
+  padding: 12px 20px !important;
   border-top: 1px solid var(--pts-ui-line) !important;
-  border-radius: 0 0 12px 12px;
+  border-radius: 0;
   background: var(--pts-ui-surface) !important;
 }
 body.wp-admin .ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset {
@@ -773,9 +962,20 @@ body.wp-admin .ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset .ui-button.p
   background: var(--pts-ui-navy-hover) !important;
   color: #fff !important;
 }
+/* Phones: the dialog takes the width of the screen less 12 px on each side (jQuery UI places it for its own width) */
+@media (max-width: 600px) {
+  body.wp-admin .ui-dialog.ui-widget {
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: none;
+  }
+}
 body.wp-admin .ui-widget-overlay {
-  background: rgba(15, 23, 42, 0.45) !important;
+  background: rgba(15, 23, 42, 0.5) !important;
   opacity: 1 !important;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
 }
 
 /* ---------- Template gallery (Add New Table): cards with the preview, the name under it ---------- */

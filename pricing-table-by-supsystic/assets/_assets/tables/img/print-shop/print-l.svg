@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="A framed print">
+  <ellipse cx="160" cy="230" rx="82.5" ry="8" fill="rgba(40,30,20,0.14)"/>
+  <rect x="85.0" y="36.0" width="150.0" height="190.0" rx="2" fill="#2b2b2b"/>
+  <rect x="97.0" y="48.0" width="126.0" height="166.0" fill="#fbf4e6"/>
+  <circle cx="180.2" cy="104.4" r="20.2" fill="#f97316"/>
+  <path d="M97.0 177.5 Q134.8 127.7 172.6 164.2 T223.0 147.6 L223.0 214.0 L97.0 214.0 Z" fill="#14b8a6"/>
+  <path d="M97.0 194.1 Q147.4 164.2 223.0 190.8 L223.0 214.0 L97.0 214.0 Z" fill="#0f766e"/>
+</svg>

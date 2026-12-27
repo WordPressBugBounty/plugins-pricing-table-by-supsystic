@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A lodge in the mountains">
+  <rect width="320" height="200" fill="#efe9e2"/>
+  <circle cx="250" cy="48" r="20" fill="#f4c9a0"/>
+  <path d="M0 150 L80 52 L140 120 L200 40 L320 150 Z" fill="#b7a89a"/>
+  <path d="M80 52 L96 72 L86 70 L80 78 L72 68 L66 70 Z M200 40 L220 66 L208 62 L200 72 L192 62 L182 64 Z" fill="#ffffff"/>
+  <path d="M0 160 Q90 136 170 154 T320 146 L320 200 L0 200 Z" fill="#c9b49a"/>
+  <rect x="128" y="138" width="70" height="40" fill="#7b5a44"/>
+  <path d="M118 142 L163 112 L208 142 Z" fill="#4c372a"/>
+  <rect x="155" y="152" width="16" height="26" fill="#f3c77a"/>
+  <path d="M0 178 L320 178 L320 200 L0 200 Z" fill="#a8916f"/>
+</svg>

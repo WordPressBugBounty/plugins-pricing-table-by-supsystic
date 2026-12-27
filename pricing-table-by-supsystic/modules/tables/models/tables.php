@@ -34,6 +34,10 @@ class tablesModelPts extends modelPts
   {
     $d['label'] = isset($d['label']) ? sanitize_text_field(trim($d['label'])) : '';
     $d['original_id'] = isset($d['original_id']) ? (int) $d['original_id'] : 0;
+    // a template of the library by its unique_id: its row (made from its file when it is used for the first time)
+    if (!empty($d['tpl_uid']) && is_string($d['tpl_uid']) && preg_match('/^[A-Za-z0-9]{8}$/', $d['tpl_uid']) && class_exists('tplLibraryPts')) {
+      $d['original_id'] = tplLibraryPts::ensureRow($d['tpl_uid']);
+    }
     if (!empty($d['label'])) {
       if (!empty($d['original_id'])) {
         $original = $this->supGetById($d['original_id']);
@@ -41,6 +45,10 @@ class tablesModelPts extends modelPts
         $original['label'] = $d['label'];
         $original['original_id'] = $d['original_id'];
         $original = $this->withModernLayout($original);
+        // a palette of the template picked in the library (its own colours: nothing to add)
+        if (!empty($d['tpl_uid']) && !empty($d['tpl_palette']) && is_string($d['tpl_palette'])) {
+          $original = $this->withPalette($original, $d['tpl_uid'], $d['tpl_palette']);
+        }
         return $this->insertFromOriginal($original);
       } else {
         $this->pushError(__('Please select Table template from list below', 'pricing-table-by-supsystic'));
@@ -88,6 +96,24 @@ class tablesModelPts extends modelPts
       '@container (max-width: 640px) { ' . implode(' ', $narrow) . ' }',
     ]);
     $t['css'] = (isset($t['css']) ? (string) $t['css'] : '') . "/*start for pts modern layout*/\n" . $block . "\n/*end for pts modern layout*/";
+    return $t;
+  }
+  /**
+   * A palette of the template (tplLibraryPts::palettes): param tpl_palette and the css block "pts palette" that gives
+   * the template's CSS variables other values, as the builder writes it (Design tab, Colours). Unknown id or the
+   * template's own colours: the table as it is.
+   */
+  public function withPalette($t, $uid, $id)
+  {
+    if (!is_array($t) || !class_exists('tplLibraryPts') || !preg_match('/^[a-z0-9-]{1,24}$/', (string) $id)) {
+      return $t;
+    }
+    $block = tplLibraryPts::paletteCss(tplLibraryPts::palettes(tplLibraryPts::entry($uid)), $id);
+    if ($block === null) {
+      return $t;
+    }
+    $t['params']['tpl_palette'] = ['val' => $id];
+    $t['css'] = (isset($t['css']) ? (string) $t['css'] : '') . "/*start for pts palette*/\n" . $block . "\n/*end for pts palette*/";
     return $t;
   }
   /**
@@ -384,10 +410,30 @@ class tablesModelPts extends modelPts
     $r['label'] = sanitize_text_field((string) $r['label']);
     return $r;
   }
+  /**
+   * A template of the library as supGetById gives a table, for the live preview of the library: from its file, with
+   * the html as installDataByUid writes it and the css as the database gives it back; no row is written. A template
+   * an older PRO keeps as a row only: that row. Null when the user may not take it.
+   */
+  public function templatePreviewTable($uid)
+  {
+    if (!class_exists('tplLibraryPts') || !tplLibraryPts::usable($uid)) {
+      return null;
+    }
+    $row = tplLibraryPts::data($uid);
+    if ($row === null) {
+      $id = tplLibraryPts::rowId($uid);
+      return $id ? $this->supGetById($id) : null;
+    }
+    $row['html'] = str_replace('\\', '', str_replace(["\\n", "\\r", "\\r\\n"], '', $row['html']));
+    $row['css'] = stripcslashes($row['css']);
+    $row['id'] = 0;
+    return $this->_afterGetFromTbl($row);
+  }
   public function getTplsList()
   {
     global $wpdb;
-    $data = $wpdb->get_results("SELECT id, label, original_id, img, is_pro, is_base FROM {$wpdb->prefix}pts_tables as sup_tables WHERE original_id = 0 ", ARRAY_A);
+    $data = $wpdb->get_results("SELECT id, unique_id, label, original_id, img, is_pro, is_base FROM {$wpdb->prefix}pts_tables as sup_tables WHERE original_id = 0 ", ARRAY_A);
     foreach ($data as $key => $row) {
       $data[$key] = $this->_afterGetFromTbl($row);
     }
@@ -395,10 +441,6 @@ class tablesModelPts extends modelPts
   }
   protected function _afterGetFromTbl($row)
   {
-    static $imgsPath = false;
-    if (!$imgsPath) {
-      $imgsPath = $this->getModule()->getAssetsUrl() . 'img/prev/';
-    }
     $row['params'] = isset($row['params']) && !empty($row['params']) ? utilsPts::unserialize(base64_decode($row['params']), true) : [];
     $row['params'] = $this->_afterDbReplace($this->_afterDbParams($row['params']));
     // The html is stored slashed, as the editor's save got it from WordPress ($_POST is slashed): the slashes go here,
@@ -411,10 +453,14 @@ class tablesModelPts extends modelPts
       $row['html'] = preg_replace('/\\\\+(?=[\'"]|&(?:apos|quot|#0*39|#0*34);)/', '', $row['html']);
     }
     $row = $this->_afterDbReplace($row);
-    $row['img_url'] = isset($row['img']) && !empty($row['img']) ? $imgsPath . $row['img'] : $imgsPath . strtolower(str_replace([' ', '.'], '-', $row['label'])) . '.jpg';
-    // a template of the user (builder, B6: is_base 0) has no picture
-    if (isset($row['is_base']) && (int) $row['is_base'] === 0 && empty($row['img'])) {
-      $row['img_url'] = '';
+    // the picture of a template: its webp of the library (the jpg pictures went with the library); none for the user's
+    // tables and templates
+    $row['img_url'] = '';
+    if (isset($row['original_id'], $row['unique_id']) && (int) $row['original_id'] === 0 && $row['unique_id'] !== '' && class_exists('tplLibraryPts')) {
+      $entry = tplLibraryPts::entry((string) $row['unique_id']);
+      if ($entry) {
+        $row['img_url'] = tplLibraryPts::previewUrl($entry);
+      }
     }
     $row['id'] = (int) $row['id'];
     $row['original_id'] = (int) $row['original_id'];
@@ -487,8 +533,25 @@ class tablesModelPts extends modelPts
         }
       }
       $data = str_replace($replaceFrom, $replaceTo, (string) $data);
+      // The countdown of a template of the library ([PTS_CD_END] in data-end, [PTS_CD_TEXT] in its text): a week
+      // from today, 23:59 of the site's time, as the builder writes it. The library shows a live countdown; a table
+      // made from the template is saved with that date, so its countdown ends then (the builder changes it).
+      if (strpos($data, '[PTS_CD_') !== false) {
+        $data = str_replace(['[PTS_CD_END]', '[PTS_CD_TEXT]'], self::tplCountdownEnd(), $data);
+      }
     }
     return $data;
+  }
+  /** [data-end, the date as text] of a template's countdown: a week from today at 23:59, the site's time zone */
+  public static function tplCountdownEnd()
+  {
+    static $v = null;
+    if ($v === null) {
+      $d = new DateTime('now', wp_timezone());
+      $d->modify('+7 days')->setTime(23, 59, 0);
+      $v = [$d->format('Y-m-d\TH:i:sP'), wp_date('j M Y, H:i', $d->getTimestamp())];
+    }
+    return $v;
   }
   protected function _dataSave($data, $update = false)
   {

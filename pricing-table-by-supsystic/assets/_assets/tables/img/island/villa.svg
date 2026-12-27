@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A villa over the water">
+  <rect width="320" height="200" fill="#e6f7fb"/>
+  <rect y="118" width="320" height="82" fill="#2fb4d6"/>
+  <path d="M30 150 h50 M140 176 h70 M240 150 h50" stroke="#bdeaf5" stroke-width="3" stroke-linecap="round"/>
+  <path d="M100 84 L160 56 L220 84 Z" fill="#b9865a"/><rect x="112" y="84" width="96" height="36" fill="#f6efe3"/>
+  <rect x="148" y="94" width="24" height="26" fill="#3b8fb5"/><path d="M116 120 v24 M204 120 v24 M160 120 v24" stroke="#8a5a34" stroke-width="5"/>
+  <rect x="100" y="118" width="120" height="6" fill="#8a5a34"/>
+</svg>

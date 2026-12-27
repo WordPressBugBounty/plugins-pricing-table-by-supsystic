@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220" role="img" aria-label="A family portrait outdoors">
+  <rect width="320" height="220" fill="#e6ecd9"/>
+  <circle cx="250" cy="50" r="24" fill="#f6d79a"/>
+  <path d="M0 170 Q160 140 320 170 L320 220 L0 220 Z" fill="#9db58a"/>
+  <circle cx="108" cy="96" r="19.8" fill="#6b5d4f"/><path d="M64.0 184.0 Q64.0 124.6 108.0 124.6 Q152.0 124.6 152.0 184.0 Z" fill="#6b5d4f"/>
+  <circle cx="196" cy="92" r="20.7" fill="#5b4f44"/><path d="M150.0 184.0 Q150.0 121.9 196.0 121.9 Q242.0 121.9 242.0 184.0 Z" fill="#5b4f44"/>
+  <circle cx="152" cy="132" r="13.5" fill="#7c6b5a"/><path d="M122.0 192.0 Q122.0 151.5 152.0 151.5 Q182.0 151.5 182.0 192.0 Z" fill="#7c6b5a"/>
+</svg>

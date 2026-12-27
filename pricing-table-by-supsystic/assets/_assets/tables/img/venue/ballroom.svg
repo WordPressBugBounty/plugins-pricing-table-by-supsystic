@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A ballroom with a chandelier">
+  <rect width="320" height="200" fill="#2a2433"/>
+  <rect y="150" width="320" height="50" fill="#3d3446"/>
+  <path d="M40 150 L40 60 Q40 40 60 40 L80 40 Q100 40 100 60 L100 150 Z M220 150 L220 60 Q220 40 240 40 L260 40 Q280 40 280 60 L280 150 Z" fill="#4a4157"/>
+  <path d="M160 0 L160 40" stroke="#d4b26a" stroke-width="2"/><path d="M130 48 Q160 76 190 48" stroke="#d4b26a" stroke-width="3" fill="none"/>
+  <circle cx="130" cy="50" r="4" fill="#fde68a"/><circle cx="145" cy="60" r="4" fill="#fde68a"/><circle cx="160" cy="64" r="5" fill="#fde68a"/><circle cx="175" cy="60" r="4" fill="#fde68a"/><circle cx="190" cy="50" r="4" fill="#fde68a"/>
+  <ellipse cx="110" cy="160" rx="28" ry="8" fill="#f6efe3"/><ellipse cx="210" cy="160" rx="28" ry="8" fill="#f6efe3"/><rect x="104" y="140" width="12" height="18" fill="#d4b26a"/><rect x="204" y="140" width="12" height="18" fill="#d4b26a"/>
+</svg>

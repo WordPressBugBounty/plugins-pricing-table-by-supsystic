@@ -4,7 +4,7 @@ Tags: pricing table, comparison table, price table, pricing plans, pricing
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.3
-Stable tag: 1.15.0
+Stable tag: 1.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,12 +32,14 @@ Unlimited tables, plans and rows are free.
 * Rows stay aligned across all plans, whatever you put in them
 * A palette of objects to drop into any cell: text, image, video, icon, button, price, payment button and star rating, plus countdown, progress bar, circle and shop product (PRO)
 * Turn an object into another kind with one click: it keeps its place
+* Drag and drop any object by its handle to any cell, header, price or button area of any plan: a line shows where it lands
 * Undo and Redo, with the history of every change
 * Desktop, tablet and phone previews
 * A structure tree, arrows to move rows and objects, rows moved by dragging, new plans and rows as a copy or empty
 * Find any setting by its name
 * Edit the HTML and the CSS of a table in a code editor
 * Unsaved changes are kept when the tab closes and brought back next time
+* All your tables in one list, each with a live preview
 * Copy a table, rename it and copy its shortcode in one click
 * A light and a dark look for the builder
 
@@ -61,7 +63,7 @@ Unlimited tables, plans and rows are free.
 = Features and rows =
 
 * Tooltips that explain a feature, opened on hover or on click, in several looks
-* Check and cross icons, icons from a built-in library and text with icons
+* Check and cross icons, the icons of Font Awesome 6 Free and text with icons
 * Merged cells and star ratings
 * A description column with the names of the rows, or plans on their own
 * Groups of rows that open and close (PRO)
@@ -72,9 +74,10 @@ Unlimited tables, plans and rows are free.
 * The look of the plans: gap, rounded corners, shadow and border
 * Typography of headers, prices, rows and buttons, with their own sizes on phones
 * Buttons in the style of the template or in your own: text and button colours, and on hover
-* Colours of headers, prices, rows and the background, fonts and custom CSS for every table
+* Colours of the table background, the plans, headers, prices and rows, fonts and custom CSS for every table
 * Spacing of every object (inside and outside), with its own values for tablets and phones
 * Images and videos (YouTube, Vimeo, a video file or any embed): size, shape (1:1, 4:3, 16:9 and more), a crop that never changes the file and their place in the cell
+* Picture filters at rest and on hover: grayscale, sepia, blur, brightness, contrast, saturation, hue, invert and opacity, with live previews, a strength slider and a smooth change from one to the other
 * Table width in % or px, its alignment and the width of the plans
 * Headers, prices or buttons hidden in every plan with one switch
 * Sticky plan headers and plans that come in as the table scrolls into view (PRO)
@@ -104,7 +107,14 @@ Unlimited tables, plans and rows are free.
 
 = Templates to start from =
 
-Start from one of 50+ ready-made templates – flat, gradient, colourful or minimal – and make it yours. Change the template of a table at any time: your texts stay, the new design takes over. 35+ of the templates are premium (PRO).
+Start from one of 500+ ready-made templates in 30+ categories – SaaS, hosting, shops, restaurants, fitness, weddings, travel, telecom, insurance, pets, music and more – and make it yours. 30+ of them are free, 450+ are premium (PRO).
+
+* The template library opens right in the builder and on the Add New Table page
+* Find a template by a word in your own language, by category, by style (minimal, dark, pastel, glass, retro and more) or by feature (a Monthly / Yearly switch, comparison grids, pictures, menu lists, sale prices and more)
+* A live preview on a desktop, a tablet and a phone before you pick it
+* Every new template comes with 4 colour palettes and its own fonts: pick one before you start or change it later in Design, with Undo
+* "Use this template" starts a new table, "Apply to my table" gives your table the new design and keeps its texts
+* Similar templates and your own saved templates next to the one your table uses
 
 = Add tables anywhere =
 
@@ -130,7 +140,7 @@ You can also choose the language of the plugin in Settings › Language › Plug
 
 PRO adds the templates and the tools of a pricing page that sells, in the same builder:
 
-* 35+ premium pricing table templates, Vega with a USD / EUR / GBP currency switch among them
+* 450+ premium pricing table templates, with currency switches, switches with three options, usage sliders and live countdowns among them
 * Switches with three or more options, as buttons, radio buttons or a dropdown
 * The switch styled your way: background, border, rounding, size, font and spacing, above or below the plans, on the left, centre or right, and the "Save 20%" badge in your colours, beside or above the option name
 * Payment buttons (PayPal, Stripe (Link), Paddle, Gumroad, Mollie), with their own link for every option of the switch
@@ -232,18 +242,43 @@ Please report security issues through the [Patchstack Vulnerability Disclosure P
 == Screenshots ==
 
 1. Pricing tables that make the right plan easy to pick, on every screen.
-2. The builder at work: pick a template, type right on the table, switch Monthly / Yearly and check the phone view.
-3. 50+ ready-made templates for every offer: SaaS, hosting, agencies, restaurants and teams.
-4. A Monthly / Yearly switch above the plans.
-5. Layouts: plans, feature comparisons, team cards and plans with photos.
+2. The builder at work: find a template in the library and apply it, type right on the table, switch Monthly / Yearly and check the phone view.
+3. 500+ ready-made templates for every offer: SaaS, hosting, agencies, restaurants and teams.
+4. A Monthly / Yearly switch above the plans, and its settings in the builder.
+5. Layouts: comparison grids, plans in rows, menus and plans with pictures.
 6. On phones the plans line up one after another, with the same colours, badges and buttons.
 7. Edit right on the table: double-click any text, drag objects into any cell, search the settings, undo and redo.
-8. All your tables in one place: copy a shortcode, edit, clone or delete in one click.
+8. All your tables in one place, each with a live preview: copy a shortcode, edit or delete in one click.
 9. Translated into 9+ languages: the builder in German, Japanese, Spanish and French.
 
 == Changelog ==
 
 = 2026 =
+
+= 1.16.0 — December 27, 2026 =
+
+The template library: 500+ templates for every kind of business, with palettes, a live preview and search in your language.
+
+* New: the template library, right in the builder and on the Add New Table page: 500+ templates in 30+ categories, from SaaS, hosting and shops to restaurants, fitness, weddings, travel, telecom, insurance, pets, kids, music and holiday sales. 30+ of them are free.
+* New: find a template by a word in your own language, by category, by style (minimal, dark, bold, pastel, glass, retro, luxury and more) or by feature (a Monthly / Yearly switch, comparison grids, pictures, menu lists, sale prices, ribbons, plans in rows and more), and sort them as you like.
+* New: a live preview of a template on a desktop, a tablet and a phone before you pick it.
+* New: every new template comes with 4 colour palettes and its own fonts. Pick a palette before you start, or change it later in Design with one click and Undo.
+* New: "Use this template" starts a new table; "Apply to my table" gives your table the new design and keeps its texts, with Undo.
+* New: similar templates and your own saved templates next to the one your table uses.
+* New: the 45 templates of before in a new look. Tables you made with them look exactly as before on your site.
+* New: drag and drop in the builder: move any object (text, image, video, icon, button, price and the others) by the handle on its label to any cell, header, price or button area of any plan. A line shows where it lands, Esc cancels, the table scrolls at its edges, and the move is one Undo step.
+* New: picture filters at rest and on hover: grayscale, sepia, blur, brightness, contrast, saturation, hue, invert and opacity, with live previews on your own picture and a strength slider. The change from one to the other is smooth, as fast or slow as you set it (up to 3 seconds). Off by default.
+* New: Show All Tables shows a live preview of every table, loaded as you scroll, so you find the one you need at a glance.
+* New: Table background in Design, and the Look colours (plan background, header, price and rows text) now work in every table, older ones included.
+* New: the icons of Font Awesome 6 Free. The icons of older tables keep showing, under their old names too.
+* Improved: the PRO marks of the builder say what the feature does when you point at them, and a click opens the PRO window of that feature.
+* Improved: the older dialogs of the plugin get the new look, with a round close button that no longer shows the word "Close" over its icon.
+* Improved: a click on the switch on the table opens its settings: options, badge and look.
+* Improved: on phones the names in Show All Tables wrap onto a second line instead of being cut.
+* Fixed: the pager of Show All Tables counts all your tables (or all those the search finds), not only the ones on the page.
+* Fixed: changing the template of a table with a description column keeps every plan and the column itself.
+* New: all of it in French, German, Spanish, Portuguese, Italian, Dutch, Polish, Japanese and Russian.
+* New (PRO): 450+ premium templates, with currency switches, switches with three options, usage sliders and live countdowns among them.
 
 = 1.15.0 — December 25, 2026 =
 

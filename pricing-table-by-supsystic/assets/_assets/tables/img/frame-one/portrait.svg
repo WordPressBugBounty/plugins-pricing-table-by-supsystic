@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220" role="img" aria-label="A studio portrait with a soft light">
+  <rect width="320" height="220" fill="#d9d4cc"/>
+  <circle cx="160" cy="110" r="96" fill="#ebe6de"/>
+  <circle cx="160" cy="92" r="27.0" fill="#5b5148"/><path d="M100.0 212.0 Q100.0 131.0 160.0 131.0 Q220.0 131.0 220.0 212.0 Z" fill="#5b5148"/>
+  <path d="M262 20 l28 0 l-6 40 l-16 0 z" fill="#f6f1e8" opacity="0.9"/><path d="M276 60 v40" stroke="#8a8178" stroke-width="3"/>
+</svg>

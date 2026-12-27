@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A palm on a white beach">
+  <rect width="320" height="200" fill="#e6f7fb"/>
+  <circle cx="250" cy="50" r="22" fill="#fde68a"/>
+  <rect y="112" width="320" height="50" fill="#38bdf8"/>
+  <path d="M0 150 Q160 128 320 152 L320 200 L0 200 Z" fill="#fbe7b9"/>
+  <path d="M96 160 Q92 110 112 70" stroke="#8a5a34" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M112 70 q-40 -6 -56 16 q30 -10 56 -16 z M112 70 q36 -14 58 4 q-30 -4 -58 -4 z M112 70 q-20 -30 -46 -30 q24 10 46 30 z M112 70 q24 -30 52 -26 q-28 6 -52 26 z" fill="#2f8f5b"/>
+</svg>

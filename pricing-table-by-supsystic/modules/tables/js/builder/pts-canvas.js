@@ -1030,6 +1030,243 @@
     return this.moveObject(sel.comp, delta, labels.obj || 'Move object');
   };
 
+  // ---------------------------------------------------------------- drag an object anywhere in the table
+  /** A switch part (its boxes keep the data of every option) takes objects only from a switch part, a plain one only
+   * from a plain one */
+  Canvas.prototype._togPart = function (holder) {
+    return !!holder.closest(function (p) { return p.type === 'part' && p.props.toggle; });
+  };
+  /** The pieces that move (objects, or their boxes) of a cell, header, price or button area, in order; `skip` and what
+   * is inside it left out. An object inside an object goes with its parent. */
+  Canvas.prototype._unitsIn = function (holder, skip) {
+    var self = this,
+      units = [];
+    holder.findAll(function (c) { return c.type === 'element' && c.props && c.props.kind; }).forEach(function (o) {
+      if (o.parent && o.parent.closest(function (p) { return p.type === 'element'; })) return;
+      var sl = self.objectSlot(o);
+      if (!sl || sl.holder !== holder || units.indexOf(sl.unit) >= 0) return;
+      if (skip && sl.unit.closest(function (p) { return p === skip; })) return;
+      units.push(sl.unit);
+    });
+    return units;
+  };
+  /**
+   * Where a dragged object goes for a point of the canvas page (x, y in its own coordinates): the cell, header, price
+   * or button area under the point (any plan), and before / after the piece there (side by side pieces: by x, else
+   * by y), or the end. { holder, ref, after, line: {x, y, w, h} in stage coordinates } or null.
+   */
+  Canvas.prototype.objectDropAt = function (obj, x, y) {
+    var s = this.objectSlot(obj);
+    if (!s || !this.doc) return null;
+    var n = this.doc.elementFromPoint(x, y),
+      c = n ? this.compAt(n) : null;
+    if (!c) return null;
+    var holder = c.closest(function (p) { return p.type === 'cell' || (p.type === 'part' && p.props.part !== 'rows'); });
+    if (!holder || this._togPart(holder) !== this._togPart(s.holder)) return null;
+    var hEl = this.elOf.get(holder.cid);
+    if (!hEl) return null;
+    var self = this,
+      units = this._unitsIn(holder, s.unit),
+      rects = units.map(function (u) {
+        var el = self.elOf.get(u.cid);
+        return el ? el.getBoundingClientRect() : null;
+      });
+    // side by side: another piece of the cell (the dragged one too) on the same line, or an inline piece
+    var sEl = this.elOf.get(s.unit.cid),
+      all = rects.concat(s.holder === holder && sEl ? [sEl.getBoundingClientRect()] : []);
+    var side = function (i) {
+      var a = rects[i],
+        el = self.elOf.get(units[i].cid);
+      if (!a) return false;
+      if (el && /^inline/.test(self.win.getComputedStyle(el).display)) return true;
+      return all.some(function (b, j) {
+        if (j === i || !b) return false;
+        var oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        return oy > Math.min(a.height, b.height) / 2 && (b.right <= a.left + 1 || b.left >= a.right - 1);
+      });
+    };
+    var at = null;
+    for (var i = 0; i < units.length && !at; i++) {
+      var r = rects[i];
+      if (!r) continue;
+      var sb = side(i);
+      if (y < r.top && !sb) at = { i: i, after: false, v: false };
+      else if (y >= r.top && y <= r.bottom) {
+        if (sb && x > r.right) continue;
+        at = sb ? { i: i, after: x > r.left + r.width / 2, v: true } : { i: i, after: y > r.top + r.height / 2, v: false };
+      } else if (y < r.top && sb) at = { i: i, after: false, v: false };
+    }
+    var hr = this.rectOf(hEl),
+      line;
+    if (!at && units.length) {
+      for (var k = units.length - 1; k >= 0 && !at; k--) if (rects[k]) at = { i: k, after: true, v: false };
+    }
+    if (at) {
+      var ur = this.rectOf(this.elOf.get(units[at.i].cid));
+      if (at.v) line = { x: at.after ? ur.r + 1 : ur.x - 3, y: ur.y, w: 3, h: ur.h };
+      else line = { x: hr.x + 6, y: at.after ? ur.b + 1 : ur.y - 3, w: Math.max(hr.w - 12, 20), h: 3 };
+    } else line = { x: hr.x + 6, y: hr.y + hr.h / 2 - 1, w: Math.max(hr.w - 12, 20), h: 3 };
+    return { holder: holder, ref: at ? units[at.i] : null, after: at ? at.after : true, line: line };
+  };
+  /**
+   * Move an object to another place of the table: before / after `ref` (a piece from objectDropAt) or at the end of
+   * `holder`, any cell, header, price or button area of any plan. The piece that moves is the object, or its box
+   * (a switch box keeps the data of every option). One step of the history.
+   */
+  Canvas.prototype.moveObjectTo = function (obj, holder, ref, after, label) {
+    var self = this,
+      s = this.objectSlot(obj);
+    if (!s || !holder || this._togPart(holder) !== this._togPart(s.holder)) return false;
+    var unit = s.unit;
+    if (ref && (ref === unit || ref.closest(function (p) { return p === unit; }))) return false;
+    var place = function () {
+      s.box.detach(unit);
+      if (ref && ref.parent) {
+        ref.parent.insert(unit, ref.index() + (after ? 1 : 0));
+        return;
+      }
+      // the end: after the last piece, in its box; else into the place of an empty cell (next to its empty switch box)
+      var units = self._unitsIn(holder, unit),
+        last = units[units.length - 1];
+      if (last && last.parent) return void last.parent.insert(unit, last.index() + 1);
+      var empty = holder.findAll(function (c) { return c.type === 'tog'; }).filter(function (t) { return !t.find(function (c) { return c.type === 'element'; }); })[0];
+      if (empty && empty.parent) {
+        if (unit.type === 'tog') empty.parent.insert(unit, empty.index());
+        else empty.append(unit);
+        return;
+      }
+      holder.append(unit);
+    };
+    var ok;
+    if (holder === s.holder) {
+      ok = this.innerChange(holder, label, function () {
+        place();
+        return null;
+      });
+      if (ok) this.select({ type: 'obj', comp: obj });
+      return ok;
+    }
+    ok = this.structure(label, function () {
+      place();
+    });
+    if (ok)
+      this.drawn().then(function () {
+        if (self.attached(obj)) self.select({ type: 'obj', comp: obj });
+      });
+    return ok;
+  };
+  /**
+   * The drag handle of the selected object (its chip): drag it to any cell, header, price or button area of any plan;
+   * a line shows where it goes, the part under the pointer is outlined, the canvas scrolls near its edges. Esc stops.
+   */
+  Canvas.prototype.startObjectDrag = function (ev, label) {
+    var self = this,
+      obj = this.sel && this.sel.type === 'obj' ? this.sel.comp : null;
+    if (!obj || !this.objectSlot(obj) || (ev.button !== undefined && ev.button !== 0)) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    if (this.editing) this.stopEdit();
+    var x0 = ev.clientX,
+      y0 = ev.clientY,
+      px = x0,
+      py = y0,
+      started = false,
+      drop = null,
+      layer = null,
+      ghost = null,
+      raf = 0,
+      frame = this.o.iframe,
+      sc = this.o.scroll,
+      dl = this.o.spots.querySelector('#ptsDropLine');
+    // from the press on, the canvas page must not take the pointer (a fast move lands on it at once)
+    frame.style.pointerEvents = 'none';
+    var show = function () {
+      var f = frame.getBoundingClientRect();
+      var inside = px >= f.left && px <= f.right && py >= f.top && py <= f.bottom;
+      drop = inside ? self.objectDropAt(obj, px - f.left, py - f.top) : null;
+      var hv = drop ? { type: 'part', comp: drop.holder } : null;
+      if (!self._same(hv, self.hover)) {
+        self.hover = hv;
+        self.renderSpots();
+      }
+      if (!dl) return;
+      if (!drop) {
+        dl.style.display = 'none';
+        return;
+      }
+      dl.className = 'dropline' + (drop.line.h <= 3 ? ' h' : '');
+      dl.style.left = drop.line.x + 'px';
+      dl.style.top = drop.line.y + 'px';
+      dl.style.width = drop.line.w + 'px';
+      dl.style.height = drop.line.h + 'px';
+      dl.style.display = 'block';
+    };
+    // near the top or bottom edge of the canvas it scrolls, and the place is found again
+    var tick = function () {
+      raf = 0;
+      if (!started || !sc) return;
+      var r = sc.getBoundingClientRect(),
+        d = py < r.top + 48 ? -Math.ceil((r.top + 48 - py) / 4) : py > r.bottom - 48 ? Math.ceil((py - r.bottom + 48) / 4) : 0;
+      if (!d) return;
+      var before = sc.scrollTop;
+      sc.scrollTop += Math.max(-18, Math.min(18, d));
+      if (sc.scrollTop !== before) show();
+      raf = root.requestAnimationFrame(tick);
+    };
+    var move = function (e) {
+      px = e.clientX;
+      py = e.clientY;
+      if (!started) {
+        if (Math.abs(px - x0) + Math.abs(py - y0) < 5) return;
+        started = true;
+        layer = document.createElement('div');
+        layer.style.cssText = 'position:fixed;inset:0;z-index:90;cursor:grabbing;touch-action:none';
+        document.body.appendChild(layer);
+        ghost = document.createElement('div');
+        ghost.className = 'ghost';
+        ghost.innerHTML = '<i class="fa fa-arrows"></i>' + escapeHtml(self.label(self.sel || { type: 'obj', comp: obj }));
+        document.body.appendChild(ghost);
+      }
+      ghost.style.left = px + 'px';
+      ghost.style.top = py + 'px';
+      show();
+      if (!raf) raf = root.requestAnimationFrame(tick);
+    };
+    var end = function () {
+      document.removeEventListener('pointermove', move);
+      document.removeEventListener('pointerup', up);
+      document.removeEventListener('pointercancel', cancel);
+      document.removeEventListener('keydown', key, true);
+      if (raf) root.cancelAnimationFrame(raf);
+      raf = 0;
+      frame.style.pointerEvents = '';
+      if (layer && layer.parentNode) layer.parentNode.removeChild(layer);
+      if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+      if (dl) dl.style.display = 'none';
+      self.hover = null;
+      self.renderSpots();
+    };
+    var up = function () {
+      var d = started ? drop : null;
+      end();
+      if (d) self.moveObjectTo(obj, d.holder, d.ref, d.after, label || 'Move object');
+    };
+    var cancel = function () {
+      drop = null;
+      end();
+    };
+    var key = function (e) {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      e.stopPropagation();
+      cancel();
+    };
+    document.addEventListener('pointermove', move);
+    document.addEventListener('pointerup', up);
+    document.addEventListener('pointercancel', cancel);
+    document.addEventListener('keydown', key, true);
+  };
+
   /** The css rendered by the server for the current params and css (cached). Resolves null when it cannot. */
   Canvas.prototype._fetchCss = function () {
     var self = this,
@@ -1491,6 +1728,8 @@
       if (del) del.style.display = this.deleteInfo(this.sel) ? '' : 'none';
       var dup = sl.querySelector('[data-sel=dup]');
       if (dup) dup.style.display = this.duplicateInfo(this.sel) ? '' : 'none';
+      var drag = sl.querySelector('[data-sel=drag]');
+      if (drag) drag.style.display = this.sel.type === 'obj' && this.objectSlot(this.sel.comp) ? '' : 'none';
       Array.prototype.forEach.call(sl.querySelectorAll('[data-sel=up], [data-sel=down]'), function (b) {
         var up = b.getAttribute('data-sel') === 'up';
         b.style.display = mv ? '' : 'none';
@@ -2103,6 +2342,8 @@
    * The switch markup as the old PRO editor builds it (admin.pro.tables.js generateToggleHandlerHtml), for option
    * `key` chosen, from the settings: the same strings, so the PRO front end reads it as before.
    */
+  // a colour of a newer template: one of its CSS variables (its palettes change them), e.g. var(--pt-acc)
+  var PT_VAR = /^var\(--pt-[a-z0-9-]{1,32}\)$/;
   Canvas.prototype._switchHtml = function (key) {
     var so = this.switchOpts();
     if (!so.options.length) return '';
@@ -2125,7 +2366,7 @@
     // the styling of PRO (Switch tab, Look): written inline like the colours; without them the markup is as before
     var colourOr = function (k) {
         var x = v(k, '');
-        return /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(x) || /^rgba?\([\d\s.,%]+\)$/i.test(x) ? x : '';
+        return /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(x) || /^rgba?\([\d\s.,%]+\)$/i.test(x) || PT_VAR.test(x) ? x : '';
       },
       intIn = function (k, def, min, max) {
         var n = parseInt(v(k, ''), 10);
@@ -2143,9 +2384,9 @@
     });
     // the "Save X%" badge of an option: a span inside its button (a click on it is a click on the button)
     var saveColor = v('switch_save_color', '#16a34a');
-    if (!/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(saveColor)) saveColor = '#16a34a';
+    if (!/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(saveColor) && !PT_VAR.test(saveColor)) saveColor = '#16a34a';
     var saveText = v('switch_save_text_color', '#ffffff');
-    if (!/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(saveText)) saveText = '#ffffff';
+    if (!/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(saveText) && !PT_VAR.test(saveText)) saveText = '#ffffff';
     var save = function (o) {
       return o.save ? ' <span class="ptsSwitchSave" style="background-color: ' + saveColor + '; color: ' + saveText + ';">' + esc(o.save) + '</span>' : '';
     };

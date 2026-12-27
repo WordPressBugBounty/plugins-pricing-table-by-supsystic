@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A sailing boat near an island">
+  <rect width="320" height="200" fill="#e6f7fb"/>
+  <circle cx="70" cy="46" r="18" fill="#fde68a"/>
+  <rect y="120" width="320" height="80" fill="#38bdf8"/>
+  <path d="M200 120 Q240 82 290 120 Z" fill="#3f8f5b"/>
+  <path d="M110 150 L190 150 L178 166 L122 166 Z" fill="#ffffff"/><path d="M150 148 L150 70 L190 140 Z" fill="#ffffff"/><path d="M146 148 L146 86 L118 140 Z" fill="#fca5a5"/>
+  <path d="M60 178 h60 M180 186 h80" stroke="#bdeaf5" stroke-width="3" stroke-linecap="round"/>
+</svg>

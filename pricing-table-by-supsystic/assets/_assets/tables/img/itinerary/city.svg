@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="An old town with a cathedral">
+  <rect width="320" height="200" fill="#f3e7d6"/>
+  <circle cx="250" cy="52" r="22" fill="#f6c27a"/>
+  <path d="M0 150 L320 150 L320 200 L0 200 Z" fill="#c9a27e"/>
+  <rect x="30" y="96" width="44" height="54" fill="#d98c5f"/><path d="M26 98 L52 78 L78 98 Z" fill="#a4553a"/>
+  <rect x="84" y="108" width="36" height="42" fill="#e7b48a"/><path d="M80 110 L102 92 L124 110 Z" fill="#b8693f"/>
+  <rect x="142" y="70" width="40" height="80" fill="#e9d2b4"/><path d="M142 70 L162 26 L182 70 Z" fill="#8f5c3b"/><circle cx="162" cy="96" r="9" fill="#8f5c3b"/>
+  <rect x="196" y="104" width="46" height="46" fill="#d98c5f"/><path d="M192 106 L219 84 L246 106 Z" fill="#a4553a"/>
+  <rect x="252" y="114" width="40" height="36" fill="#e7b48a"/><path d="M248 116 L272 98 L296 116 Z" fill="#b8693f"/>
+  <path d="M40 120 h10 v12 h-10z M100 122 h8 v10 h-8z M206 118 h10 v12 h-10z M224 118 h10 v12 h-10z M262 126 h8 v10 h-8z" fill="#5b3a26"/>
+</svg>

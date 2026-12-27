@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="A treehouse in the forest">
+  <rect width="320" height="200" fill="#e7efe3"/>
+  <path d="M0 170 L320 170 L320 200 L0 200 Z" fill="#6f8f5a"/>
+  <rect x="150" y="90" width="20" height="80" fill="#7a5235"/>
+  <circle cx="160" cy="64" r="60" fill="#5d8a4e"/><circle cx="118" cy="80" r="34" fill="#4f7a43"/><circle cx="204" cy="78" r="36" fill="#4f7a43"/>
+  <rect x="126" y="96" width="68" height="40" fill="#b07a4c"/><path d="M118 98 L160 70 L202 98 Z" fill="#7a4f2b"/><rect x="152" y="108" width="16" height="28" fill="#f6c27a"/>
+  <path d="M120 136 h80" stroke="#5b3a22" stroke-width="5"/><path d="M196 136 L216 170 M204 136 L224 170 M198 146 h14 M204 156 h14" stroke="#5b3a22" stroke-width="3"/>
+</svg>
