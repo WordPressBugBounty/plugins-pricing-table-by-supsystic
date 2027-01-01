@@ -32,7 +32,7 @@ class mailPts extends modulePts
       $ts_mail_errors = [];
     }
     if (empty($ts_mail_errors)) {
-      $ts_mail_errors[] = __('Can not send email - problem with send server');
+      $ts_mail_errors[] = __('Can not send email - problem with send server', 'pricing-table-by-supsystic');
     }
     return $ts_mail_errors;
   }

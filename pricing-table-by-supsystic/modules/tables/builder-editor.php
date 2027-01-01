@@ -13,7 +13,7 @@
 class ptsBuilderEditor
 {
   const FLAG = 'builder';
-  const ASSETS_VERSION = '1.0.66';
+  const ASSETS_VERSION = '1.0.71';
   private $module;
 
   public function __construct($module)

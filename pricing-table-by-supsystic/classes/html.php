@@ -378,7 +378,7 @@ class htmlPts
       ]);
     }
     $out .= self::button([
-      'value' => __(empty($params['buttonName']) ? 'Upload' : $params['buttonName']),
+      'value' => empty($params['buttonName']) ? __('Upload', 'pricing-table-by-supsystic') : __($params['buttonName'], 'pricing-table-by-supsystic'),
       'attrs' => 'id="toeUploadbut_' . $name . '" class="button button-large"',
     ]);
     $display = empty($params['value']) ? 'style="display: none;"' : '';
@@ -750,7 +750,7 @@ class htmlPts
           $paramsForText = [
             'value' => $value,
           ];
-          $res .= __($p['label']) . htmlPts::text($name . '[' . $i . '][' . $key . ']', $paramsForText);
+          $res .= __($p['label'], 'pricing-table-by-supsystic') . htmlPts::text($name . '[' . $i . '][' . $key . ']', $paramsForText);
         }
         $res .= $remove . '</div>';
         $i++;
@@ -1040,10 +1040,10 @@ class htmlPts
       '>
 			<span class="toeSlideButtPts"></span>
 			<span class="toeSlideOnPts">' .
-      __('ON') .
+      __('ON', 'pricing-table-by-supsystic') .
       '</span>
 			<span class="toeSlideOffPts">' .
-      __('OFF') .
+      __('OFF', 'pricing-table-by-supsystic') .
       '</span>
 			<input type="hidden" name="' .
       $name .

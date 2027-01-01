@@ -68,7 +68,7 @@ uksort($cards, function ($a, $b) use ($cardsDef) {
 		<p><?php _e('These options apply to all your pricing tables.', 'pricing-table-by-supsystic'); ?></p>
 	</div>
 	<ul class="supsystic-bar-controls pts-set-actions">
-		<li title="<?php _e('Save all options'); ?>">
+		<li title="<?php _e('Save all options', 'pricing-table-by-supsystic'); ?>">
 			<button class="button button-primary" id="ptsSettingsSaveBtn" data-toolbar-button>
 				<i class="fa fa-fw fa-save"></i>
 				<?php _e('Save', 'pricing-table-by-supsystic'); ?>

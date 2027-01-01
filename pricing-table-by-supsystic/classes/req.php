@@ -344,6 +344,31 @@ class reqPts
     }
     return $res;
   }
+  /**
+   * The lists of the save (getAllowedHtml, wp_allowed_protocols) for the switch of the site: it puts the HTML of a
+   * switch option into the page through the same lists (frontend.pts.base.js ptsTogSafe, window.ptsHtmlRules), so
+   * what a table keeps also shows after a switch. Space-separated names.
+   */
+  public static function frontHtmlRules()
+  {
+    $tags = [];
+    $attrs = [];
+    foreach (self::getAllowedHtml() as $tag => $list) {
+      $tags[strtolower($tag)] = 1;
+      if (is_array($list)) {
+        foreach ($list as $name => $on) {
+          if ($on) {
+            $attrs[strtolower($name)] = 1;
+          }
+        }
+      }
+    }
+    return [
+      'tags' => implode(' ', array_keys($tags)),
+      'attrs' => implode(' ', array_keys($attrs)),
+      'protocols' => implode(' ', array_map('strtolower', wp_allowed_protocols())),
+    ];
+  }
   public static function getAllowedHtml()
   {
     if (empty(self::$_allowedHtml)) {

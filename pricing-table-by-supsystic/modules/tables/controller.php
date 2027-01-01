@@ -367,7 +367,10 @@ class tablesControllerPts extends controllerPts
     if ($limitStart < 0) {
       $limitStart = 0;
     }
-    $data = $model->getListForTblBySearch($search, $limitStart, $rowsLimit);
+    // the column and the direction of the list (jqGrid sidx / sord); the model takes only its known columns
+    $sortBy = sanitize_key((string) reqPts::getVar('sidx'));
+    $sortDir = strtolower((string) reqPts::getVar('sord')) === 'asc' ? 'asc' : 'desc';
+    $data = $model->getListForTblBySearch($search, $limitStart, $rowsLimit, $sortBy, $sortDir);
     $data = $this->_prepareListForTbl($data);
     $res->addData('page', $page);
     $res->addData('total', $totalPages);

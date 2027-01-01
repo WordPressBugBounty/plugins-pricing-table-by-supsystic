@@ -145,6 +145,8 @@ class templatesPts extends modulePts
         'You have no Tables for now.' => __('You have no Tables for now.', 'pricing-table-by-supsystic'),
         'Edit' => __('Edit', 'pricing-table-by-supsystic'),
         'Copy shortcode' => __('Copy shortcode', 'pricing-table-by-supsystic'),
+        'Shortcode / PHP' => __('Shortcode / PHP', 'pricing-table-by-supsystic'),
+        'Copy PHP code' => __('Copy PHP code', 'pricing-table-by-supsystic'),
         'Delete' => __('Delete', 'pricing-table-by-supsystic'),
         /* translators: %s: the name of the table */
         'Delete the table "%s"? This cannot be undone.' => __('Delete the table "%s"? This cannot be undone.', 'pricing-table-by-supsystic'),

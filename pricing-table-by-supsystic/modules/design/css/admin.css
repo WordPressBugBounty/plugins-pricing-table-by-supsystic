@@ -49,31 +49,194 @@
 }
 
 /* Links of the content: the accent, not the old bright cyan (low contrast on white) */
-.supsystic-plugin .supsystic-container a:not(.button):not(:where(#ptsCanvas *)),
+.supsystic-plugin .supsystic-container a:not(.button):not(:where(#ptsCanvas *, .pts-ov *)),
 .ui-dialog a:not(.button) {
   color: var(--pts-ui-accent);
 }
-.supsystic-plugin .supsystic-container a:not(.button):not(:where(#ptsCanvas *)):hover,
+.supsystic-plugin .supsystic-container a:not(.button):not(:where(#ptsCanvas *, .pts-ov *)):hover,
 .ui-dialog a:not(.button):hover {
   color: var(--pts-ui-accent-dark);
 }
 
-/* ---------- Navigation: the dark rail of Data Tables and Photo Gallery ---------- */
+/* =====================================================================================================================
+   The frame of every page in the look of Photo Gallery 1.25.0 and of the builder: a light top bar over the whole width
+   with the Supsystic gear, the name of the page and the light / dark switch; the sections as a white rail along the
+   whole page (its buttons stay in sight while the page scrolls) with thin line icons; white content next to it; the
+   main action in the teal of the builders' Save; a quiet footer. The dark look: dark.css.
+   ===================================================================================================================== */
+.supsystic-plugin,
+.ui-dialog,
+.pts-up {
+  --pts-ui-navy: #0b7f88;
+  --pts-ui-navy-hover: #0b6b73;
+  --pts-ui-rail: 76px;
+  --pts-ui-head: 52px;
+}
+#wpbody-content > .pts-wrap {
+  margin: 0 0 0 -20px;
+}
+#wpbody-content > .pts-wrap > .supsystic-plugin {
+  position: relative;
+  /* the content floats (the old stylesheets): the page wraps it, so the rail reaches the footer */
+  display: flow-root;
+  min-height: calc(100vh - 32px);
+  /* the old stylesheet hides what is wider than the page: clip does the same without making the page a scroll box
+     of its own, so the top bar and the rail stay in sight while the window scrolls */
+  overflow: visible;
+  overflow-x: clip;
+  background: #fff;
+  color: var(--pts-ui-text);
+  font-size: 13px;
+}
+#wpbody-content > .pts-wrap > .supsystic-plugin > .supsystic-content {
+  position: static;
+}
+
+/* Top bar: where the page is, over the whole width */
+.supsystic-plugin #supsystic-breadcrumbs.supsystic-breadcrumbs {
+  position: sticky;
+  top: 32px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  box-sizing: border-box;
+  min-height: var(--pts-ui-head);
+  margin: 0;
+  padding: 0 20px 0 calc(var(--pts-ui-rail) + 20px);
+  border: 0;
+  border-bottom: 1px solid var(--pts-ui-line);
+  border-radius: 0;
+  background: #fff !important;
+  color: var(--pts-ui-ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.supsystic-plugin #supsystic-breadcrumbs.supsystic-breadcrumbs::before {
+  position: absolute;
+  top: 0;
+  bottom: -1px;
+  /* on the line of the rail's own border, so the two lines meet without a step */
+  left: calc(var(--pts-ui-rail) - 1px);
+  width: 1px;
+  background: var(--pts-ui-line);
+  content: '';
+}
+/* The Supsystic gear of the admin menu over the rail, in teal so it shows on white */
+.supsystic-plugin #supsystic-breadcrumbs.supsystic-breadcrumbs::after {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--pts-ui-rail) / 2 - 15px);
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, #2bc4c6 0%, #0b7f88 100%);
+  -webkit-mask: url('../../../img/supsystic-adminbar.png') center / contain no-repeat;
+  mask: url('../../../img/supsystic-adminbar.png') center / contain no-repeat;
+  content: '';
+  transform: translateY(-50%);
+}
+.supsystic-plugin #supsystic-breadcrumbs > a,
+.supsystic-plugin #supsystic-breadcrumbs > span {
+  padding: 4px 6px;
+  border-radius: 6px;
+  color: var(--pts-ui-muted) !important;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: none;
+}
+.supsystic-plugin #supsystic-breadcrumbs > a:hover {
+  background: var(--pts-ui-surface);
+  color: var(--pts-ui-accent) !important;
+}
+.supsystic-plugin #supsystic-breadcrumbs > span:last-of-type,
+.supsystic-plugin #supsystic-breadcrumbs > span[aria-current] {
+  color: var(--pts-ui-ink) !important;
+  font-weight: 600;
+}
+.supsystic-plugin #supsystic-breadcrumbs > :first-child {
+  margin-left: -6px;
+}
+.supsystic-plugin #supsystic-breadcrumbs > i.fa {
+  color: var(--pts-ui-field) !important;
+  font-size: 13px;
+}
+/* the light / dark switch, at the right end of the bar */
+.supsystic-plugin #supsystic-breadcrumbs .pts-ui-theme {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 1px solid var(--pts-ui-line);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--pts-ui-muted) !important;
+  cursor: pointer;
+}
+.supsystic-plugin #supsystic-breadcrumbs .pts-ui-theme:hover,
+.supsystic-plugin #supsystic-breadcrumbs .pts-ui-theme:focus-visible {
+  border-color: var(--pts-ui-accent);
+  color: var(--pts-ui-accent) !important;
+  outline: none;
+}
+.supsystic-plugin #supsystic-breadcrumbs .pts-ui-theme * {
+  /* the old stylesheet paints everything in the bar white */
+  color: inherit !important;
+}
+.supsystic-plugin .pts-ui-theme svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.supsystic-plugin .pts-ui-theme .pts-ui-theme-sun,
+.supsystic-plugin[data-pts-theme='dark'] .pts-ui-theme .pts-ui-theme-moon {
+  display: none;
+}
+.supsystic-plugin[data-pts-theme='dark'] .pts-ui-theme .pts-ui-theme-sun {
+  display: block;
+}
+/* a page without the bar keeps the switch out of the way */
+.supsystic-plugin > .pts-ui-theme {
+  position: absolute;
+  top: 9px;
+  right: 20px;
+  z-index: 31;
+}
+
+/* The sections: a rail on the left along the whole page, the buttons stay in sight while the page scrolls */
 .supsystic-plugin .supsystic-content .supsystic-navigation {
+  position: absolute !important;
+  top: var(--pts-ui-head);
+  bottom: 0;
+  left: 0;
   z-index: 20;
-  padding: 8px 6px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px 0 0 12px;
-  background: linear-gradient(180deg, #26384c 0%, #1d2b3c 100%);
-  box-shadow: 0 14px 34px rgba(23, 39, 55, 0.16);
+  box-sizing: border-box;
+  width: var(--pts-ui-rail);
+  margin: 0;
+  padding: 6px;
+  overflow: visible;
+  border: 0;
+  border-right: 1px solid var(--pts-ui-line);
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
 }
 .supsystic-plugin .supsystic-navigation ul {
+  position: sticky;
+  top: calc(32px + var(--pts-ui-head) + 6px);
   display: flex;
   margin: 0;
   padding: 0;
   flex-direction: column;
-  gap: 6px;
+  gap: 1px;
 }
 .supsystic-plugin .supsystic-navigation ul li,
 .supsystic-plugin .supsystic-navigation ul li:hover,
@@ -87,114 +250,159 @@
   position: relative;
   display: flex;
   box-sizing: border-box;
-  min-height: 62px;
-  padding: 8px 3px 7px;
+  min-height: 56px;
+  padding: 6px 2px;
   align-items: center;
   justify-content: center;
   flex-direction: column;
   gap: 5px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 9px;
-  color: #c9d5e2;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.2;
+  color: var(--pts-ui-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.15;
   text-align: center;
   text-decoration: none;
   box-shadow: none;
-  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+  transform: none;
+  transition: color 0.16s ease, background-color 0.16s ease;
 }
 .supsystic-plugin .supsystic-navigation ul li a:hover,
 .supsystic-plugin .supsystic-navigation ul li a:focus-visible {
-  border-color: rgba(74, 232, 234, 0.2);
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  background: var(--pts-ui-surface);
+  color: var(--pts-ui-ink);
   outline: 0;
-  transform: translateY(-1px);
+  transform: none;
 }
 .supsystic-plugin .supsystic-navigation ul li.active a {
-  border-color: rgba(74, 232, 234, 0.3);
-  background: linear-gradient(145deg, rgba(74, 232, 234, 0.22), rgba(55, 125, 255, 0.16));
-  color: #fff;
+  background: var(--pts-ui-accent-soft);
+  color: var(--pts-ui-accent);
   box-shadow: none;
 }
-.supsystic-plugin .supsystic-navigation ul li a i {
+/* the thin line icons of the builder */
+.supsystic-plugin .supsystic-navigation .pts-nav-i {
+  display: block;
+  flex: none;
+  width: 21px;
+  height: 21px;
+  margin: 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* a tab of an add-on with a Font Awesome icon */
+.supsystic-plugin .supsystic-navigation ul li a i,
+.supsystic-plugin .supsystic-navigation ul li a:hover i,
+.supsystic-plugin .supsystic-navigation ul li.active a i {
   display: inline-flex !important;
-  width: 30px;
-  height: 30px;
+  width: 22px;
+  height: 22px;
   margin: 0 auto !important;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.07);
-  color: #fff !important;
-  font-size: 17px !important;
+  border-radius: 0;
+  background: none;
+  color: inherit !important;
+  font-size: 16px !important;
   line-height: 1 !important;
-  transition: color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
-}
-.supsystic-plugin .supsystic-navigation ul li a i:before {
-  display: block;
-  line-height: 1;
-}
-.supsystic-plugin .supsystic-navigation ul li a:hover i,
-.supsystic-plugin .supsystic-navigation ul li a:focus-visible i,
-.supsystic-plugin .supsystic-navigation ul li.active a i {
-  background: rgba(74, 232, 234, 0.14);
-  color: #7ff8ef !important;
-}
-.supsystic-plugin .supsystic-navigation ul li a:hover i,
-.supsystic-plugin .supsystic-navigation ul li a:focus-visible i {
-  transform: scale(1.06);
-}
-@media screen and (max-width: 810px) {
-  .supsystic-plugin .supsystic-content .supsystic-container {
-    margin-left: 40px;
-  }
-  .supsystic-plugin .supsystic-content .supsystic-navigation {
-    width: 40px;
-    padding: 6px 4px;
-    border-radius: 9px 0 0 9px;
-    font-size: 0;
-  }
-  .supsystic-plugin .supsystic-navigation ul {
-    gap: 4px;
-  }
-  .supsystic-plugin .supsystic-navigation ul li a {
-    min-height: 42px;
-    padding: 5px 2px;
-    font-size: 0;
-  }
-  .supsystic-plugin .supsystic-navigation ul li a i {
-    width: 28px;
-    height: 28px;
-    font-size: 15px !important;
-  }
-  .supsystic-plugin .supsystic-breadcrumbs,
-  .supsystic-plugin .supsystic-footer-wrapper {
-    margin-left: 40px;
-  }
+  transform: none;
 }
 
-/* ---------- Header bar and footer ---------- */
-.supsystic-plugin .supsystic-breadcrumbs {
-  min-height: 44px;
-  padding: 11px 16px;
-  font-size: 14px;
-  line-height: 22px;
+/* The content: white, next to the rail, with the room of the builders */
+.supsystic-plugin .supsystic-content .supsystic-container,
+.supsystic-plugin .supsystic-content .supsystic-container.supsystic-overview {
+  box-sizing: border-box;
+  min-height: calc(100vh - 32px - var(--pts-ui-head) - 45px);
+  margin-left: var(--pts-ui-rail);
+  padding: 16px 20px 20px;
+  background: #fff;
 }
-.supsystic-plugin .supsystic-breadcrumbs > a {
+.supsystic-plugin .supsystic-content .supsystic-container > .clear {
+  display: none;
+}
+.supsystic-plugin .supsystic-container .supsystic-item,
+.supsystic-plugin .supsystic-container .supsystic-item.supsystic-panel {
+  min-height: 0;
+  margin: 0;
   padding: 0;
-  font-weight: 500;
+  background: transparent;
 }
-.supsystic-plugin .supsystic-breadcrumbs .breadcrumbs-separator {
-  margin: 0 8px;
+.supsystic-plugin .supsystic-container hr {
+  border: 0;
+  border-top: 1px solid var(--pts-ui-line);
 }
+
+/* Footer: a quiet line under the content, the Supsystic logo in the teal of the gear */
 .supsystic-plugin .supsystic-footer-wrapper {
-  padding: 10px 16px;
-  font-size: 13px;
+  margin-left: var(--pts-ui-rail);
+  padding: 10px 20px;
+  border-top: 1px solid var(--pts-ui-line);
+  background: var(--pts-ui-surface);
+  color: var(--pts-ui-muted);
+  font-size: 12px;
 }
 .supsystic-plugin .supsystic-footer-wrapper a {
-  color: #7ff8ef;
+  color: var(--pts-ui-accent);
+}
+.supsystic-plugin .supsystic-footer-wrapper a[href^='https://supsystic.com'] {
+  display: inline-block;
+  line-height: 0;
+  background: linear-gradient(135deg, #2bc4c6 0%, #0b7f88 100%);
+  -webkit-mask: url('../../supsystic_promo/img/supsystic-logo-small.png') center / contain no-repeat;
+  mask: url('../../supsystic_promo/img/supsystic-logo-small.png') center / contain no-repeat;
+}
+.supsystic-plugin .supsystic-footer-wrapper a[href^='https://supsystic.com'] > img {
+  height: 18px;
+  width: auto;
+  opacity: 0;
+}
+
+@media screen and (max-width: 810px) {
+  .supsystic-plugin,
+  .ui-dialog {
+    --pts-ui-rail: 44px;
+  }
+  .supsystic-plugin #supsystic-breadcrumbs.supsystic-breadcrumbs {
+    padding-left: calc(var(--pts-ui-rail) + 12px);
+  }
+  .supsystic-plugin #supsystic-breadcrumbs.supsystic-breadcrumbs::after {
+    left: calc(var(--pts-ui-rail) / 2 - 12px);
+    width: 24px;
+    height: 24px;
+  }
+  .supsystic-plugin .supsystic-content .supsystic-navigation {
+    padding: 4px;
+  }
+  .supsystic-plugin .supsystic-navigation ul li a {
+    min-height: 40px;
+    padding: 4px 0;
+    font-size: 0;
+  }
+  .supsystic-plugin .supsystic-navigation ul li a .pts-nav-t {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .supsystic-plugin .supsystic-content .supsystic-container,
+  .supsystic-plugin .supsystic-content .supsystic-container.supsystic-overview {
+    padding: 12px;
+  }
+}
+@media screen and (max-width: 782px) {
+  .supsystic-plugin #supsystic-breadcrumbs.supsystic-breadcrumbs {
+    top: 46px;
+  }
+  .supsystic-plugin .supsystic-navigation ul {
+    top: calc(46px + var(--pts-ui-head) + 6px);
+  }
+  #wpbody-content > .pts-wrap {
+    margin-left: -10px;
+  }
 }
 
 /* ---------- Buttons ---------- */
@@ -634,31 +842,103 @@
   border-radius: 6px !important;
 }
 
-/* The toolbar of the tables list sits in the pager: actions and search on the left, pages on the right */
-.supsystic-plugin #ptsPagesTblNav .ui-pg-table.navtable,
-.supsystic-plugin #ptsPagesTblNav_left {
-  display: none;
+/* The bars of the tables list, as in the list of Photo Gallery: actions and search on the left, the pages on the right;
+   the same bar under a long page. The pager of jqGrid itself is hidden (admin.tables.list.js turns its pages). */
+.supsystic-plugin .pts-grid-pager-off,
+.supsystic-plugin #ptsPagesTblNav {
+  display: none !important;
 }
-.supsystic-plugin #ptsPagesTblNav .ui-pager-control > table > tbody > tr {
+.supsystic-plugin .pts-list-bar {
   display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.supsystic-plugin #ptsPagesTblNav_center {
-  display: flex !important;
-  flex: 1 1 auto;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  width: auto !important;
-  padding-top: 0 !important;
+  margin: 0 0 12px;
 }
-.supsystic-plugin #ptsPagesTblNav_right {
-  width: auto !important;
+.supsystic-plugin .pts-list-bar--bottom {
+  margin: 14px 0 0;
+}
+.supsystic-plugin .pts-list-bar[hidden],
+.supsystic-plugin .pts-pager[hidden] {
+  display: none !important;
+}
+.supsystic-plugin .pts-pager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+.supsystic-plugin .pts-pager-info {
+  color: var(--pts-ui-muted);
+  font-size: 12px;
   white-space: nowrap;
 }
-.supsystic-plugin #ptsPagesTblNav_right .ui-paging-info {
-  margin-right: 8px;
+.supsystic-plugin .pts-pager-controls,
+.supsystic-plugin .pts-page-numbers {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.supsystic-plugin .pts-page-numbers {
+  gap: 3px;
+  margin: 0 4px;
+}
+.supsystic-plugin .pts-page-btn,
+.supsystic-plugin .pts-page-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0 6px;
+  border: 1px solid var(--pts-ui-line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--pts-ui-text);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+.supsystic-plugin .pts-page-btn .fa {
+  font-size: 15px;
+}
+.supsystic-plugin .pts-page-btn:hover:not(:disabled),
+.supsystic-plugin .pts-page-number:hover {
+  border-color: var(--pts-ui-accent);
+  color: var(--pts-ui-accent);
+}
+.supsystic-plugin .pts-page-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.supsystic-plugin .pts-page-number.pts-page-active,
+.supsystic-plugin .pts-page-number.pts-page-active:hover {
+  border-color: var(--pts-ui-navy);
+  background: var(--pts-ui-navy);
+  color: #fff;
+}
+.supsystic-plugin .pts-page-gap {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 18px;
+  color: var(--pts-ui-muted);
+}
+/* the number in the middle of its field (the common select has a taller line) */
+.supsystic-plugin select.pts-per-page:not(:where(#ptsCanvas *)) {
+  box-sizing: border-box;
+  width: auto;
+  min-width: 64px;
+  height: 30px;
+  min-height: 30px;
+  margin: 0 0 0 8px;
+  padding: 0 26px 0 10px;
+  background-position: calc(100% - 8px) 50%;
+  font-size: 13px;
+  line-height: 28px;
+  vertical-align: middle;
 }
 .supsystic-plugin #ptsPagesTblSearchTxt {
   width: 220px;
@@ -1510,14 +1790,10 @@ body.wp-admin .ui-widget-overlay {
   .supsystic-plugin .pts-set-head .pts-set-actions {
     margin-left: auto;
   }
-  .supsystic-plugin #ptsPagesTblNav .ui-pager-control > table > tbody > tr,
-  .supsystic-plugin #ptsPagesTblNav_center {
-    flex-wrap: wrap;
+  .supsystic-plugin .pts-pager {
+    margin-left: 0;
   }
-  .supsystic-plugin #ptsPagesTblNav_center > .ui-pg-table {
-    margin: 0 !important;
-  }
-  .supsystic-plugin #ptsPagesTblNav_right .ui-paging-info {
+  .supsystic-plugin .pts-pager-info {
     display: none;
   }
   .supsystic-plugin #ptsPagesTblSearchTxt {
@@ -1544,8 +1820,6 @@ body.wp-admin .ui-widget-overlay {
    container then shrank to the content and the footer jumped up beside it on wide screens */
 .supsystic-plugin .supsystic-content .supsystic-container.supsystic-overview {
   float: none;
-  padding: 16px 0 16px 20px;
-  background: #fff;
 }
 @media screen and (max-width: 782px) {
   .supsystic-plugin .supsystic-content .supsystic-container.supsystic-overview {
@@ -1596,22 +1870,6 @@ body.wp-admin .ui-widget-overlay {
   vertical-align: middle;
 }
 
-/* ---------- One frame for every tab, measured on Data Tables Settings: 40px from the menu rail, 20px under the
-   breadcrumbs, 30px on the right (10px from 782px down), 34px above the footer; a white page under white cards with
-   a 1px frame and a soft shadow ---------- */
-.supsystic-plugin .supsystic-content .supsystic-container,
-.supsystic-plugin .supsystic-content .supsystic-container.supsystic-overview {
-  padding: 20px 30px 34px 40px;
-  background: #fff;
-}
-.supsystic-plugin .supsystic-content .supsystic-container > .clear {
-  display: none;
-}
-.supsystic-plugin .supsystic-container .supsystic-item,
-.supsystic-plugin .supsystic-container .supsystic-item.supsystic-panel {
-  margin: 0;
-  padding: 0;
-}
 .supsystic-plugin .pts-set-head {
   margin: 0 0 18px;
 }
@@ -1648,10 +1906,6 @@ body.wp-admin .ui-widget-overlay {
   display: none;
 }
 @media screen and (max-width: 782px) {
-  .supsystic-plugin .supsystic-content .supsystic-container,
-  .supsystic-plugin .supsystic-content .supsystic-container.supsystic-overview {
-    padding: 20px 10px 34px 40px;
-  }
   /* The page head as in Data Tables: the icon beside the title, the Save button on its own line */
   .supsystic-plugin .pts-set-head {
     display: grid;
@@ -1670,30 +1924,226 @@ body.wp-admin .ui-widget-overlay {
     gap: 8px;
   }
 }
-.supsystic-plugin .supsystic-tbl-pagination-shell {
-  margin-top: 0 !important;
-}
-.supsystic-plugin #ptsPagesTblNav .ui-pager-control > table > tbody > tr {
-  align-items: flex-start;
-}
 
-/* Overview: one column of 1200px in the middle of the area right of the menu rail (10px on the right of the
-   container, as in the other Supsystic overviews); the review card takes its width and edges */
-.supsystic-plugin .supsystic-content .supsystic-container.supsystic-overview {
-  padding-right: 10px;
-}
 .supsystic-plugin .supsystic-container.supsystic-overview > .pts-review {
-  max-width: 1200px;
+  /* the width of the Overview */
+  max-width: 1180px;
   margin-right: auto;
   margin-left: auto;
 }
 
-/* From 782px down WordPress gives .wrap no left and 12px right margin; Data Tables has 2px on the left and 20px on the
-   right there (rail 12-52, content 92-752 at 782px): the same edges for every Supsystic plugin */
-@media screen and (max-width: 782px) {
-  .supsystic-plugin {
-    width: auto;
-    margin-right: 8px;
-    margin-left: 2px;
+/* =====================================================================================================================
+   Settings in the look of the Advanced Settings of Photo Gallery 1.25.0: one column of sections of one width, each
+   with a light head and a teal icon, rows of a label on the left and a field of one width on the right; the name of
+   the page is in the top bar only (the lead line and Save stay)
+   ===================================================================================================================== */
+.supsystic-plugin .pts-set-head,
+.supsystic-plugin .pts-set-form {
+  max-width: 920px;
+}
+.supsystic-plugin .pts-set-head {
+  align-items: center;
+  min-height: 36px;
+  margin: 0 0 16px;
+}
+.supsystic-plugin .pts-set-head .pts-set-head-icon,
+.supsystic-plugin .pts-set-head .pts-set-head-text h2 {
+  display: none;
+}
+.supsystic-plugin .pts-set-head .pts-set-head-text p {
+  margin: 0;
+}
+.supsystic-plugin .pts-set-head .pts-set-actions .button {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+.supsystic-plugin .pts-set-cards,
+.supsystic-plugin .supsystic-container .pts-set-cards {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-right: 0;
+}
+.supsystic-plugin .pts-set-card {
+  overflow: hidden;
+  padding: 0 0 4px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.supsystic-plugin .pts-set-card-head {
+  margin: 0 0 4px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--pts-ui-line);
+  background: var(--pts-ui-surface);
+}
+.supsystic-plugin .pts-set-card-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--pts-ui-accent-soft);
+  color: var(--pts-ui-navy);
+}
+.supsystic-plugin .pts-set-card .pts-set-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: center;
+  gap: 6px 20px;
+  padding: 12px 20px;
+}
+.supsystic-plugin .pts-set-card .pts-set-row.is-wide {
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+.supsystic-plugin .pts-set-card .pts-set-row .pts-set-control {
+  display: flex;
+  justify-content: flex-start;
+  min-width: 0;
+}
+.supsystic-plugin .pts-set-card .pts-set-row .pts-set-control select,
+.supsystic-plugin .pts-set-card .pts-set-row .pts-set-control .chosen-container {
+  width: 100% !important;
+  min-width: 0;
+}
+.supsystic-plugin .pts-set-card .pts-set-row .ptsOptDetailsShell {
+  grid-column: 1 / -1;
+}
+.supsystic-plugin .pts-set-card .pts-set-row .ptsOptDetailsShell:empty {
+  display: none;
+}
+.supsystic-plugin .pts-set-name {
+  font-weight: 500;
+}
+/* Texts and buttons that are not a row (backup, the PRO note): the room of the rows */
+.supsystic-plugin .pts-set-card > :not(.pts-set-card-head):not(.pts-set-row) {
+  margin-right: 20px;
+  margin-left: 20px;
+}
+.supsystic-plugin .pts-set-card > :last-child:not(.pts-set-row) {
+  margin-bottom: 14px;
+}
+@media (max-width: 782px) {
+  .supsystic-plugin .pts-set-card .pts-set-row,
+  .supsystic-plugin .pts-set-card .pts-set-row.is-wide {
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+
+
+/* The switches of Settings and the template library of Add new in the teal of the pages (the builder keeps its own) */
+.supsystic-plugin #ptsSettingsForm input[type='checkbox']:checked {
+  background: var(--pts-ui-navy);
+}
+.supsystic-plugin .ptsLib {
+  --l-acc: #0b7f88;
+  --l-accs: #e6f6f7;
+}
+.supsystic-plugin .ptsLib .ptsLibGo,
+.supsystic-plugin .ptsLib .ptsLibDone,
+.supsystic-plugin .ptsLib .ptsLibGo[disabled],
+.supsystic-plugin .ptsLib .ptsLibGo[disabled]:hover {
+  background: #0b7f88;
+}
+.supsystic-plugin .ptsLib .ptsLibGo:hover,
+.supsystic-plugin .ptsLib .ptsLibDone:hover {
+  background: #0b6b73;
+}
+.supsystic-plugin .ptsLib .ptsLibGo:active,
+.supsystic-plugin .ptsLib .ptsLibDone:active {
+  background: #095a61;
+}
+.supsystic-plugin .ptsLib .ptsLibGo:focus-visible,
+.supsystic-plugin .ptsLib .ptsLibDone:focus-visible {
+  box-shadow: 0 0 0 3px var(--l-surf), 0 0 0 5px #0b7f88;
+}
+
+/* Lists: no empty strip under the head (jqGrid's first row only sets the widths of the columns) */
+.supsystic-plugin .ui-jqgrid .ui-jqgrid-btable tr.jqgfirstrow,
+.supsystic-plugin .ui-jqgrid .ui-jqgrid-btable tr.jqgfirstrow td {
+  height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  line-height: 0 !important;
+}
+/* The columns that sort, as in Photo Gallery: two arrows, one arrow in the accent on the column of the order */
+.supsystic-plugin .ui-jqgrid .ui-jqgrid-htable th .s-ico {
+  display: none !important;
+}
+.supsystic-plugin .ui-jqgrid .ui-jqgrid-htable .ui-jqgrid-sortable {
+  /* css/style.css turned the clicks off while the server did not sort */
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+}
+.supsystic-plugin .ui-jqgrid .ui-jqgrid-htable .ui-jqgrid-sortable:hover {
+  color: var(--pts-ui-ink);
+}
+.supsystic-plugin .ui-jqgrid .pts-sort-icon {
+  margin-left: 4px;
+  opacity: 0.5;
+  font-size: 11px;
+}
+.supsystic-plugin .ui-jqgrid th.pts-sort-active .pts-sort-icon {
+  opacity: 1;
+  color: var(--pts-ui-accent);
+}
+
+/* List of tables: the shortcode and the PHP code one under the other, each with its copy button (as in Photo Gallery);
+   a long PHP code ends in "…", its whole text is in the title and in the copy */
+.supsystic-plugin .pts-codes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+}
+.supsystic-plugin .pts-codes .pts-code {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.supsystic-plugin .pts-codes .pts-code code {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  padding: 5px 9px;
+  border-radius: 7px;
+  color: var(--pts-ui-ink) !important;
+  text-align: left;
+  text-overflow: ellipsis;
+  cursor: text;
+  user-select: all;
+}
+.supsystic-plugin .pts-codes .pts-code code:focus {
+  border-color: var(--pts-ui-accent);
+  outline: none;
+}
+.supsystic-plugin .pts-code-copy {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--pts-ui-line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--pts-ui-muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.supsystic-plugin .pts-code-copy:hover,
+.supsystic-plugin .pts-code-copy:focus-visible,
+.supsystic-plugin .pts-code-copy.is-done {
+  border-color: var(--pts-ui-accent);
+  color: var(--pts-ui-accent);
+  outline: none;
+}
+.supsystic-plugin .pts-code-copy .fa {
+  font-size: 12px;
 }

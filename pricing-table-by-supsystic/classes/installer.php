@@ -163,21 +163,12 @@ class installerPts
     }
     self::initBaseTables();
     installerDbUpdaterPts::runUpdate();
-    if ($current_version && !self::$_firstTimeActivated) {
-      self::setUsed();
+    if (self::$_firstTimeActivated) {
+      // the first install: the next admin page is the Overview (supsystic_promoPts::redirectAfterInstall)
+      set_transient('pts_first_run_overview', 1, MINUTE_IN_SECONDS);
     }
     update_option($wpPrefix . PTS_DB_PREF . 'db_version', PTS_VERSION);
     add_option($wpPrefix . PTS_DB_PREF . 'db_installed', 1);
-  }
-  public static function setUsed()
-  {
-    update_option(PTS_DB_PREF . 'plug_was_used', 1);
-  }
-  public static function isUsed()
-  {
-    // No welcome page for now
-    return true;
-    return (int) get_option(PTS_DB_PREF . 'plug_was_used');
   }
   public static function delete()
   {

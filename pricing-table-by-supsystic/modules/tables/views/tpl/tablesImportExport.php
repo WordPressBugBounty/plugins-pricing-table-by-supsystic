@@ -10,15 +10,29 @@
 		</div>
 		<div class="supsystic-imex-tab-content">
 			<div class="supsystic-imex-export-page supsystic-imex-page">
-				<ul id="ptsPagesTblNavBtnsShell" class="supsystic-bar-controls">
-					<li title="<?php _e('Search', 'pricing-table-by-supsystic'); ?>">
-						<input id="ptsPagesTblSearchTxt" type="text" name="tbl_search" placeholder="<?php _e('Search', 'pricing-table-by-supsystic'); ?>">
-					</li>
-				</ul>
-				<div id="ptsPagesTblNavShell" class="supsystic-tbl-pagination-shell"></div>
-				<div style="clear: both;"></div>
-				<hr />
-				<div id="ptsPagesTblNav"></div>
+				<div class="pts-list-bar">
+					<ul id="ptsPagesTblNavBtnsShell" class="supsystic-bar-controls">
+						<li title="<?php _e('Search', 'pricing-table-by-supsystic'); ?>">
+							<input id="ptsPagesTblSearchTxt" type="text" name="tbl_search" placeholder="<?php _e('Search', 'pricing-table-by-supsystic'); ?>">
+						</li>
+					</ul>
+					<?php // the pages of the list, as on the list of tables (admin.tables.list.js) ?>
+					<div class="pts-pager" data-pts-pager hidden>
+						<span class="pts-pager-info" aria-live="polite"></span>
+						<span class="pts-pager-controls">
+							<button type="button" class="pts-page-btn" data-pts-page="prev" title="<?php esc_attr_e('Previous', 'pricing-table-by-supsystic'); ?>" aria-label="<?php esc_attr_e('Previous', 'pricing-table-by-supsystic'); ?>"><i class="fa fa-angle-left" aria-hidden="true"></i></button>
+							<span class="pts-page-numbers"></span>
+							<button type="button" class="pts-page-btn" data-pts-page="next" title="<?php esc_attr_e('Next', 'pricing-table-by-supsystic'); ?>" aria-label="<?php esc_attr_e('Next', 'pricing-table-by-supsystic'); ?>"><i class="fa fa-angle-right" aria-hidden="true"></i></button>
+							<select class="pts-per-page" aria-label="<?php esc_attr_e('Tables per page', 'pricing-table-by-supsystic'); ?>">
+								<option value="10" selected>10</option>
+								<option value="20">20</option>
+								<option value="50">50</option>
+								<option value="100">100</option>
+							</select>
+						</span>
+					</div>
+				</div>
+				<div id="ptsPagesTblNav" class="pts-grid-pager-off"></div>
 				<div class="imex-description">
 					<?php esc_html_e('In order to export tables - choose the table, that you want to export and click Export button in the right bottom corner. Copy the code. Then go to another site to Pricing table plugin at Tables Import/Export tab. Paste the code on Import tab. Click Import button in the right bottom corner.', 'pricing-table-by-supsystic'); ?>
 				</div>

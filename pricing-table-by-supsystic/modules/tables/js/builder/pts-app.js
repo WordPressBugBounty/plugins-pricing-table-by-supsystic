@@ -332,6 +332,10 @@
   try {
     if (localStorage.getItem('ptsBuilderTheme') === 'dark') setTheme('dark');
   } catch (e) {}
+  // one choice with the plugin pages: the light / dark switch of their top bar in another tab changes it here too
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'ptsBuilderTheme') setTheme(e.newValue === 'dark' ? 'dark' : 'light');
+  });
   function postAction(action, fields) {
     var fd = new FormData();
     fd.append('mod', 'tables');

@@ -8,7 +8,7 @@
 class designPts extends modulePts
 {
   // Bumped when the files change, so browsers do not keep the old ones
-  const ASSETS_VERSION = 'ds-23';
+  const ASSETS_VERSION = 'ds-32';
   public function init()
   {
     parent::init();
@@ -24,6 +24,8 @@ class designPts extends modulePts
     }
     $version = PTS_VERSION . '-' . self::ASSETS_VERSION;
     wp_enqueue_style('pts-admin-design', $this->getModPath() . 'css/admin.css', [], $version);
+    // The dark look of the pages (the light / dark switch of the top bar, one choice with the builder)
+    wp_enqueue_style('pts-admin-dark', $this->getModPath() . 'css/dark.css', ['pts-admin-design'], $version);
     wp_enqueue_script('pts-admin-design', $this->getModPath() . 'js/admin.js', ['jquery'], $version, true);
   }
 }

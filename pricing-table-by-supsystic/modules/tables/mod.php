@@ -114,7 +114,8 @@ class tablesPts extends modulePts
   public function addAdminTab($tabs)
   {
     $tabs[$this->getCode() . '_add_new'] = [
-      'label' => __('Add New Table', 'pricing-table-by-supsystic'),
+      // the short names of the rail of Photo Gallery
+      'label' => __('Add new', 'pricing-table-by-supsystic'),
       'callback' => [$this, 'getAddNewTabContent'],
       'fa_icon' => 'fa-plus-circle',
       'sort_order' => 10,
@@ -129,16 +130,17 @@ class tablesPts extends modulePts
       'add_bread' => $this->getCode(),
     ];
     $tabs[$this->getCode()] = [
-      'label' => __('Show All Tables', 'pricing-table-by-supsystic'),
+      'label' => __('Tables', 'pricing-table-by-supsystic'),
       'callback' => [$this, 'getTabContent'],
       'fa_icon' => 'fa-list',
       'sort_order' => 20,
     ];
     $tabs[$this->getCode() . '_import_export'] = [
-      'label' => __('Tables Import / Export', 'pricing-table-by-supsystic'),
+      'label' => __('Import / Export', 'pricing-table-by-supsystic'),
       'callback' => [$this, 'getImportExportTab'],
       'fa_icon' => 'fa-upload',
-      'sort_order' => 30,
+      // before Settings, as the sections of Photo Gallery come before its Advanced Settings
+      'sort_order' => 25,
     ];
     return $tabs;
   }
@@ -226,6 +228,13 @@ class tablesPts extends modulePts
         'woo' => class_exists('WooCommerce'),
         'pro' => (bool) framePts::_()->getModule('supsystic_promo')->isPro(),
       ]);
+      // a table with a switch: the switch puts its options into the page through the lists of the save
+      foreach ($tables as $t) {
+        if (is_array($t) && isset($t['html']) && is_string($t['html']) && strpos($t['html'], 'data-toggle-') !== false) {
+          framePts::_()->addJSVar('frontend.pts.base', 'ptsHtmlRules', reqPts::frontHtmlRules());
+          break;
+        }
+      }
     }
   }
   public function showPriceTable($params)

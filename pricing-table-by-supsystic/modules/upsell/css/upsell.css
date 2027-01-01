@@ -368,9 +368,9 @@ a.pts-pro-tag {
   padding: 1px 8px;
   border: 0;
   border-radius: 999px;
-  /* the PRO mark in the Supsystic look (as in Data Tables and Photo Gallery): navy, cyan letters */
-  background: linear-gradient(145deg, #26384c 0%, #1d2b3c 100%);
-  color: #7ff8ef !important;
+  /* the PRO mark of Photo Gallery 1.25.0: solid teal, white letters */
+  background: #2bc4c6;
+  color: #ffffff !important;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -380,7 +380,7 @@ a.pts-pro-tag {
 }
 .supsystic-plugin a.pts-pro-tag:hover,
 a.pts-pro-tag:hover {
-  background: linear-gradient(145deg, #314861 0%, #26384c 100%);
+  background: #0b7f88;
   color: #ffffff !important;
 }
 .pts-pro-tag .fa {
@@ -981,4 +981,211 @@ a.pts-pro-tag:hover {
     max-width: none;
     width: 100%;
   }
+}
+
+/* =====================================================================================================================
+   The PRO windows, the PRO notes and the PRO card in the light look of Photo Gallery 1.25.0: a light head with the
+   teal PRO badge, the teal main action of the builders, quiet rows; dark in the dark look of the pages and the builder
+   ===================================================================================================================== */
+.pts-up {
+  --pts-up-ink: #13202e;
+  --pts-up-text: #334155;
+  --pts-up-muted: #5f6f84;
+  --pts-up-line: #e2e8f0;
+  --pts-up-teal: #0b7f88;
+  --pts-up-soft: #e6f6f7;
+  --pts-up-panel: #fff;
+  --pts-up-hero: linear-gradient(135deg, #e6f6f7 0%, #f8fafc 55%, #fff 100%);
+  background: var(--pts-up-panel);
+}
+.pts-up .pts-up-hero {
+  border-bottom: 1px solid var(--pts-up-line);
+  background: var(--pts-up-hero);
+  color: var(--pts-up-text);
+}
+.pts-up .pts-up-eyebrow,
+.pts-up-card-eyebrow {
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: #2bc4c6;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+.pts-up .pts-up-head h2 {
+  color: var(--pts-up-ink);
+}
+.pts-up .pts-up-head p {
+  color: var(--pts-up-muted);
+}
+.pts-up .pts-up-close {
+  background: rgba(15, 23, 42, 0.06);
+  color: #475569;
+}
+.pts-up .pts-up-close:hover,
+.pts-up .pts-up-close:focus-visible {
+  background: rgba(15, 23, 42, 0.12);
+  color: #13202e;
+}
+a.pts-up-cta,
+.supsystic-plugin a.pts-up-cta {
+  background: #0b7f88;
+  box-shadow: 0 10px 22px -12px rgba(11, 127, 136, 0.8);
+  color: #fff;
+  text-shadow: none;
+}
+a.pts-up-cta:hover,
+a.pts-up-cta:focus,
+.supsystic-plugin a.pts-up-cta:hover,
+.supsystic-plugin a.pts-up-cta:focus {
+  background: #0b6b73;
+  color: #fff;
+}
+a.pts-up-cta:focus-visible {
+  outline-color: #0b7f88;
+}
+.pts-up-icon {
+  background: linear-gradient(135deg, #2bc4c6 0%, #0b7f88 100%);
+  box-shadow: 0 16px 34px -16px rgba(11, 127, 136, 0.7);
+  color: #fff;
+}
+.pts-up-uses span {
+  background: var(--pts-up-soft);
+  color: var(--pts-up-teal);
+}
+.pts-up-more button {
+  background: var(--pts-up-panel);
+}
+/* the scenes: the teal of the plugin pages */
+.pts-up-badge {
+  background: #2bc4c6;
+}
+.pts-up-role.is-on .pts-up-role-sw {
+  background: #0b7f88;
+}
+.pts-up-col-btn,
+.pts-up-switch-knob {
+  background: #13202e;
+}
+.pts-up-col.is-accent .pts-up-col-btn {
+  background: #0b7f88;
+}
+
+/* PRO notes: a light teal note with the teal PRO mark */
+.pts-pro-note {
+  border: 1px solid #bfe7ea;
+  background: linear-gradient(135deg, #e6f6f7 0%, #f8fafc 70%);
+  box-shadow: none;
+  color: #334155;
+}
+.pts-pro-note-icon {
+  background: #2bc4c6;
+  box-shadow: none;
+}
+.pts-pro-note-text {
+  color: #334155;
+}
+.pts-pro-note-tag {
+  border: 0;
+  border-radius: 4px;
+  background: #2bc4c6;
+  color: #fff;
+}
+.supsystic-plugin .pts-pro-note a.pts-pro-note-more,
+.pts-pro-note a.pts-pro-note-more {
+  border: 1px solid #0b7f88;
+  background: #fff;
+  color: #0b7f88 !important;
+}
+.supsystic-plugin .pts-pro-note a.pts-pro-note-more:hover,
+.supsystic-plugin .pts-pro-note a.pts-pro-note-more:focus,
+.pts-pro-note a.pts-pro-note-more:hover,
+.pts-pro-note a.pts-pro-note-more:focus {
+  background: #0b7f88;
+  color: #fff !important;
+}
+.pts-pro-note a.pts-pro-note-more:focus-visible {
+  outline-color: #0b7f88;
+}
+
+/* The PRO card of the old table editor: a light card */
+.supsystic-plugin .pts-ed .pts-ed-card.pts-up-card {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #334155;
+}
+.supsystic-plugin .pts-up-card-head h3 {
+  color: #13202e;
+}
+.supsystic-plugin .pts-up-card-head p {
+  color: #5f6f84;
+}
+.pts-up-card-grid button {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #13202e;
+}
+.pts-up-card-grid button:hover,
+.pts-up-card-grid button:focus-visible {
+  border-color: #0b7f88;
+  background: #e6f6f7;
+}
+.pts-up-card-grid .fa {
+  color: #0b7f88 !important;
+}
+
+/* Dark look (the pages: html.pts-ui-dark; the builder: html[data-theme=dark]); the scene keeps the page it shows */
+html.pts-ui-dark .pts-up,
+html[data-theme='dark'] .pts-up {
+  --pts-up-ink: #f2f6fa;
+  --pts-up-text: #c9d4e0;
+  --pts-up-muted: #8fa0b3;
+  --pts-up-line: #223040;
+  --pts-up-teal: #2bb3bd;
+  --pts-up-soft: #11343a;
+  --pts-up-panel: #121b25;
+  --pts-up-hero: linear-gradient(135deg, #11343a 0%, #18232f 60%, #121b25 100%);
+  box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.8);
+}
+html.pts-ui-dark .pts-up .pts-up-close,
+html[data-theme='dark'] .pts-up .pts-up-close {
+  background: rgba(255, 255, 255, 0.08);
+  color: #c9d4e0;
+}
+html.pts-ui-dark .pts-up .pts-up-close:hover,
+html[data-theme='dark'] .pts-up .pts-up-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+html.pts-ui-dark .pts-up-uses span,
+html[data-theme='dark'] .pts-up-uses span {
+  color: #48c8d1;
+}
+html.pts-ui-dark .pts-up .pts-up-demo,
+html[data-theme='dark'] .pts-up .pts-up-demo {
+  border-color: #223040;
+}
+html.pts-ui-dark .pts-pro-note,
+html[data-theme='dark'] .pts-pro-note {
+  border-color: #1d4a50;
+  background: linear-gradient(135deg, #11343a 0%, #18232f 70%);
+  color: #c9d4e0;
+}
+html.pts-ui-dark .pts-pro-note-text,
+html[data-theme='dark'] .pts-pro-note-text {
+  color: #c9d4e0;
+}
+html.pts-ui-dark .pts-pro-note a.pts-pro-note-more,
+html[data-theme='dark'] .pts-pro-note a.pts-pro-note-more {
+  border-color: #2bb3bd;
+  background: transparent;
+  color: #48c8d1 !important;
+}
+html.pts-ui-dark .pts-pro-note a.pts-pro-note-more:hover,
+html.pts-ui-dark .pts-pro-note a.pts-pro-note-more:focus,
+html[data-theme='dark'] .pts-pro-note a.pts-pro-note-more:hover,
+html[data-theme='dark'] .pts-pro-note a.pts-pro-note-more:focus {
+  background: #2bb3bd;
+  color: #04191b !important;
 }

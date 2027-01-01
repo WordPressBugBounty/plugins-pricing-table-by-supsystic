@@ -32,11 +32,7 @@ class optionsPts extends modulePts
   }
   public function getAdminPage()
   {
-    if (installerPts::isUsed()) {
-      return $this->getView()->getAdminPage();
-    } else {
-      return framePts::_()->getModule('supsystic_promo')->showWelcomePage();
-    }
+    return $this->getView()->getAdminPage();
   }
   public function addAdminTab($tabs)
   {

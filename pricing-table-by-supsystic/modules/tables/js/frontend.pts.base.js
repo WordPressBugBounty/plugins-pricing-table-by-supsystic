@@ -433,21 +433,206 @@ ptsBlock_price_table.prototype._afterInitElements = function () {
 // A1 (stage 6): without PRO the free front end switches a switch of two options with buttons itself, the same way
 // as the PRO front end (replaceToggleHtml, reserveHeights in frontend.pro.tables.js); with PRO it leaves every switch
 // to PRO. Switches with more options, radio buttons or a list stay as they are without PRO.
+// Security (2027-01-01): the switch writes what its boxes keep into the page, so
+// - only the boxes of the printed table are read: the browser's HTML parser copies an unclosed <a>, <b>, <font>… of a
+//   post (with all its attributes) into the table that follows it, so a box that is one of these "formatting
+//   elements" is never ours (ours are <div>s);
+// - what a box keeps is read as the builder writes it (a fixed set of fields, strings only) and goes into the page as
+//   nodes built here: the tags, attributes and link protocols the save of a table lets through (reqPts::getAllowedHtml,
+//   the site's own lists in window.ptsHtmlRules), links and form addresses only with an allowed protocol, no event
+//   handlers, no scripts.
+var ptsTogSafe = (function () {
+  var set = function (s, o) {
+      o = o || {};
+      String(s || '')
+        .split(/\s+/)
+        .forEach(function (k) {
+          if (k) o[k.toLowerCase()] = 1;
+        });
+      return o;
+    },
+    // the formatting elements of the HTML parser (the only ones it copies)
+    COPIED = set('a b big code em font i nobr s small strike strong tt u'),
+    // what the save of a table lets through (reqPts::getAllowedHtml of WordPress 7.1, 2027-01-01), and a few more;
+    // the page adds the site's own lists (window.ptsHtmlRules)
+    TAGS =
+      'a abbr acronym address annotation area article aside audio b bdi bdo big blockquote body br button canvas caption center cite code col colgroup data datalist dd del details dfn dialog div dl dt em fieldset figcaption figure font footer form h1 h2 h3 h4 h5 h6 head header hgroup hr html i iframe img input ins kbd label legend li link main map mark math menclose menu merror meter mfrac mi mmultiscripts mn mo mover mpadded mphantom mprescripts mroot mrow ms mspace msqrt mstyle msub msubsup msup mtable mtd mtext mtr munder munderover nav nobr noscript object ol optgroup option output p picture pre progress q rb rp rt rtc ruby s samp search section select semantics small source span strike strong style sub summary sup svg table tbody td template textarea tfoot th thead time title tr track tt u ul var video wbr',
+    ATTRS =
+      'abbr accent accentunder accept accept-charset accesskey action align allow allowfullscreen alt async autocapitalize autocomplete autofocus autoplay axis bgcolor border cellpadding cellspacing char charoff charset checked cite class clear closedby color cols colspan columnalign columnlines columnspacing columnspan command commandfor content contenteditable controls coords crossorigin data datetime decoding default defer depth dir dirname disabled display displaystyle download draggable encoding enctype enterkeyhint face fence for form formaction formenctype formmethod formnovalidate formtarget frame frameborder framespacing headers height hidden high href hreflang hspace id inputmode integrity ismap kind label lang largeop linethickness list loading longdesc loop low lspace mathbackground mathcolor mathsize mathvariant max maxlength maxsize media method min minlength minsize movablelimits multiple muted name nohref noshade notation novalidate nowrap open optimum pattern placeholder playsinline popover popovertarget popovertargetaction poster preload readonly referrerpolicy rel required resize rev reversed role rowalign rowlines rows rowspacing rowspan rspace rules sandbox scope scriptlevel selected separator shape size sizes slot span spellcheck src srclang srcset start step stretchy style summary symmetric tabindex target title translate type usemap valign value voffset vspace width wrap xml:lang',
+    PROTOCOLS = 'http https ftp ftps mailto news irc irc6 ircs gopher nntp feed telnet mms rtsp sms svn tel fax xmpp webcal urn',
+    // never, whatever a list says: left out with what is in them
+    DROP = set('script base meta embed applet param frame frameset noframes noembed portal xmp plaintext listing'),
+    NO_ATTRS = set('srcdoc http-equiv is'),
+    NO_PROTOCOLS = set('javascript vbscript livescript mocha data blob filesystem'),
+    // attributes with an address: their protocol is checked
+    URLS = set('href src action formaction cite poster data background longdesc codebase ping manifest xlink:href'),
+    // simple pictures in svg: shapes and gradients (no links, scripts, animations, foreign content or references)
+    SVG = set('svg g path circle ellipse line polyline polygon rect title desc defs lineargradient radialgradient stop clippath mask symbol'),
+    SVG_ATTRS = set(
+      'viewbox fill stroke stroke-width stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray stroke-dashoffset fill-rule clip-rule clip-path mask opacity fill-opacity stroke-opacity d cx cy r rx ry x y x1 y1 x2 y2 points transform offset stop-color stop-opacity gradientunits gradienttransform preserveaspectratio focusable xmlns version'
+    ),
+    FIELDS = ['type', 'd_type', 'html', 'text', 'href', 'style', 'src', 'icon', 'bgcolor', 'bgcolor_to', 'bgcolor_elements'],
+    LINK = ['href', 'target', 'rel', 'title'],
+    XHTML = 'http://www.w3.org/1999/xhtml',
+    SVG_NS = 'http://www.w3.org/2000/svg',
+    MATH_NS = 'http://www.w3.org/1998/Math/MathML',
+    rules = null,
+    inert = null;
+  /** The lists: the ones above and the site's own (the save of a table uses the site's WordPress lists) */
+  var R = function () {
+    if (rules) return rules;
+    var site = typeof window.ptsHtmlRules === 'object' && window.ptsHtmlRules ? window.ptsHtmlRules : {};
+    rules = {
+      tags: set(site.tags, set(TAGS)),
+      attrs: set(site.attrs, set(ATTRS)),
+      protocols: set(site.protocols, set(PROTOCOLS)),
+    };
+    Object.keys(DROP).forEach(function (k) {
+      delete rules.tags[k];
+    });
+    Object.keys(NO_PROTOCOLS).forEach(function (k) {
+      delete rules.protocols[k];
+    });
+    return rules;
+  };
+  var doc = function () {
+    if (inert === null) {
+      try {
+        inert = document.implementation.createHTMLDocument('');
+      } catch (e) {
+        inert = false;
+      }
+    }
+    return inert;
+  };
+  /** A link or picture address, or null when its protocol is not allowed (javascript:, data: outside a picture…) */
+  var url = function (v, isImg) {
+    var s = String(v == null ? '' : v).trim(),
+      // browsers ignore spaces and control characters in a protocol
+      m = /^([a-z][a-z0-9+.-]*):/i.exec(s.replace(/[\u0000-\u0020\u007f-\u009f]+/g, ''));
+    if (!m) return s;
+    var p = m[1].toLowerCase();
+    if (R().protocols[p]) return s;
+    return isImg && p === 'data' && /^data:image\/(png|gif|jpe?g|webp|avif|bmp|svg\+xml)[;,]/i.test(s.replace(/[\u0000-\u0020]+/g, '')) ? s : null;
+  };
+  /** Entities of a value decoded, as the HTML parser did when the value went into the page inside an attribute */
+  var ent = function (v) {
+    var s = String(v == null ? '' : v),
+      d = s.indexOf('&') < 0 ? null : doc();
+    if (!d) return s;
+    var box = d.createElement('div');
+    box.innerHTML = '<i title="' + s.replace(/"/g, '&quot;') + '"></i>';
+    return box.firstChild ? box.firstChild.getAttribute('title') : s;
+  };
+  var clean = function (node) {
+    var r = R();
+    Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) return;
+      if (n.nodeType !== 1) {
+        node.removeChild(n);
+        return;
+      }
+      var tag = String(n.localName || n.nodeName).toLowerCase(),
+        ns = n.namespaceURI,
+        svg = ns === SVG_NS;
+      // html and MathML by the lists; svg only its shapes; anything else (another namespace, a script…) goes
+      if ((ns !== XHTML && ns !== MATH_NS && !svg) || (svg ? !SVG[tag] : DROP[tag] || (ns === MATH_NS && !r.tags[tag]))) {
+        node.removeChild(n);
+        return;
+      }
+      // an embedded object only as WordPress allows it in a post: a PDF file (else it keeps no address)
+      if (ns === XHTML && tag === 'object' && !(String(n.getAttribute('type')).toLowerCase() === 'application/pdf' && /\.pdf([?#]|$)/i.test(String(n.getAttribute('data'))) && url(n.getAttribute('data')))) {
+        ['data', 'type', 'codebase', 'classid', 'archive'].forEach(function (k) {
+          n.removeAttribute(k);
+        });
+      }
+      clean(n);
+      if (tag === 'template' && n.content) clean(n.content);
+      if (ns === XHTML && !r.tags[tag]) {
+        while (n.firstChild) node.insertBefore(n.firstChild, n);
+        node.removeChild(n);
+        return;
+      }
+      Array.prototype.slice.call(n.attributes).forEach(function (a) {
+        var name = a.name.toLowerCase(),
+          ok = !/^on/.test(name) && !NO_ATTRS[name] && (r.attrs[name] || (svg && SVG_ATTRS[name]) || /^aria-[a-z-]+$/.test(name) || /^data-[a-z0-9_.:-]+$/.test(name));
+        // a picture may be a data: image (an img, an image button, a source of a picture, the poster of a video)
+        if (ok && URLS[name]) ok = url(a.value, tag === 'img' || tag === 'input' || tag === 'source' || name === 'poster') !== null;
+        if (!ok) n.removeAttribute(a.name);
+      });
+    });
+  };
+  /** The HTML of a box as nodes of the page, filtered */
+  var html = function (h) {
+    var out = document.createDocumentFragment(),
+      d = doc();
+    h = h == null ? '' : String(h);
+    if (h === '') return out;
+    if (!d) {
+      out.appendChild(document.createTextNode(h));
+      return out;
+    }
+    // an inert document: nothing in it runs or loads
+    var box = d.createElement('div');
+    box.innerHTML = h;
+    clean(box);
+    Array.prototype.forEach.call(box.childNodes, function (n) {
+      out.appendChild(document.importNode(n, true));
+    });
+    return out;
+  };
+  return {
+    url: url,
+    ent: ent,
+    html: html,
+    /** One box of the printed table (not a copy the parser made of a post's element) */
+    own: function (el) {
+      return !!el && el.nodeType === 1 && !COPIED[String(el.localName || el.nodeName).toLowerCase()];
+    },
+    /** The data of a box: the fields the builder writes, strings only */
+    data: function (j) {
+      var d = {};
+      if (!j || typeof j !== 'object') return d;
+      FIELDS.forEach(function (k) {
+        if (typeof j[k] === 'string' || typeof j[k] === 'number') d[k] = String(j[k]);
+      });
+      ['type', 'd_type'].forEach(function (k) {
+        if (d[k] !== undefined && !/^[\w-]{0,40}$/.test(d[k])) delete d[k];
+      });
+      if (j.link && typeof j.link === 'object' && !Array.isArray(j.link)) {
+        d.link = {};
+        LINK.forEach(function (k) {
+          if (typeof j.link[k] === 'string' || typeof j.link[k] === 'number') d.link[k] = String(j.link[k]);
+        });
+      }
+      return d;
+    },
+    /** Sets the content of every element of a jQuery set */
+    fill: function ($els, make) {
+      $els.each(function () {
+        jQuery(this).empty();
+        this.appendChild(make());
+      });
+    },
+  };
+})();
 function ptsTogDecode(raw) {
   var j = '';
+  if (typeof raw !== 'string' || raw === '') return {};
   try {
     j = JSON.parse(decodeURIComponent(escape(atob(raw))));
   } catch (e) {
     j = '';
   }
-  if (j === '') {
+  // tables saved before 1.13 may keep plain JSON
+  if (j === '' && raw.charAt(0) === '{') {
     try {
       j = JSON.parse(raw);
     } catch (e) {
       j = '';
     }
   }
-  return j === '' || j === null || typeof j !== 'object' ? {} : j;
+  return ptsTogSafe.data(j);
 }
 function ptsTogButton(ptsEl, d) {
   ptsEl.attr({
@@ -458,10 +643,42 @@ function ptsTogButton(ptsEl, d) {
   });
   ptsEl.removeAttr('data-icon');
   ptsEl.attr('class', 'ptsEl ptsElInput ptsActBtn');
-  ptsEl.html('<a href="' + (d.href || '#') + '" class="ptsEditArea ptsInputShell" style="' + (d.style !== undefined && d.style !== null ? d.style : 'color: #fff') + '" contenteditable="false">' + (d.text || '') + '</a>');
+  ptsTogSafe.fill(ptsEl, function () {
+    var a = document.createElement('a');
+    a.setAttribute('href', ptsTogSafe.url(ptsTogSafe.ent(d.href)) || '#');
+    a.className = 'ptsEditArea ptsInputShell';
+    a.setAttribute('style', ptsTogSafe.ent(d.style !== undefined ? d.style : 'color: #fff'));
+    a.setAttribute('contenteditable', 'false');
+    a.appendChild(ptsTogSafe.html(d.text || ''));
+    return a;
+  });
+}
+function ptsTogImage(ptsEl, d) {
+  ptsTogSafe.fill(ptsEl, function () {
+    var area = document.createElement('div'),
+      img = document.createElement('img'),
+      top = img,
+      l = d.link;
+    area.className = 'ptsElArea';
+    img.setAttribute('src', ptsTogSafe.url(ptsTogSafe.ent(d.src), true) || '');
+    img.setAttribute('style', ptsTogSafe.ent(d.style || ''));
+    img.setAttribute('alt', '');
+    if (l) {
+      top = document.createElement('a');
+      top.setAttribute('href', ptsTogSafe.url(ptsTogSafe.ent(l.href)) || '#');
+      if (l.target) top.setAttribute('target', ptsTogSafe.ent(l.target));
+      if (l.rel) top.setAttribute('rel', ptsTogSafe.ent(l.rel));
+      if (l.title) top.setAttribute('title', ptsTogSafe.ent(l.title));
+      top.className = 'ptsLink';
+      top.appendChild(img);
+    }
+    area.appendChild(top);
+    return area;
+  });
 }
 function ptsTogApply(table, key) {
   table.find('.ptsToggle .ptsTog').each(function () {
+    if (!ptsTogSafe.own(this)) return;
     var ptsTog = jQuery(this),
       d = ptsTogDecode(ptsTog.attr('data-toggle-' + key));
     var ptsEl = ptsTog.find('.ptsEl');
@@ -475,7 +692,9 @@ function ptsTogApply(table, key) {
       case 'table_cell_icon':
         ptsEl.attr('data-type', 'icon');
         ptsEl.attr('class', 'ptsIcon ptsEl ptsElInput');
-        ptsEl.html(d.html || '');
+        ptsTogSafe.fill(ptsEl, function () {
+          return ptsTogSafe.html(d.html);
+        });
         if (d.icon) ptsEl.attr('data-icon', d.icon);
         break;
       case 'table_cell_img':
@@ -483,19 +702,16 @@ function ptsTogApply(table, key) {
         ptsEl.attr('data-type', 'img');
         ptsEl.removeAttr('data-icon');
         ptsEl.attr('class', 'ptsEl ptsElImg ptsElWithArea');
-        var img = '<img src="' + (d.src || '') + '" style="' + (d.style || '') + '" alt="">';
-        if (d.link) {
-          img =
-            '<a href="' + (d.link.href || '#') + '"' + (d.link.target ? ' target="' + d.link.target + '"' : '') + (d.link.rel ? ' rel="' + d.link.rel + '"' : '') + (d.link.title ? ' title="' + d.link.title + '"' : '') + ' class="ptsLink">' + img + '</a>';
-        }
-        ptsEl.html('<div class="ptsElArea">' + img + '</div>');
+        ptsTogImage(ptsEl, d);
         ptsEl.removeAttr('contenteditable');
         break;
       default:
         ptsEl.attr('data-type', 'txt');
         ptsEl.removeAttr('data-icon');
         ptsEl.attr({ class: 'ptsEl mce-content-body', contenteditable: 'false', spellcheck: 'false' });
-        ptsEl.html(d.html || '');
+        ptsTogSafe.fill(ptsEl, function () {
+          return ptsTogSafe.html(d.html);
+        });
         break;
     }
     if (d.type == 'btn' && d.d_type == 'txt') {

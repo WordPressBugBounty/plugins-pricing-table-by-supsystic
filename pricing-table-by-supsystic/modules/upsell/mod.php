@@ -9,7 +9,7 @@
  */
 class upsellPts extends modulePts
 {
-  const ASSETS_VERSION = 'up-9';
+  const ASSETS_VERSION = 'up-11';
   // Pricing Tables is sold on its own again (the user, 2026-12-25): nothing in the plugin leads to Data Tables any
   // more (the banner, its fold, the move and the code of 1.13–1.14.2 are gone). The user meta pts_dt_banner_folded
   // of those versions stays as it is.

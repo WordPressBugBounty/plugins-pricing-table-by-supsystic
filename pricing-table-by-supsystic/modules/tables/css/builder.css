@@ -1,17 +1,18 @@
 /* Builder shell (mockup). Light / dark tokens, fixed panels, overlay "spots" over the canvas. */
 :root, [data-theme='light'] {
-  --app: #eef1f8; --surf: #ffffff; --surf2: #f6f8fc; --surf3: #eef1f8; --line: #e1e6f0; --line2: #cfd6e4;
-  --txt: #1e293b; --mut: #64748b; --mut2: #94a3b8; --acc: #4f46e5; --acc2: #6366f1; --acct: #fff; --accs: #eef0ff;
-  --ok: #16a34a; --warn: #d97706; --bad: #dc2626; --pro: #b45309; --pros: #fff4e0;
-  --spot: #4f46e5; --spot2: rgba(79, 70, 229, 0.55); --stage: #e4e8f1; --shadow: 0 1px 2px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.08);
+  /* the colors of the builders of Photo Gallery: one Supsystic look, teal accent */
+  --app: #eef2f6; --surf: #ffffff; --surf2: #f8fafc; --surf3: #eef2f6; --line: #e2e8f0; --line2: #cbd5e1;
+  --txt: #13202e; --mut: #5f6f84; --mut2: #94a3b8; --acc: #0b7f88; --acc2: #0b6b73; --acct: #fff; --accs: #e6f6f7;
+  --ok: #16a34a; --warn: #d97706; --bad: #c2332f; --pro: #0b7f88; --pros: #e6f6f7;
+  --spot: #0b7f88; --spot2: rgba(11, 127, 136, 0.55); --stage: #e8edf2; --shadow: 0 1px 2px rgba(16, 32, 48, .06), 0 8px 24px rgba(16, 32, 48, .08);
   --kbd: #f1f5f9;
 }
 [data-theme='dark'] {
-  --app: #0b0e1a; --surf: #151a2c; --surf2: #1b2135; --surf3: #11152a; --line: #262d47; --line2: #343c5c;
-  --txt: #e5e9f5; --mut: #9aa3c4; --mut2: #6c7598; --acc: #818cf8; --acc2: #a5b4fc; --acct: #0b0e1a; --accs: #23284a;
-  --ok: #4ade80; --warn: #fbbf24; --bad: #f87171; --pro: #fbbf24; --pros: #2f2612;
-  --spot: #818cf8; --spot2: rgba(129, 140, 248, 0.6); --stage: #0f1324; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.45);
-  --kbd: #23293f;
+  --app: #0b1118; --surf: #121b25; --surf2: #18232f; --surf3: #0f1720; --line: #223040; --line2: #34465a;
+  --txt: #f2f6fa; --mut: #8fa0b3; --mut2: #6b7d92; --acc: #2bb3bd; --acc2: #48c8d1; --acct: #04191b; --accs: #11343a;
+  --ok: #4ade80; --warn: #fbbf24; --bad: #f07a75; --pro: #2bb3bd; --pros: #11343a;
+  --spot: #2bb3bd; --spot2: rgba(43, 179, 189, 0.6); --stage: #0b1118; --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+  --kbd: #18232f;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; }
@@ -31,8 +32,9 @@ kbd { font: 11px/1 Consolas, monospace; background: var(--kbd); border: 1px soli
 .tb:focus-visible, .btn:focus-visible, .seg button:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
 .tb:disabled { color: var(--mut2); cursor: default; opacity: .55; }
 .back { color: var(--mut); }
-.brand .logo { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; }
-.brand .logo img { display: block; width: 28px; height: 28px; object-fit: contain; }
+/* the Supsystic gear of the top bar of the plugin pages: the admin menu icon as a mask of the teal gradient */
+.brand .logo { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; background: linear-gradient(135deg, #2bc4c6 0%, #0b7f88 100%); -webkit-mask: url('../../../img/supsystic-adminbar.png') center / contain no-repeat; mask: url('../../../img/supsystic-adminbar.png') center / contain no-repeat; }
+.brand .logo img { display: block; width: 28px; height: 28px; object-fit: contain; opacity: 0; }
 .name { display: flex; align-items: center; gap: 2px; max-width: 260px; min-width: 80px; }
 .name-t { font-weight: 650; font-size: 14px; overflow: hidden; text-overflow: ellipsis; padding: 3px 6px; border-radius: 6px; outline: none; }
 .name-t[contenteditable='true'] { background: var(--surf2); box-shadow: inset 0 0 0 1.5px var(--acc); text-overflow: clip; }
@@ -125,11 +127,11 @@ kbd { font: 11px/1 Consolas, monospace; background: var(--kbd); border: 1px soli
 .otile.cur { border-color: var(--acc); box-shadow: inset 0 0 0 1px var(--acc); }
 .otile .new, .tag-new { position: absolute; top: 4px; right: 4px; font-size: 8.5px; font-weight: 800; letter-spacing: .04em; color: #fff; background: var(--ok); border-radius: 4px; padding: 1px 4px; }
 /* the PRO mark in the Supsystic look (as in Data Tables and Photo Gallery): navy, cyan letters */
-.otile .pro, .tag-pro { position: absolute; top: 4px; left: 4px; font-size: 9px; font-weight: 700; letter-spacing: .06em; line-height: 16px; color: #7ff8ef; background: linear-gradient(145deg, #26384c 0%, #1d2b3c 100%); border: 0; border-radius: 999px; padding: 0 7px; }
-[data-theme=dark] .otile .pro, [data-theme=dark] .tag-pro { box-shadow: inset 0 0 0 1px rgba(127, 248, 239, .28); }
+.otile .pro, .tag-pro { position: absolute; top: 4px; left: 4px; font-size: 9px; font-weight: 700; letter-spacing: .06em; line-height: 16px; color: #fff; background: #2bc4c6; border: 0; border-radius: 999px; padding: 0 7px; }
+[data-theme=dark] .otile .pro, [data-theme=dark] .tag-pro { color: #04191b; }
 .btn .tag-pro { margin-left: 6px; vertical-align: 1px; }
 .tag-pro, .tag-new { position: static; display: inline-block; vertical-align: 1px; margin-left: 4px; }
-.ed a.tag-pro, .ed a.tag-pro:visited { color: #7ff8ef; }
+.ed a.tag-pro, .ed a.tag-pro:visited { color: #fff; }
 a.tag-pro { text-decoration: none; cursor: pointer; transition: filter .15s ease, box-shadow .15s ease; }
 .ed a.tag-pro:hover, .ed a.tag-pro:focus-visible { color: #7ff8ef; filter: brightness(1.25); box-shadow: 0 0 0 2px color-mix(in srgb, #7ff8ef 35%, transparent); outline: none; }
 .ghost { position: fixed; z-index: 100; pointer-events: none; padding: 8px 12px; border-radius: 9px; background: var(--acc); color: #fff; font-weight: 700; box-shadow: var(--shadow); transform: translate(-50%, -120%); display: flex; align-items: center; gap: 8px; }
@@ -197,9 +199,9 @@ a.tag-pro { text-decoration: none; cursor: pointer; transition: filter .15s ease
 
 /* Canvas */
 .center { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--stage); }
-.statebanner { flex: 0 0 auto; display: none; align-items: center; gap: 10px; padding: 7px 14px; font-size: 12.5px; background: var(--pros); color: var(--txt); border-bottom: 1px solid color-mix(in srgb, var(--pro) 35%, transparent); }
+.statebanner { flex: 0 0 auto; display: none; align-items: center; gap: 10px; padding: 7px 14px; font-size: 12.5px; background: color-mix(in srgb, var(--warn) 12%, var(--surf)); color: var(--txt); border-bottom: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); }
 .statebanner.on { display: flex; }
-.statebanner i { color: var(--pro); }
+.statebanner i { color: var(--warn); }
 .scroll { flex: 1; overflow: auto; min-height: 0; position: relative; overscroll-behavior: contain; }
 .stage { position: relative; margin: 22px auto 40px; transition: width .18s ease; }
 .frame { background: #fff; border-radius: 10px; box-shadow: var(--shadow); overflow: hidden; }
@@ -332,7 +334,7 @@ a.tag-pro { text-decoration: none; cursor: pointer; transition: filter .15s ease
 .lp-res { display: none; margin: -4px 0 8px; max-height: 196px; overflow: auto; border: 1px solid var(--line2); border-radius: 7px; background: var(--surf2); }
 .lp-res.on { display: block; }
 .lp-res button { display: flex; width: 100%; gap: 8px; align-items: baseline; text-align: left; padding: 6px 8px; border: 0; background: none; color: var(--txt); font: inherit; font-size: 12.5px; cursor: pointer; }
-.lp-res button:hover, .lp-res button:focus { background: var(--sel, rgba(79,70,229,.12)); outline: none; }
+.lp-res button:hover, .lp-res button:focus { background: var(--sel, var(--accs)); outline: none; }
 .lp-res button b { flex: 1; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lp-res button small, .lp-res .lp-note { color: var(--mut); font-size: 11px; }
 .lp-res .lp-note { display: block; padding: 6px 8px; }
@@ -537,7 +539,7 @@ a.tag-pro { text-decoration: none; cursor: pointer; transition: filter .15s ease
 /* templates of the user (B6) */
 .tpl { position: relative; }
 .tpl .tpl-mine { display: flex; align-items: center; justify-content: center; height: 70px; font-size: 22px; opacity: .45; background: var(--surf2); border-radius: 6px; }
-.tpl .tag-mine { display: inline-block; padding: 0 5px; border-radius: 8px; background: #e0e7ff; color: #3730a3; font-size: 9px; line-height: 14px; vertical-align: middle; }
+.tpl .tag-mine { display: inline-block; padding: 0 5px; border-radius: 8px; background: var(--accs); color: var(--acc2); font-size: 9px; line-height: 14px; vertical-align: middle; }
 .tpl .tpl-del { position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border-radius: 50%; background: rgba(17, 24, 39, .7); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 11px; }
 .tpl .tpl-del:hover { background: #dc2626; }
 .mytpl { display: flex; flex-direction: column; gap: 6px; }

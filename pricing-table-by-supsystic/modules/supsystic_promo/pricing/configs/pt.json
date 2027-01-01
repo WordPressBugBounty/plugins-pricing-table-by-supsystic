@@ -1,0 +1,47 @@
+{
+  "plugin": "pt",
+  "product": "Pricing Tables PRO",
+  "current": "pt",
+  "coupon": "",
+  "currency": "$",
+  "defaultTier": 1,
+  "bundle": true,
+  "tiers": {
+    "1": {
+      "year": {
+        "price": 49,
+        "pid": 6029,
+        "renew": 39
+      },
+      "life": {
+        "price": 129,
+        "pid": 24161,
+        "updates": 39
+      }
+    },
+    "5": {
+      "year": {
+        "price": 99,
+        "pid": 6282,
+        "renew": 79
+      },
+      "life": {
+        "price": 249,
+        "pid": 24162,
+        "updates": 79
+      }
+    },
+    "100": {
+      "year": {
+        "price": 249,
+        "pid": 6283,
+        "renew": 199
+      },
+      "life": {
+        "price": 499,
+        "pid": 24163,
+        "updates": 199
+      }
+    }
+  }
+}

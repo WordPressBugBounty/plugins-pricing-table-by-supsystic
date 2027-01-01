@@ -4,7 +4,7 @@ Tags: pricing table, comparison table, price table, pricing plans, pricing
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.3
-Stable tag: 1.16.0
+Stable tag: 1.17.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,7 +41,8 @@ Unlimited tables, plans and rows are free.
 * Unsaved changes are kept when the tab closes and brought back next time
 * All your tables in one list, each with a live preview
 * Copy a table, rename it and copy its shortcode in one click
-* A light and a dark look for the builder
+* A light and a dark look for the builder and every page of the plugin, one choice for all of them
+* An Overview with what you made last, what is new in the latest version and the full changelog
 
 = Plans and prices =
 
@@ -254,6 +255,30 @@ Please report security issues through the [Patchstack Vulnerability Disclosure P
 == Changelog ==
 
 = 2026 =
+
+= 1.17.0 — December 30, 2026 =
+
+One look with Photo Gallery by Supsystic: a light top bar, a light or dark look for every page and a new Overview.
+
+* New: every page of the plugin in the look of the builder: a light top bar with the name of the page, the sections as a rail with line icons along the whole page, and the main buttons in teal.
+* New: a light / dark switch in the top bar. The choice is one for the pages and the builder, and another open tab follows it.
+* New: the dark look of every page: the list of tables, Settings, backups, Import / Export, the License page (PRO), the template library and the older dialogs.
+* New: the Overview, made again: what is new in the latest version, ready types to start from (plans, a Monthly / Yearly switch, comparisons, phone layouts), the tables you saved last with a live preview, what the plugin can do, help and a server check.
+* New: "What's new" shows the changelog of every version right in the plugin. The strip of the latest version closes with its cross until the next version.
+* New: without PRO, the Overview compares Free and PRO line by line and shows the licences and the Bundle.
+* New: the list of tables sorts by ID, name or date; the newest tables come first. The live preview of a table stands right before its name.
+* New: the list of tables shows the shortcode and the PHP code of every table, each with a copy button; a click on a code selects all of it.
+* New: the pages of the list over and under it, as in Photo Gallery: "1–10 / 32", the numbers of the pages and 10, 20, 50 or 100 tables a page. Under a long page the same bar with Add new and Delete selected.
+* Improved: the search of the list finds a table by a part of its name, and an emptied search shows all the tables again.
+* Improved: the preview of a template on the Add New Table page opens right under the top bar and fits the window; All templates goes back to the place of the list.
+* Improved: Settings as one column of sections, each with a light head.
+* Improved: the builder, its logo and the template library in the teal of the plugin pages, in the light and the dark look.
+* Improved: the PRO windows and notes in a light look, dark in the dark look.
+* Improved: the menu of the plugin has short names: Add new, Tables, Import / Export.
+* Improved: right after the first install the plugin opens its Overview.
+* Improved: the security of the Monthly / Yearly switch on the site: it changes only the parts of its own table and filters what it shows.
+* Fixed: the live previews of the list load after a new sort, page or search.
+* New: all of it in French, German, Spanish, Portuguese, Italian, Dutch, Polish, Japanese and Russian.
 
 = 1.16.0 — December 27, 2026 =
 

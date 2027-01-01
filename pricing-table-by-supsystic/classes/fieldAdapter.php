@@ -188,7 +188,7 @@ class fieldAdapterPts
         self::$countries = self::getCachedCountries();
       }
       if ($notSelected) {
-        $options[$notSelected][0] = is_bool($notSelected) ? __('Not selected', 'pricing-table-by-supsystic') : __($notSelected);
+        $options[$notSelected][0] = is_bool($notSelected) ? __('Not selected', 'pricing-table-by-supsystic') : __($notSelected, 'pricing-table-by-supsystic');
       }
       foreach (self::$countries as $c) {
         $options[$notSelected][$c['id']] = $c['name'];
@@ -207,7 +207,7 @@ class fieldAdapterPts
       if ($notSelected) {
         $notSelectedLabel = is_bool($notSelected) ? __('Not selected', 'pricing-table-by-supsystic') : $notSelected;
         $options[$notSelected][0] = [
-          'name' => __($notSelectedLabel),
+          'name' => __($notSelectedLabel, 'pricing-table-by-supsystic'),
           'country_id' => null,
         ];
       }
@@ -236,7 +236,7 @@ class fieldAdapterPts
     $output = '';
     if (!empty($params->attr)) {
       foreach ($params->attr as $key => $value) {
-        $output .= __($key) . ':<br />';
+        $output .= __($key, 'pricing-table-by-supsystic') . ':<br />';
         $output .=
           htmlPts::text('params[attr][' . $key . ']', [
             'value' => $value,

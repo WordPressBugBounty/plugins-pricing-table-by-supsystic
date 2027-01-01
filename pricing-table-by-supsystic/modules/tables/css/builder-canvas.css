@@ -11,7 +11,7 @@ body.pts-canvas *, body.pts-canvas *::before, body.pts-canvas *::after { box-siz
 /* A plan with a schedule is hidden by the site CSS until the PRO script checks the dates: the builder always shows it */
 body.pts-canvas .ptsCol[data-enb-schedule='1'] { display: block; }
 body.pts-canvas [contenteditable='true'] { outline: none; cursor: text; }
-body.pts-canvas [contenteditable='true'] ::selection { background: rgba(79, 70, 229, 0.28); }
+body.pts-canvas [contenteditable='true'] ::selection { background: rgba(11, 127, 136, 0.25); }
 body.pts-canvas .ptsCol, body.pts-canvas .ptsCol * { cursor: default; }
 body.pts-canvas a { cursor: default; }
 @media (max-width: 600px) { body.pts-canvas { padding: 36px 12px 48px; } }

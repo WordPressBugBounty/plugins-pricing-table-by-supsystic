@@ -54,6 +54,17 @@
       return x && (x.uid || x.mine);
     });
     this.st = { q: '', ed: 'all', cat: null, styles: {}, feats: {}, sort: 'rec', open: null, dev: narrow() ? 'p' : 'd' };
+    // The Add New Table page opened from a tile of the Overview: #cat=<category> or #feat=<feature> chooses it
+    if (o.inline) {
+      try {
+        var h = /^#(cat|feat)=(.+)$/.exec(window.location.hash || '');
+        if (h) {
+          var v = decodeURIComponent(h[2]);
+          if (h[1] === 'cat') this.st.cat = v;
+          else this.st.feats[v] = 1;
+        }
+      } catch (e) {}
+    }
     this.cache = {};
     this._build();
   }
@@ -116,7 +127,9 @@
     };
     document.addEventListener('keydown', this._keys);
     this._resize = function () {
-      if (self.st.open) self._fit();
+      if (!self.st.open) return;
+      self._inlineFit();
+      self._fit();
     };
     root.addEventListener('resize', this._resize);
     this.draw();
@@ -324,23 +337,56 @@
     }).join('');
   };
   // ---------------------------------------------------------------- preview
+  // On a page: the bottom of what stays over the page while it scrolls (the admin bar, the sticky top bar of the plugin),
+  // from the place they stick to, not where they are now (while the page gets shorter a sticky bar may be out of view)
+  function pageTop() {
+    var top = 0;
+    ['#wpadminbar', '#supsystic-breadcrumbs'].forEach(function (sel) {
+      var e = document.querySelector(sel);
+      if (!e) return;
+      var cs = root.getComputedStyle(e);
+      if (cs.position !== 'fixed' && cs.position !== 'sticky') return;
+      var at = parseFloat(cs.top);
+      top = Math.max(top, (isNaN(at) ? 0 : at) + e.offsetHeight);
+    });
+    return top;
+  }
   Library.prototype.openPv = function (key) {
     var x = this.find(key);
     if (!x) return;
+    // on a page: where the list was, to come back to it with All templates
+    if (this.o.inline && !this.st.open) this._listY = root.pageYOffset || 0;
     this.st.open = key;
     this.st.pal = x.pal && x.pal.length ? x.pal[0].id : '';
     this.$('pv').classList.add('open');
     this.el.classList.add('ptsLibPvOn');
+    this._inlineFit();
     this._info(x);
     this._stage();
-    // on a page (not over it): the preview starts at the top of the library
-    if (this.o.inline && this.el.getBoundingClientRect().top < 0) this.el.scrollIntoView({ block: 'start' });
+    // on a page (not over it): the preview starts right under the bars that stay over the page, and fits the window
+    if (this.o.inline) {
+      var gap = narrow() ? 8 : 12,
+        y = (root.pageYOffset || 0) + this.el.getBoundingClientRect().top - pageTop() - gap;
+      root.scrollTo(0, Math.max(0, y));
+    }
+  };
+  // On a page, wider than a phone: the open preview is as tall as the window under the bars, the table scrolls inside
+  Library.prototype._inlineFit = function () {
+    if (!this.o.inline) return;
+    var h = narrow() ? '' : Math.max(420, (root.innerHeight || 800) - pageTop() - 24) + 'px';
+    this.el.style.setProperty('--pts-lib-fit', h || 'auto');
   };
   Library.prototype.closePv = function () {
+    var wasOpen = !!this.st.open;
     this.st.open = null;
     this.$('pv').classList.remove('open');
     this.el.classList.remove('ptsLibPvOn');
     this.$('view').innerHTML = '';
+    // All templates on a page: back to the place of the list the template was picked from
+    if (this.o.inline && wasOpen && typeof this._listY === 'number') {
+      root.scrollTo(0, this._listY);
+      this._listY = null;
+    }
   };
   Library.prototype.step = function (d) {
     var L = this.list(),
@@ -473,6 +519,11 @@
     var doc = c.f.contentDocument,
       inner = doc && doc.getElementById('ptsLibW'),
       h = inner ? Math.max(200, Math.ceil(inner.getBoundingClientRect().bottom + (doc.defaultView.pageYOffset || 0))) : 600;
+    // desktop and tablet: the whole table in the height of the stage too (not below half its size); a phone scrolls
+    if (this.st.dev !== 'p' && !narrow() && v.clientHeight > 0) {
+      var availH = v.clientHeight - 48;
+      if (availH > 120) s = Math.min(s, Math.max(0.5, availH / (h + bz)));
+    }
     c.f.height = h;
     var wrap = c.f.parentNode,
       box = wrap.parentNode;

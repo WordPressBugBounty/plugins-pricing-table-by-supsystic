@@ -479,9 +479,9 @@ class fieldPts
             $htmlParams = array_merge($htmlParams, $configOptions[$key]['htmlParams']);
           }
           // output label and html element
-          $output .= '<label>' . __($configOptions[$key]['label']);
+          $output .= '<label>' . __($configOptions[$key]['label'], 'pricing-table-by-supsystic');
           if ($configOptions[$key]['description'] != '') {
-            $output .= '<a class="toeOptTip" tip="' . __($configOptions[$key]['description']) . '"></a>';
+            $output .= '<a class="toeOptTip" tip="' . __($configOptions[$key]['description'], 'pricing-table-by-supsystic') . '"></a>';
           }
           $output .= '</label><br />';
           $output .= htmlPts::$method($name, $htmlParams) . '<br />';

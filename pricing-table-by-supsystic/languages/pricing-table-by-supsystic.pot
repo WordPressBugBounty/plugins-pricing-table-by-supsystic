@@ -2,11 +2,11 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Pricing Table by Supsystic 1.15.0\n"
+"Project-Id-Version: Pricing Table by Supsystic 1.17.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27 12:00+0000\n"
+"POT-Creation-Date: 2026-12-30 16:16+0000\n"
 "X-Domain: pricing-table-by-supsystic\n"
 
 #. translators: %d: the number of backups kept at most
@@ -139,7 +139,7 @@ msgid "Restore"
 msgstr ""
 
 #: classes/backup.php:902 modules/tables/builder-editor.php:274 modules/tables/builder-editor.php:348
-#: modules/templates/mod.php:147
+#: modules/templates/mod.php:150
 msgid "Delete"
 msgstr ""
 
@@ -251,7 +251,7 @@ msgstr ""
 msgid "Country"
 msgstr ""
 
-#: classes/fieldAdapter.php:124
+#: classes/fieldAdapter.php:124 modules/supsystic_promo/views/tpl/overviewTabContent.php:76
 msgid "Categories"
 msgstr ""
 
@@ -291,6 +291,18 @@ msgstr ""
 msgid "You have no permissions to view this page"
 msgstr ""
 
+#: classes/html.php:381
+msgid "Upload"
+msgstr ""
+
+#: classes/html.php:1043
+msgid "ON"
+msgstr ""
+
+#: classes/html.php:1046
+msgid "OFF"
+msgstr ""
+
 #: classes/html.php:1081
 #, php-format
 msgid "Select %s"
@@ -298,6 +310,16 @@ msgstr ""
 
 #: classes/i18n.php:67
 msgid "Default (your profile language in the admin, the site language on the site)"
+msgstr ""
+
+#: classes/modInstaller.php:39
+#, php-format
+msgid "Move files for %s failed"
+msgstr ""
+
+#: classes/modInstaller.php:42
+#, php-format
+msgid "%s is not plugin module"
 msgstr ""
 
 #: classes/modInstaller.php:107
@@ -318,6 +340,11 @@ msgstr ""
 
 #: classes/modInstaller.php:135
 msgid "No installation file were found"
+msgstr ""
+
+#: classes/modInstaller.php:157
+#, php-format
+msgid "Install %s failed"
 msgstr ""
 
 #: classes/modInstaller.php:165
@@ -349,9 +376,47 @@ msgstr ""
 msgid "Empty or invalid ID"
 msgstr ""
 
+#: classes/validator.php:35
+#, php-format
+msgid "Invalid length for %s, max length is %s"
+msgstr ""
+
+#: classes/validator.php:51
+#, php-format
+msgid "Invalid numeric value for %s"
+msgstr ""
+
+#: classes/validator.php:85
+#, php-format
+msgid "Please enter %s"
+msgstr ""
+
+#: classes/validator.php:93
+#, php-format
+msgid "Please select %s"
+msgstr ""
+
+#: classes/validator.php:101 classes/validator.php:120
+#, php-format
+msgid "Invalid %s"
+msgstr ""
+
+#: classes/validator.php:104
+#, php-format
+msgid "%s is already registered"
+msgstr ""
+
 #: modules/adminmenu/mod.php:92 modules/tables/builders.php:194 modules/tables/elementor-widget.php:17
-#: modules/tables/mod.php:240
+#: modules/tables/mod.php:294
 msgid "Pricing Tables"
+msgstr ""
+
+#: modules/mail/controller.php:9
+msgid "Now check your email inbox / spam folders for test mail."
+msgstr ""
+
+#: modules/mail/mod.php:35
+msgid "Can not send email - problem with send server"
 msgstr ""
 
 #: modules/mail/mod.php:51
@@ -381,6 +446,10 @@ msgstr ""
 
 #: modules/mail/models/mail.php:14
 msgid "Empty email address"
+msgstr ""
+
+#: modules/mail/views/tpl/mailAdmin.php:3
+msgid "Send test email to"
 msgstr ""
 
 #: modules/mail/views/tpl/mailAdmin.php:10
@@ -426,36 +495,35 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: modules/options/mod.php:44 modules/options/views/tpl/optionsSettingsTabContent.php:67
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:216
+#: modules/options/mod.php:40 modules/options/views/tpl/optionsSettingsTabContent.php:67
 msgid "Settings"
 msgstr ""
 
-#: modules/options/mod.php:124
+#: modules/options/mod.php:120
 msgid "General"
 msgstr ""
 
-#: modules/options/mod.php:127
+#: modules/options/mod.php:123
 msgid "User with such role can use plugin"
 msgstr ""
 
-#: modules/options/mod.php:128
+#: modules/options/mod.php:124
 msgid "User with the next roles will have access to the whole plugin from admin area."
 msgstr ""
 
-#: modules/options/mod.php:135
+#: modules/options/mod.php:131
 msgid "Disable autosave in Pricing Tables"
 msgstr ""
 
-#: modules/options/mod.php:136
+#: modules/options/mod.php:132
 msgid "By default our plugin will make autosave of all your changes that you do in Pricing Tables edit screen, but you can disable this feature here. Just don't forget to save your table each time you make any changes in it."
 msgstr ""
 
-#: modules/options/mod.php:142
+#: modules/options/mod.php:138
 msgid "Plugin language"
 msgstr ""
 
-#: modules/options/mod.php:143
+#: modules/options/mod.php:139
 msgid "Default: the admin in the language of your WordPress profile, the site in the language of the site. A language chosen here is used everywhere: admin, builder and site. The texts you write stay as they are."
 msgstr ""
 
@@ -475,65 +543,65 @@ msgstr ""
 msgid "No tab content found - ERROR"
 msgstr ""
 
-#: modules/options/views/options.php:71 modules/supsystic_promo/views/supsystic_promo.php:35
+#: modules/options/views/options.php:71 modules/supsystic_promo/views/supsystic_promo.php:197
 msgid "Operating System"
 msgstr ""
 
-#: modules/options/views/options.php:72 modules/supsystic_promo/views/supsystic_promo.php:36
+#: modules/options/views/options.php:72 modules/supsystic_promo/views/supsystic_promo.php:198
 msgid "PHP Version"
 msgstr ""
 
-#: modules/options/views/options.php:73 modules/supsystic_promo/views/supsystic_promo.php:37
+#: modules/options/views/options.php:73 modules/supsystic_promo/views/supsystic_promo.php:199
 msgid "Server Software"
 msgstr ""
 
-#: modules/options/views/options.php:75 modules/supsystic_promo/views/supsystic_promo.php:39
+#: modules/options/views/options.php:75 modules/supsystic_promo/views/supsystic_promo.php:201
 msgid "PHP Allow URL Fopen"
 msgstr ""
 
 #: modules/options/views/options.php:75 modules/options/views/options.php:80 modules/options/views/options.php:82
-#: modules/options/views/options.php:83 modules/supsystic_promo/views/supsystic_promo.php:39
-#: modules/supsystic_promo/views/supsystic_promo.php:44 modules/supsystic_promo/views/supsystic_promo.php:46
-#: modules/supsystic_promo/views/supsystic_promo.php:47 modules/supsystic_promo/views/tpl/overviewProOffer.php:8
+#: modules/options/views/options.php:83 modules/supsystic_promo/views/supsystic_promo.php:201
+#: modules/supsystic_promo/views/supsystic_promo.php:206 modules/supsystic_promo/views/supsystic_promo.php:208
+#: modules/supsystic_promo/views/supsystic_promo.php:209
 msgid "Yes"
 msgstr ""
 
 #: modules/options/views/options.php:75 modules/options/views/options.php:80 modules/options/views/options.php:82
-#: modules/options/views/options.php:83 modules/supsystic_promo/views/supsystic_promo.php:39
-#: modules/supsystic_promo/views/supsystic_promo.php:44 modules/supsystic_promo/views/supsystic_promo.php:46
-#: modules/supsystic_promo/views/supsystic_promo.php:47 modules/supsystic_promo/views/tpl/overviewProOffer.php:9
+#: modules/options/views/options.php:83 modules/supsystic_promo/views/supsystic_promo.php:201
+#: modules/supsystic_promo/views/supsystic_promo.php:206 modules/supsystic_promo/views/supsystic_promo.php:208
+#: modules/supsystic_promo/views/supsystic_promo.php:209
 msgid "No"
 msgstr ""
 
-#: modules/options/views/options.php:76 modules/supsystic_promo/views/supsystic_promo.php:40
+#: modules/options/views/options.php:76 modules/supsystic_promo/views/supsystic_promo.php:202
 msgid "PHP Memory Limit"
 msgstr ""
 
-#: modules/options/views/options.php:77 modules/supsystic_promo/views/supsystic_promo.php:41
+#: modules/options/views/options.php:77 modules/supsystic_promo/views/supsystic_promo.php:203
 msgid "PHP Max Post Size"
 msgstr ""
 
-#: modules/options/views/options.php:78 modules/supsystic_promo/views/supsystic_promo.php:42
+#: modules/options/views/options.php:78 modules/supsystic_promo/views/supsystic_promo.php:204
 msgid "PHP Max Upload Filesize"
 msgstr ""
 
-#: modules/options/views/options.php:79 modules/supsystic_promo/views/supsystic_promo.php:43
+#: modules/options/views/options.php:79 modules/supsystic_promo/views/supsystic_promo.php:205
 msgid "PHP Max Script Execute Time"
 msgstr ""
 
-#: modules/options/views/options.php:80 modules/supsystic_promo/views/supsystic_promo.php:44
+#: modules/options/views/options.php:80 modules/supsystic_promo/views/supsystic_promo.php:206
 msgid "PHP EXIF Support"
 msgstr ""
 
-#: modules/options/views/options.php:81 modules/supsystic_promo/views/supsystic_promo.php:45
+#: modules/options/views/options.php:81 modules/supsystic_promo/views/supsystic_promo.php:207
 msgid "PHP EXIF Version"
 msgstr ""
 
-#: modules/options/views/options.php:82 modules/supsystic_promo/views/supsystic_promo.php:46
+#: modules/options/views/options.php:82 modules/supsystic_promo/views/supsystic_promo.php:208
 msgid "PHP XML Support"
 msgstr ""
 
-#: modules/options/views/options.php:83 modules/supsystic_promo/views/supsystic_promo.php:47
+#: modules/options/views/options.php:83 modules/supsystic_promo/views/supsystic_promo.php:209
 msgid "PHP CURL Support"
 msgstr ""
 
@@ -541,23 +609,31 @@ msgstr ""
 msgid "Main page Go here!!!!"
 msgstr ""
 
+#: modules/options/views/tpl/optionsAdminPage.php:22
+msgid "Light look"
+msgstr ""
+
+#: modules/options/views/tpl/optionsAdminPage.php:22
+msgid "Dark look"
+msgstr ""
+
 #. translators: %s: link to the reviews page
-#: modules/options/views/tpl/optionsAdminPage.php:42
+#: modules/options/views/tpl/optionsAdminPage.php:95
 #, php-format
 msgid "Add your <a target=\"_blank\" href=\"%s\">★★★★★</a> on wordpress.org"
 msgstr ""
 
 #. translators: %s: plugin version
-#: modules/options/views/tpl/optionsAdminPage.php:47
+#: modules/options/views/tpl/optionsAdminPage.php:100
 #, php-format
 msgid "Pricing Tables by Supsystic Version: %s"
 msgstr ""
 
-#: modules/options/views/tpl/optionsAdminPage.php:54
+#: modules/options/views/tpl/optionsAdminPage.php:107
 msgid "Improve Free version"
 msgstr ""
 
-#: modules/options/views/tpl/optionsAdminPage.php:57
+#: modules/options/views/tpl/optionsAdminPage.php:110
 #, php-format
 msgid "Please be advised that this option is available only in <a target=\"_blank\" href=\"%s\">PRO version</a>. You can <a target=\"_blank\" href=\"%s\" class=\"button\">Get PRO</a> today and get this and other PRO option for your Pricing Tables!"
 msgstr ""
@@ -594,6 +670,10 @@ msgstr ""
 msgid "These options apply to all your pricing tables."
 msgstr ""
 
+#: modules/options/views/tpl/optionsSettingsTabContent.php:71
+msgid "Save all options"
+msgstr ""
+
 #: modules/options/views/tpl/optionsSettingsTabContent.php:95
 msgid "Access for other user roles is in Pricing Tables PRO."
 msgstr ""
@@ -606,7 +686,7 @@ msgstr ""
 msgid "Rate Pricing Tables on WordPress.org"
 msgstr ""
 
-#: modules/review/mod.php:238
+#: modules/review/mod.php:238 modules/supsystic_promo/views/tpl/overviewTabContent.php:150
 msgid "Rate us"
 msgstr ""
 
@@ -632,8 +712,7 @@ msgstr ""
 msgid "View page"
 msgstr ""
 
-#: modules/review/mod.php:355 modules/supsystic_promo/views/tpl/overviewProOffer.php:21
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:135
+#: modules/review/mod.php:355 modules/supsystic_promo/views/tpl/overviewProOffer.php:40
 msgid "Monthly / yearly switch"
 msgstr ""
 
@@ -728,7 +807,7 @@ msgstr ""
 msgid "Tell us what went wrong and our support team will help you sort it out."
 msgstr ""
 
-#: modules/review/views/tpl/reviewCard.php:65 modules/supsystic_promo/views/tpl/overviewTabContent.php:238
+#: modules/review/views/tpl/reviewCard.php:65
 msgid "Contact support"
 msgstr ""
 
@@ -760,665 +839,844 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: modules/supsystic_promo/mod.php:26
+#: modules/supsystic_promo/mod.php:34
 msgid "Overview"
 msgstr ""
 
-#: modules/supsystic_promo/mod.php:60
-msgid "Welcome to Supsystic"
+#: modules/supsystic_promo/pricing/sup-pricing.php:79
+msgid "Personal"
 msgstr ""
 
-#: modules/supsystic_promo/views/supsystic_promo.php:9
-msgid "Refer a friend"
+#: modules/supsystic_promo/pricing/sup-pricing.php:79 modules/supsystic_promo/pricing/sup-pricing.php:129
+msgid "1 site"
 msgstr ""
 
-#: modules/supsystic_promo/views/supsystic_promo.php:10
-msgid "Find on the web"
+#: modules/supsystic_promo/pricing/sup-pricing.php:79
+msgid "1 Site License"
 msgstr ""
 
-#: modules/supsystic_promo/views/supsystic_promo.php:11
-msgid "Other way..."
+#: modules/supsystic_promo/pricing/sup-pricing.php:80
+msgid "Multi-site"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:80
+msgid "Up to 5 sites"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:80
+msgid "Up to 5 Sites"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:81
+msgid "Agency"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:81
+msgid "Up to 100 sites"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:86
+msgid "Licensing"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:87
+msgid "Choose your licence and get started"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:88
+msgid "Flexible options for individuals, businesses and agencies."
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:90
+msgid "Licence"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:96
+msgid "Choose your licence first, then your term."
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:101
+msgid "All Pro Features"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:102
+msgid "Premium Support"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:114
+msgid "1 Year"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:115 modules/supsystic_promo/pricing/sup-pricing.php:151
+msgid "/ year"
+msgstr ""
+
+#. translators: %s: price
+#: modules/supsystic_promo/pricing/sup-pricing.php:116
+#, php-format
+msgid "Renews at %s/year"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:118 modules/supsystic_promo/pricing/sup-pricing.php:124
+msgid "Buy Now"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:118 modules/supsystic_promo/pricing/sup-pricing.php:124
+msgid "30-Day Money Back Guarantee"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:119
+msgid "Lifetime"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:121
+msgid "PRO features forever · updates and support for 2 years"
+msgstr ""
+
+#. translators: %s: price
+#: modules/supsystic_promo/pricing/sup-pricing.php:122
+#, php-format
+msgid "Then %s/year for updates (optional)"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:129
+msgid "up to 5 sites"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:129
+msgid "up to 100 sites"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:131
+msgid "Bundle"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:133
+msgid "Included PRO plugins"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:138
+msgid "CRM, Forms, Popups, Email Marketing & Automations"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:143
+msgid "30-day money-back guarantee"
+msgstr ""
+
+#. translators: %s: number of sites, e.g. up to 5 sites
+#: modules/supsystic_promo/pricing/sup-pricing.php:150
+#, php-format
+msgid "Bundle %s · 1 year"
+msgstr ""
+
+#. translators: %s: price
+#: modules/supsystic_promo/pricing/sup-pricing.php:152
+#, php-format
+msgid "PRO features and updates for 1 year, renews at %s/year"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:153
+msgid "Get the 1-year Bundle"
+msgstr ""
+
+#. translators: %s: number of sites, e.g. up to 5 sites
+#: modules/supsystic_promo/pricing/sup-pricing.php:154
+#, php-format
+msgid "Bundle %s · Lifetime"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:155
+msgid "one-time"
+msgstr ""
+
+#. translators: %s: price
+#: modules/supsystic_promo/pricing/sup-pricing.php:156
+#, php-format
+msgid "PRO features forever · updates and support for 2 years, then %s/year for updates (optional)"
+msgstr ""
+
+#: modules/supsystic_promo/pricing/sup-pricing.php:157
+msgid "Get the Lifetime Bundle"
+msgstr ""
+
+#: modules/supsystic_promo/views/supsystic_promo.php:45
+#, php-format
+msgid "Server check: %d thing to look at"
+msgid_plural "Server check: %d things to look at"
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/supsystic_promo/views/supsystic_promo.php:45
+msgid "Server check: all good"
+msgstr ""
+
+#: modules/supsystic_promo/views/supsystic_promo.php:72
+msgid "New"
+msgstr ""
+
+#: modules/supsystic_promo/views/supsystic_promo.php:73
+msgid "Improved"
+msgstr ""
+
+#: modules/supsystic_promo/views/supsystic_promo.php:74
+msgid "Fixed"
+msgstr ""
+
+#: modules/supsystic_promo/views/supsystic_promo.php:75
+msgid "Now free"
+msgstr ""
+
+#: modules/supsystic_promo/views/supsystic_promo.php:76
+msgid "Security"
+msgstr ""
+
+#: modules/supsystic_promo/views/supsystic_promo.php:127
+#, php-format
+msgid "PRO active · %d day left"
+msgid_plural "PRO active · %d days left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/supsystic_promo/views/supsystic_promo.php:127
+msgid "PRO active"
+msgstr ""
+
+#: modules/supsystic_promo/views/supsystic_promo.php:182
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:12
+msgid "Builder"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:13
+msgid "Visual builder right on the table"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:13
+msgid "Click any text and type; the settings of what you click open on the right"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:14
+msgid "Undo and Redo with history"
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewProOffer.php:15
-msgid "Visual builder with undo, previews for every device and Edit HTML / CSS"
+msgid "Desktop, tablet and phone previews"
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewProOffer.php:16
-msgid "Tables, plans and rows"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewProOffer.php:16
-msgid "Unlimited"
+msgid "Drag and drop any object to any cell"
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewProOffer.php:17
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:121 modules/tables/builder-editor.php:904
-msgid "Templates"
+msgid "Duplicate and delete with Undo"
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewProOffer.php:18
-msgid "Featured plan, badges, prices with the old price, ratings, tooltips, merged cells"
+msgid "Light or dark workspace"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewProOffer.php:19 modules/supsystic_promo/views/tpl/overviewTabContent.php:90
-msgid "Phone layouts: stack, swipe, labels or tabs"
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:19
+msgid "HTML and CSS editor"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewProOffer.php:20
-msgid "Gutenberg block, Elementor widget and shortcode"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewProOffer.php:21
-msgid "Two options in the look of the template, \"Save %\" badge"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewProOffer.php:21
-msgid "Any number of options, buttons, radio or a list, styled your way"
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:21 modules/supsystic_promo/views/tpl/overviewProOffer.php:22
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:75 modules/tables/builder-editor.php:904
+msgid "Templates"
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewProOffer.php:22
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:136
-msgid "Payment buttons"
+msgid "30+ categories, from SaaS and hosting to restaurants, weddings and travel"
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewProOffer.php:23
-msgid "Countdowns and plans shown between two dates"
+msgid "Search in your language, styles and features"
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewProOffer.php:24
-msgid "Usage slider and live WooCommerce prices"
+msgid "4 colour palettes for every new template"
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewProOffer.php:25
-msgid "Plans for logged-in visitors, guests or visitors with a link"
+msgid "A new template at any time, your texts kept"
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewProOffer.php:26
-msgid "Sticky header, groups of rows, entrance animations, progress bars and circles"
+msgid "Live preview before you pick"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:26
+msgid "Desktop, tablet and phone"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:26
+msgid "Free templates"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:26
+msgid "Every template"
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewProOffer.php:27
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:102
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:181
-msgid "Views and clicks of every plan"
+msgid "Your own templates"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewProOffer.php:28
-msgid "Your own templates, load on click, access for other roles"
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:27
+msgid "Save a table as a template and give its design to other tables"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewProOffer.php:33 modules/supsystic_promo/views/tpl/overviewProOffer.php:37
-msgid "Pricing Tables Free vs PRO"
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:29
+msgid "Plans and objects"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:30
+msgid "Unlimited tables, plans and rows"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:31
+msgid "Text, price, button, icon, image, video and star rating"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:32
+msgid "A \"Most popular\" plan, badges, tooltips and merged cells"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:33
+msgid "Sale prices with the old price struck through"
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewProOffer.php:34
-msgid "Free builds the table. <em>PRO helps it sell.</em>"
+msgid "Images and videos: size, shape, crop and place"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:34
+msgid "Own values for tablets and phones, filters at rest and on hover"
 msgstr ""
 
 #: modules/supsystic_promo/views/tpl/overviewProOffer.php:35
-msgid "Free has no limits on tables, plans or rows. PRO adds the templates and the tools of a pricing page that sells, in the same builder."
+msgid "Buttons in your own colours, hover included"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewProOffer.php:40
-msgid "free on WordPress.org"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewProOffer.php:41
-msgid "everything in Free, and more"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewProOffer.php:52
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:184 modules/upsell/views/tpl/upsellWindows.php:34
-msgid "Get Pricing Tables PRO"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewProOffer.php:53
-msgid "Your tables, settings and shortcodes stay as they are when you add PRO."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:20 modules/tables/builder-editor.php:593
-#: modules/upsell/views/tpl/upsellWindows.php:51
-msgid "Monthly"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:20 modules/tables/builder-editor.php:594
-#: modules/upsell/views/tpl/upsellWindows.php:51
-msgid "Yearly"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:22
-msgid "Starter"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:22
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:23
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:24
-msgid "per month"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:22
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:23
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:24
-msgid "Choose"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:23 modules/tables/builder-editor.php:578
-#: modules/tables/builder-editor.php:579
-msgid "Most popular"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:23
-msgid "Growth"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:24
-msgid "Business"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:34
-msgid "Pricing tables that make the right plan easy to pick."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:35
-msgid "Build pricing plans and comparison tables in a visual builder: pick a template, type your prices right on the table, mark the plan you want to sell and undo any step. Publish with a Gutenberg block, an Elementor widget or a shortcode."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:37 modules/tables/mod.php:112
-#: modules/tables/views/tpl/tablesAdmin.php:8
-msgid "Add New Table"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:38
-msgid "All tables"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:40
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:151
-msgid "Get PRO"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:44
-msgid "No code required"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:45
-msgid "Responsive on every screen"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:46
-msgid "Unlimited tables, columns and rows"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:54
-msgid "toolkit active"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:56
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:171
-msgid "PRO enabled"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:57
-msgid "Your complete pricing toolkit is active."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:58
-msgid "500+ templates, the switch with any number of options, payment buttons, countdowns, the usage slider, live shop prices, views and clicks of every plan and your own templates are ready in the builder."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:59
-msgid "Open your tables"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:66
-msgid "One builder"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:66
-msgid "Every kind of pricing page."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:67
-msgid "From a simple price list to a feature comparison and a sales page that counts down."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:72
-msgid "Pricing plans"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:72
-msgid "SaaS, hosting, memberships and services"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:75
-msgid "A featured plan and badges such as \"Most popular\""
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:76
-msgid "Prices with the old price struck through"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:77
-msgid "A Monthly / Yearly switch"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:78
-msgid "Buy buttons and WooCommerce add to cart"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:80
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:92
-msgid "Explore the builder"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:84
-msgid "Comparison tables"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:84
-msgid "Features, specs and plans side by side"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:87
-msgid "Check and cross icons, ratings with stars"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:88
-msgid "Merged cells and tooltips on any row"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:89
-msgid "A description column with the names of the features"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:96
-msgid "Sales pages"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:96
-msgid "Offers that sell while they last"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:99
-msgid "Countdowns to the end of an offer"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:100
-msgid "Plans shown only between two dates"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:101
-msgid "Live WooCommerce prices"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:104
-msgid "Explore the PRO tools"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:117
-msgid "New builder"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:117
-msgid "Edit the table right where visitors will see it."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:117
-msgid "Every text, price, icon and button is edited on the table itself. Add plans and rows in one click, drag them into order, move any block with the arrows and undo any step."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:120
-msgid "Visual editor"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:120
-msgid "Click any cell to change its text, font, color and size. Undo and redo keep every step safe."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:121
-msgid "500+ templates for hosting, SaaS, shops, restaurants and teams; switch a table to another one at any time and keep its texts."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:121
-msgid "7 templates to start from, 50+ with PRO; switch a table to another one at any time and keep its texts."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:122
-msgid "Badges and buttons"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:122
-msgid "Mark the plan to sell with a ring and a label or a badge, add buy buttons with any link, icons and tooltips."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:123
-msgid "Prices that sell"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:123
-msgid "A price with the old price struck through, the currency and the period; ratings with stars next to it."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:124
-msgid "Responsive tables"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:124
-msgid "On phones plans stack, swipe, turn into tabs or show a label on every row; preview desktop, tablet and phone in the builder."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:125
-msgid "CSS, HTML and export"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:125
-msgid "Edit the CSS and HTML of a table, clone it, and move tables between sites with JSON export and import."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:132
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:218
-msgid "PRO tools"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:132
-msgid "Everything a pricing page needs to sell."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:132
-msgid "Switches, payment buttons, countdowns and the numbers that show which plan works."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:135
-msgid "Any number of options as buttons, radio buttons or a list, styled your way: colours, shape, size, font and place. Free has two options in the look of the template."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:136
-msgid "Buttons that open PayPal, Stripe (Link), Paddle, Gumroad or Mollie checkout; WooCommerce add to cart is in Free."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:137
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:36
 msgid "Countdowns"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:137
-msgid "Tiles or a line of text that count down to the end of an offer, at the same moment for every visitor."
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:36
+msgid "Tiles or a line of text, the same moment for every visitor"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:138 modules/tables/builder-editor.php:528
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:37
+msgid "Progress bars and circles"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:39
+msgid "Switch and prices"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:40
+msgid "With a \"Save 20%\" badge"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:40
+msgid "2 options"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:40
+msgid "Any number"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:41
+msgid "Switch styles"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:41
+msgid "Buttons, radio buttons or a list; colours, shape, size and place"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:41
+msgid "Template look"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:41
+msgid "Your own"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:42 modules/tables/builder-editor.php:528
 #: modules/tables/builder-editor.php:836
 msgid "Usage slider"
 msgstr ""
 
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:42
+msgid "Visitors choose users, seats or GB and every price follows"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:43
+msgid "Live WooCommerce products"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:43
+msgid "The picture, name and price of a product, sale prices included"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:45
+msgid "Selling"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:46
+msgid "WooCommerce add-to-cart button"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:46
+msgid "A product or a variation, with a coupon"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:47
+msgid "Payment buttons"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:48
+msgid "Plans shown between two dates"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:48
+msgid "A holiday offer comes and goes on its own"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:49
+msgid "Plans for logged-in visitors, guests or visitors with a link"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:50
+msgid "Views and clicks of every plan"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:50
+msgid "Day by day; nothing about visitors is kept"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:52
+msgid "Phones and effects"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:53
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:109
 #: modules/supsystic_promo/views/tpl/overviewTabContent.php:138
-msgid "Visitors choose how many users, seats or GB they need, and the price of every plan follows."
+msgid "Phone layouts"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:139
-msgid "Live shop prices"
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:53
+msgid "Stack, Swipe, Labels or Tabs"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:139
-msgid "The name, price or picture of a WooCommerce product, always the shop’s current one."
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:54
+msgid "Hide a plan, a row or an object on any device"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:140
-msgid "Who sees a plan"
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:55
+msgid "Sticky header row"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:140
-msgid "Show a plan only to logged-in visitors, only to guests, or to visitors who come with a link."
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:56
+msgid "Groups of rows that open and close"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:141 modules/upsell/views/upsell.php:41
-msgid "Scheduled columns"
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:57
+msgid "Entrance animations"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:141
-msgid "Give a plan a show-from and a show-until date: a holiday offer appears and goes away on its own."
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:58 modules/upsell/views/upsell.php:55
+msgid "Load the table on click"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:142 modules/tables/builder-editor.php:508
-msgid "Effects"
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:60
+msgid "Publish and manage"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:142
-msgid "A sticky header row, groups of rows that open and close, entrance animations, progress bars and circles."
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:61
+msgid "Gutenberg block, Elementor widget, classic widget and shortcode"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:143
-msgid "Views and clicks"
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:62
+msgid "Google rich results (Schema.org)"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:143
-msgid "See how often every plan is seen and clicked, day by day. Nothing about visitors is kept."
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:63
+msgid "Keyboard and screen reader support"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:144
-msgid "Your own templates"
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:64
+msgid "Backups, export and import"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:144
-msgid "Save a table as a template and give its design to other tables; they keep their texts and prices."
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:65
+msgid "Live previews in the list of tables"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:145 modules/tables/builder-editor.php:309
-#: modules/upsell/views/upsell.php:54
-msgid "Load on click"
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:66
+msgid "Translated into 9+ languages"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:145
-msgid "The table waits behind its title and loads only when a visitor opens it."
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:67
+msgid "Access for other user roles"
 msgstr ""
 
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:69 modules/supsystic_promo/views/tpl/overviewProOffer.php:70
 #: modules/supsystic_promo/views/tpl/overviewTabContent.php:146
-msgid "Access for your team"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:146
-msgid "Let editors and other roles update the prices without full admin rights."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:150
-msgid "Make the page sell"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:150
-msgid "450+ more templates and every PRO tool above, in the same builder; your tables stay as they are."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:159
-msgid "Publish"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:159
-msgid "Works where you build your pages."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:159
-msgid "Add a table with a block, a widget or a shortcode and see it live in the editor of the page."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:162
-msgid "Gutenberg block"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:162
-msgid "Pick a table in the sidebar and see it live in the editor, with links to edit it."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:163
-msgid "Elementor widget"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:163
-msgid "A live preview in Elementor with the table picker in the panel."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:164
-msgid "Shortcode and widget"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:164
-msgid "A shortcode for any page, post or page builder, a widget for sidebars and PHP for themes."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:165
-msgid "In your language"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:165
-msgid "The admin and the builder in 10 languages; the texts of your tables stay as you write them."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:171
-msgid "Built to sell"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:172
-msgid "Everything is ready for your next pricing page."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:172
-msgid "Go beyond a simple price list."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:173
-msgid "Start from one of 500+ templates and publish the table with a block, a widget or a shortcode."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:173
-msgid "PRO turns the table into a sales page: 35+ more templates, a switch with any options, payment buttons, countdowns, the usage slider and the numbers of every plan."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:176
-msgid "500+ templates"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:177
-msgid "A switch with any number of options"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:178
-msgid "PayPal, Stripe (Link), Paddle, Gumroad and Mollie buttons"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:179
-msgid "Countdowns and scheduled plans"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:180
-msgid "Usage slider and live shop prices"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:191
-msgid "Learn"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:191
-msgid "Step-by-step guides"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:192
-msgid "How to build a table in the builder, add a switch, payment buttons and a countdown, and put the table on a page."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:193
-msgid "Open the documentation"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:196
-msgid "Discover"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:196
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:197
-msgid "Supsystic overview"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:202
-msgid "Diagnostics"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:202
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:220
-msgid "Server settings"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:202
-msgid "Useful environment details for troubleshooting."
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:213
-msgid "Resources"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:213
-msgid "Useful links"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:214
-msgid "Create a new table"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:215
-msgid "Manage tables"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:217
-msgid "Editor features"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:219
-msgid "Guides and video"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:221
-msgid "Documentation"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:225
-msgid "Popular uses"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:225
-msgid "One plugin, many pages"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:227
-msgid "SaaS and app plans"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:228
-msgid "Hosting and server packages"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:229
-msgid "Memberships and courses"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:230
-msgid "Agency and freelance services"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:231
-msgid "Product and feature comparisons"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:232
-msgid "Black Friday and launch offers"
-msgstr ""
-
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:237
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:148
 msgid "Support"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:237
-msgid "Need help with a table?"
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:70
+msgid "Community forum"
 msgstr ""
 
-#: modules/supsystic_promo/views/tpl/overviewTabContent.php:237
-msgid "Send us your question, issue or feature request. The Supsystic support team will help you choose the right setup."
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:70
+msgid "Priority support"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:71
+msgid "Updates and guarantee"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:71
+msgid "Free updates"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:71
+msgid "Pro updates + 30-day refund"
+msgstr ""
+
+#. translators: %d: number of features
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:95
+#, php-format
+msgid "of %d"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:102
+msgid "Free vs Pro"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:103
+msgid "Free builds the table. Pro helps it sell."
+msgstr ""
+
+#. translators: %d: number of features
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:106
+#, php-format
+msgid "%d capabilities, compared line by line."
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:112 modules/supsystic_promo/views/tpl/overviewProOffer.php:155
+#: modules/tables/builder-editor.php:912
+msgid "Free"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:113
+msgid "forever"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:116
+msgid "Unlimited tables, plans and rows, the visual builder with Undo, 35+ templates, the Monthly / Yearly switch, WooCommerce buttons and four phone layouts: everything you need to publish today. Nothing expires."
+msgstr ""
+
+#. translators: %s: price
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:125
+#, php-format
+msgid "from %s"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:125
+msgid "per year"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:126
+msgid "or"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:126
+msgid "lifetime"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:129
+msgid "450+ premium templates, payment buttons, countdowns, the usage slider, live shop prices, plans by date or by visitor, effects and the views and clicks of every plan: the full toolkit, on every license tier."
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:130
+msgid "View License Options"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:139
+msgid "Full feature comparison"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:140
+msgid "Filter the comparison"
+msgstr ""
+
+#. translators: %d: number of items
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:143
+#, php-format
+msgid "All %d"
+msgstr ""
+
+#. translators: %d: number of features
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:146
+#, php-format
+msgid "In Free (%d)"
+msgstr ""
+
+#. translators: %d: number of features
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:149
+#, php-format
+msgid "Pro only (%d)"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:154
+msgid "Capability"
+msgstr ""
+
+#. translators: %s: price; yr: year
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:158
+#, php-format
+msgid "from %s/yr"
+msgstr ""
+
+#. translators: %s: price
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:160
+#, php-format
+msgid "or %s lifetime"
+msgstr ""
+
+#. translators: %d: total number of features in the group
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:173
+#, php-format
+msgid "of %d in Free"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:185
+msgid "No rows match this filter."
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:187
+msgid "Start free, upgrade when a Pro row is the one you need."
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:189
+msgid "Get Pro →"
+msgstr ""
+
+#. translators: %d: number of features
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:195
+#, php-format
+msgid "Every Pro license unlocks <b>all %d capabilities</b> — tiers differ only in how many sites they cover."
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:195
+msgid "Pro is a superset of Free: nothing you build on the free version has to be rebuilt after upgrading."
+msgstr ""
+
+#. translators: %d: number of features
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:207
+#, php-format
+msgid "Every tier unlocks the same %d capabilities"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewProOffer.php:208
+msgid "Personal, Multi-site and Agency differ in one thing only: how many sites the licence covers. Nothing is held back for a higher plan: the premium templates, payment buttons, countdowns, the usage slider and the views and clicks are in all three."
+msgstr ""
+
+#. translators: %s: version of the plugin
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:40
+#, php-format
+msgid "What's new in %s"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:41 modules/tables/builder-editor.php:471
+msgid "Show"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:41
+msgid "Hide"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:43
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:170 modules/tables/builder-editor.php:918
+#: modules/tables/mod.php:105 modules/tables/views/tpl/builderPage.php:166 modules/upsell/views/tpl/upsellWindows.php:22
+msgid "Close"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:49
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:177
+msgid "Earlier versions"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:61
+msgid "Renew your PRO license"
+msgstr ""
+
+#. translators: %1$s and %2$s wrap the word that is drawn in color
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:67
+#, php-format
+msgid "Create something %1$sbeautiful%2$s."
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:68
+msgid "Pricing plans, comparisons and menus with 500+ ready templates and a live builder."
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:70
+msgid "New table"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:71
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:114
+msgid "All tables"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:74 modules/tables/mod.php:133
+msgid "Tables"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:86
+msgid "Start with a type"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:90 modules/tables/builder-editor.php:304
+#: modules/tables/builder-editor.php:563 modules/tables/views/tpl/builderPage.php:85
+msgid "Plans"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:90
+msgid "Cards side by side, the best one marked"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:94 modules/tables/builder-editor.php:593
+#: modules/upsell/views/tpl/upsellWindows.php:51
+msgid "Monthly"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:94 modules/tables/builder-editor.php:594
+#: modules/upsell/views/tpl/upsellWindows.php:51
+msgid "Yearly"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:96
+msgid "Starter"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:96
+msgid "Growth"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:96
+msgid "Business"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:101
+msgid "Monthly / yearly"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:101
+msgid "One switch changes every price"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:105 modules/tables/builder-editor.php:818
+#: modules/tables/builder-editor.php:835
+msgid "Comparison"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:105
+msgid "Features line by line"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:109
+msgid "Stack, swipe, labels or tabs"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:114
+msgid "Continue editing"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:120 modules/tables/mod.php:125 modules/templates/mod.php:146
+msgid "Edit"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:125
+msgid "Your tables will show here."
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:125
+msgid "Make the first one in about a minute."
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:134
+msgid "What you can do"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:136
+msgid "Visual builder"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:136
+msgid "Every change shows at once."
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:137
+msgid "500+ templates"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:137
+msgid "Pick one, then make it yours."
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:137
+msgid "35+ templates are free."
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:138
+msgid "Looks great on every screen."
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:139
+msgid "Views and clicks"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:139
+msgid "See which plan sells."
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:144
+msgid "Guides"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:144
+msgid "Step by step"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:146
+msgid "Chat with our team"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:148
+msgid "Forum on WordPress.org"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:150
+msgid "It helps a lot"
+msgstr ""
+
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:151
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:168
+msgid "What's new"
+msgstr ""
+
+#. translators: %s: version of the plugin
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:153
+#: modules/supsystic_promo/views/tpl/overviewTabContent.php:166
+#, php-format
+msgid "Version %s"
 msgstr ""
 
 #: modules/tables/builder-editor.php:53
@@ -1426,7 +1684,7 @@ msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
 #: modules/tables/builder-editor.php:57 modules/tables/controller.php:150 modules/tables/models/tables.php:353
-#: modules/tables/views/tables.php:102 modules/tables/views/tables.php:117
+#: modules/tables/views/tables.php:104 modules/tables/views/tables.php:119
 msgid "Cannot find required Table"
 msgstr ""
 
@@ -2081,11 +2339,6 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: modules/tables/builder-editor.php:304 modules/tables/builder-editor.php:563
-#: modules/tables/views/tpl/builderPage.php:85
-msgid "Plans"
-msgstr ""
-
 #: modules/tables/builder-editor.php:305
 msgid "rows"
 msgstr ""
@@ -2100,6 +2353,10 @@ msgstr ""
 
 #: modules/tables/builder-editor.php:308
 msgid "Loading"
+msgstr ""
+
+#: modules/tables/builder-editor.php:309 modules/upsell/views/upsell.php:54
+msgid "Load on click"
 msgstr ""
 
 #: modules/tables/builder-editor.php:310
@@ -2602,10 +2859,6 @@ msgstr ""
 msgid "WooCommerce is needed. Without it the saved text shows."
 msgstr ""
 
-#: modules/tables/builder-editor.php:471
-msgid "Show"
-msgstr ""
-
 #: modules/tables/builder-editor.php:472
 msgid "Name"
 msgstr ""
@@ -2691,6 +2944,10 @@ msgstr ""
 
 #: modules/tables/builder-editor.php:506
 msgid "Show the number"
+msgstr ""
+
+#: modules/tables/builder-editor.php:508
+msgid "Effects"
 msgstr ""
 
 #: modules/tables/builder-editor.php:509
@@ -2935,6 +3192,10 @@ msgstr ""
 
 #: modules/tables/builder-editor.php:574
 msgid "Hidden parts are faded on the canvas and left out on the site."
+msgstr ""
+
+#: modules/tables/builder-editor.php:578 modules/tables/builder-editor.php:579
+msgid "Most popular"
 msgstr ""
 
 #: modules/tables/builder-editor.php:580
@@ -3327,7 +3588,7 @@ msgstr ""
 msgid "Center"
 msgstr ""
 
-#: modules/tables/builder-editor.php:729 modules/tables/mod.php:99
+#: modules/tables/builder-editor.php:729 modules/tables/mod.php:104
 msgid "Cancel"
 msgstr ""
 
@@ -3590,10 +3851,6 @@ msgstr ""
 
 #: modules/tables/builder-editor.php:817
 msgid "Agency & Freelance"
-msgstr ""
-
-#: modules/tables/builder-editor.php:818 modules/tables/builder-editor.php:835
-msgid "Comparison"
 msgstr ""
 
 #: modules/tables/builder-editor.php:818
@@ -3988,10 +4245,6 @@ msgstr ""
 msgid "Search the templates"
 msgstr ""
 
-#: modules/tables/builder-editor.php:912
-msgid "Free"
-msgstr ""
-
 #: modules/tables/builder-editor.php:913
 msgid "Sort"
 msgstr ""
@@ -4010,11 +4263,6 @@ msgstr ""
 
 #: modules/tables/builder-editor.php:917
 msgid "Filters"
-msgstr ""
-
-#: modules/tables/builder-editor.php:918 modules/tables/mod.php:100 modules/tables/views/tpl/builderPage.php:166
-#: modules/upsell/views/tpl/upsellWindows.php:22
-msgid "Close"
 msgstr ""
 
 #: modules/tables/builder-editor.php:919
@@ -4081,7 +4329,7 @@ msgstr ""
 msgid "Use"
 msgstr ""
 
-#: modules/tables/builder-editor.php:939 modules/tables/builder-editor.php:961
+#: modules/tables/builder-editor.php:939 modules/tables/builder-editor.php:961 modules/templates/mod.php:143
 msgid "Preview"
 msgstr ""
 
@@ -4095,11 +4343,13 @@ msgstr ""
 msgid "%d plans"
 msgstr ""
 
-#: modules/tables/builder-editor.php:947
+#: modules/tables/builder-editor.php:947 modules/tables/views/tpl/tablesAdmin.php:9
+#: modules/tables/views/tpl/tablesImportExport.php:23
 msgid "Previous"
 msgstr ""
 
-#: modules/tables/builder-editor.php:948
+#: modules/tables/builder-editor.php:948 modules/tables/views/tpl/tablesAdmin.php:11
+#: modules/tables/views/tpl/tablesImportExport.php:25
 msgid "Next"
 msgstr ""
 
@@ -4161,7 +4411,7 @@ msgstr ""
 msgid "%s — Pricing Tables by Supsystic"
 msgstr ""
 
-#: modules/tables/builders.php:70 modules/tables/mod.php:85 modules/tables/widget.php:28
+#: modules/tables/builders.php:70 modules/tables/mod.php:90 modules/tables/widget.php:28
 #, php-format
 msgid "Table #%d"
 msgstr ""
@@ -4170,7 +4420,7 @@ msgstr ""
 msgid "Insert one of your pricing tables, shown here as on the page."
 msgstr ""
 
-#: modules/tables/builders.php:196 modules/tables/elementor-widget.php:39 modules/tables/mod.php:94
+#: modules/tables/builders.php:196 modules/tables/elementor-widget.php:39 modules/tables/mod.php:99
 msgid "Pricing table"
 msgstr ""
 
@@ -4208,7 +4458,7 @@ msgstr ""
 msgid "Edit this table in Pricing Tables"
 msgstr ""
 
-#: modules/tables/builders.php:206 modules/tables/elementor-widget.php:63 modules/tables/mod.php:97
+#: modules/tables/builders.php:206 modules/tables/elementor-widget.php:63 modules/tables/mod.php:102
 #: modules/tables/widget.php:57 modules/tables/widget.php:74
 msgid "Create a table in Pricing Tables"
 msgstr ""
@@ -4257,48 +4507,44 @@ msgstr ""
 msgid "Select a pricing table to show it here."
 msgstr ""
 
-#: modules/tables/mod.php:93
+#: modules/tables/mod.php:98
 msgid "Insert a table from Pricing Tables"
 msgstr ""
 
-#: modules/tables/mod.php:95
+#: modules/tables/mod.php:100
 msgid "Search tables"
 msgstr ""
 
-#: modules/tables/mod.php:96 modules/tables/widget.php:57
+#: modules/tables/mod.php:101 modules/tables/widget.php:57
 msgid "No pricing tables yet."
 msgstr ""
 
-#: modules/tables/mod.php:98
+#: modules/tables/mod.php:103
 msgid "Insert"
 msgstr ""
 
-#: modules/tables/mod.php:119 modules/templates/mod.php:145
-msgid "Edit"
+#: modules/tables/mod.php:118 modules/tables/views/tpl/tablesAdmin.php:31 modules/tables/views/tpl/tablesAdmin.php:57
+msgid "Add new"
 msgstr ""
 
-#: modules/tables/mod.php:127
-msgid "Show All Tables"
+#: modules/tables/mod.php:139
+msgid "Import / Export"
 msgstr ""
 
-#: modules/tables/mod.php:133
-msgid "Tables Import / Export"
-msgstr ""
-
-#: modules/tables/mod.php:212
+#: modules/tables/mod.php:219
 msgid "Included"
 msgstr ""
 
-#: modules/tables/mod.php:213
+#: modules/tables/mod.php:220
 msgid "Not included"
 msgstr ""
 
-#: modules/tables/mod.php:214
+#: modules/tables/mod.php:221
 msgid "Billing period"
 msgstr ""
 
 #. translators: 1: rating, 2: number of stars
-#: modules/tables/mod.php:216
+#: modules/tables/mod.php:223
 #, php-format
 msgid "Rated %1$s out of %2$s"
 msgstr ""
@@ -4323,15 +4569,15 @@ msgstr ""
 msgid "Where is ID?"
 msgstr ""
 
-#: modules/tables/views/tables.php:87
+#: modules/tables/views/tables.php:89
 msgid "Modify Table Template"
 msgstr ""
 
-#: modules/tables/views/tables.php:104
+#: modules/tables/views/tables.php:106
 msgid "Open the table in the builder"
 msgstr ""
 
-#: modules/tables/views/tables.php:292
+#: modules/tables/views/tables.php:294
 msgid "A malicious script with (document.createElement, String.fromCharCode, getScript) was found in your table. The table may be corrupted. Perhaps as a result of a hacker attack (SQL injection, XSS, CSRF). We recommend that you delete this table and restore not corrupted table from backup or create a new one. We also recommend updating the plugin version to the latest. If you have any questions, please contact our technical support. We apologize for the inconvenience."
 msgstr ""
 
@@ -4392,7 +4638,7 @@ msgstr ""
 msgid "Shortcode"
 msgstr ""
 
-#: modules/tables/views/tpl/builderPage.php:57 modules/templates/mod.php:146
+#: modules/tables/views/tpl/builderPage.php:57 modules/templates/mod.php:147
 msgid "Copy shortcode"
 msgstr ""
 
@@ -4581,49 +4827,62 @@ msgstr ""
 msgid "Change Template"
 msgstr ""
 
+#: modules/tables/views/tpl/tablesAddNewAdmin.php:60
+msgid "Are you sure want to change your current template - to "
+msgstr ""
+
+#: modules/tables/views/tpl/tablesAddNewAdmin.php:60
+msgid "All current changes will be permanently deleted including toggle mod."
+msgstr ""
+
 #: modules/tables/views/tpl/tablesAddNewLibrary.php:10
 msgid "The templates need JavaScript."
 msgstr ""
 
-#: modules/tables/views/tpl/tablesAdmin.php:11 modules/tables/views/tpl/tablesAdmin.php:14
+#: modules/tables/views/tpl/tablesAdmin.php:12 modules/tables/views/tpl/tablesImportExport.php:26
+msgid "Tables per page"
+msgstr ""
+
+#: modules/tables/views/tpl/tablesAdmin.php:34 modules/tables/views/tpl/tablesAdmin.php:37
+#: modules/tables/views/tpl/tablesAdmin.php:63
 msgid "Delete selected"
 msgstr ""
 
-#: modules/tables/views/tpl/tablesAdmin.php:17 modules/tables/views/tpl/tablesAdmin.php:18
-#: modules/tables/views/tpl/tablesImportExport.php:14 modules/tables/views/tpl/tablesImportExport.php:15
+#: modules/tables/views/tpl/tablesAdmin.php:40 modules/tables/views/tpl/tablesAdmin.php:41
+#: modules/tables/views/tpl/tablesImportExport.php:15 modules/tables/views/tpl/tablesImportExport.php:16
 msgid "Search"
 msgstr ""
 
-#: modules/tables/views/tpl/tablesAdmin.php:27
+#: modules/tables/views/tpl/tablesAdmin.php:49
 #, php-format
 msgid "You have no Tables for now. <a href=\"%s\" style=\"font-style: italic;\">Create</a> your First Table!"
 msgstr ""
 
-#: modules/tables/views/tpl/tablesImportExport.php:5 modules/tables/views/tpl/tablesImportExport.php:52
+#: modules/tables/views/tpl/tablesImportExport.php:5 modules/tables/views/tpl/tablesImportExport.php:66
 msgid "Import"
 msgstr ""
 
-#: modules/tables/views/tpl/tablesImportExport.php:8 modules/tables/views/tpl/tablesImportExport.php:27
+#: modules/tables/views/tpl/tablesImportExport.php:8 modules/tables/views/tpl/tablesImportExport.php:41
 msgid "Export"
 msgstr ""
 
-#: modules/tables/views/tpl/tablesImportExport.php:23 modules/tables/views/tpl/tablesImportExport.php:32
+#: modules/tables/views/tpl/tablesImportExport.php:37 modules/tables/views/tpl/tablesImportExport.php:46
 msgid "In order to export tables - choose the table, that you want to export and click Export button in the right bottom corner. Copy the code. Then go to another site to Pricing table plugin at Tables Import/Export tab. Paste the code on Import tab. Click Import button in the right bottom corner."
 msgstr ""
 
-#: modules/tables/views/tpl/tablesImportExport.php:38
+#: modules/tables/views/tpl/tablesImportExport.php:52
 msgid "In order to import table - paste the code of the table, which you copied on Export tab from another site. Click Import button in the right bottom corner and wait for a \"Success\" message."
 msgstr ""
 
-#: modules/tables/views/tpl/tablesImportExport.php:43
+#: modules/tables/views/tpl/tablesImportExport.php:57
 msgid "Update tables with the same ID"
 msgstr ""
 
-#: modules/tables/views/tpl/tablesImportExport.php:47
+#: modules/tables/views/tpl/tablesImportExport.php:61
 msgid "Incorrect data!"
 msgstr ""
 
-#: modules/tables/views/tpl/tablesImportExport.php:48
+#: modules/tables/views/tpl/tablesImportExport.php:62
 msgid "Success"
 msgstr ""
 
@@ -4633,6 +4892,10 @@ msgstr ""
 
 #: modules/tables/widget.php:14
 msgid "Shows one of your pricing tables."
+msgstr ""
+
+#: modules/tables/widget.php:61
+msgid "Title:"
 msgstr ""
 
 #: modules/tables/widget.php:65
@@ -4647,35 +4910,43 @@ msgstr ""
 msgid "Date Created"
 msgstr ""
 
-#: modules/templates/mod.php:143
+#: modules/templates/mod.php:144
 msgid "Current Table"
 msgstr ""
 
-#: modules/templates/mod.php:144
+#: modules/templates/mod.php:145
 msgid "You have no Tables for now."
 msgstr ""
 
-#. translators: %s: the name of the table
+#: modules/templates/mod.php:148
+msgid "Shortcode / PHP"
+msgstr ""
+
 #: modules/templates/mod.php:149
+msgid "Copy PHP code"
+msgstr ""
+
+#. translators: %s: the name of the table
+#: modules/templates/mod.php:152
 #, php-format
 msgid "Delete the table \"%s\"? This cannot be undone."
 msgstr ""
 
 #. translators: %d: how many tables (always more than one)
-#: modules/templates/mod.php:151
+#: modules/templates/mod.php:154
 #, php-format
 msgid "Delete %d tables? This cannot be undone."
 msgstr ""
 
-#: modules/templates/mod.php:152
+#: modules/templates/mod.php:155
 msgid "This is same template that was used for Table before"
 msgstr ""
 
-#: modules/templates/mod.php:153
+#: modules/templates/mod.php:156
 msgid "Some changes were not-saved. Are you sure you want to leave?"
 msgstr ""
 
-#: modules/templates/mod.php:154
+#: modules/templates/mod.php:157
 msgid "Error"
 msgstr ""
 
@@ -4685,6 +4956,10 @@ msgstr ""
 
 #: modules/upsell/views/tpl/upsellWindows.php:28
 msgid "PRO feature"
+msgstr ""
+
+#: modules/upsell/views/tpl/upsellWindows.php:34
+msgid "Get Pricing Tables PRO"
 msgstr ""
 
 #: modules/upsell/views/tpl/upsellWindows.php:39
@@ -4815,6 +5090,10 @@ msgstr ""
 msgid "Services"
 msgstr ""
 
+#: modules/upsell/views/upsell.php:41
+msgid "Scheduled columns"
+msgstr ""
+
 #: modules/upsell/views/upsell.php:42
 msgid "Show a plan only when you want"
 msgstr ""
@@ -4849,10 +5128,6 @@ msgstr ""
 
 #: modules/upsell/views/upsell.php:50
 msgid "Launch deals"
-msgstr ""
-
-#: modules/upsell/views/upsell.php:55
-msgid "Load the table on click"
 msgstr ""
 
 #: modules/upsell/views/upsell.php:56

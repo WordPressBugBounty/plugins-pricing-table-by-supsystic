@@ -1,6 +1,6 @@
 /* Pricing Tables: the template library (the builder's Design tab, the page of a new table). Colours of the builder
    (builder.css tokens, light / dark), with their light values where builder.css is not loaded. */
-.ptsLib { --l-surf: var(--surf, #fff); --l-surf2: var(--surf2, #f6f8fc); --l-line: var(--line, #e1e6f0); --l-txt: var(--txt, #1e293b); --l-mut: var(--mut, #64748b); --l-mut2: var(--mut2, #94a3b8); --l-acc: var(--acc, #4f46e5); --l-acct: var(--acct, #fff); --l-accs: var(--accs, #eef0ff); --l-stage: var(--stage, #e4e8f1);
+.ptsLib { --l-surf: var(--surf, #fff); --l-surf2: var(--surf2, #f6f8fc); --l-line: var(--line, #e1e6f0); --l-txt: var(--txt, #1e293b); --l-mut: var(--mut, #64748b); --l-mut2: var(--mut2, #94a3b8); --l-acc: var(--acc, #0b7f88); --l-acct: var(--acct, #fff); --l-accs: var(--accs, #eef0ff); --l-stage: var(--stage, #e4e8f1);
   font: 14px/1.45 Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--l-txt); box-sizing: border-box; }
 .ptsLib *, .ptsLib *::before, .ptsLib *::after { box-sizing: border-box; }
 .ptsLib button { font: inherit; color: inherit; cursor: pointer; }
@@ -89,12 +89,12 @@
 .ptsLibKv span { background: var(--l-surf2); border-radius: 999px; padding: 3px 9px; font-size: 12px; }
 .ptsLibCta { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
 /* The main buttons (Use / Apply, Show templates): white text on the indigo in every state and in both builder themes. */
-.ptsLib .ptsLibGo, .ptsLib .ptsLibDone { display: block; width: 100%; height: 46px; margin: 0; border: 0; border-radius: 11px; background: #4f46e5; color: #fff; font-weight: 700; font-size: 15px; line-height: 46px; padding: 0; text-align: center; text-shadow: none; box-shadow: none; transition: background-color .15s, box-shadow .15s; }
-.ptsLib .ptsLibGo:hover, .ptsLib .ptsLibDone:hover { background: #4338ca; color: #fff; }
-.ptsLib .ptsLibGo:active, .ptsLib .ptsLibDone:active { background: #3730a3; color: #fff; }
+.ptsLib .ptsLibGo, .ptsLib .ptsLibDone { display: block; width: 100%; height: 46px; margin: 0; border: 0; border-radius: 11px; background: #0b7f88; color: #fff; font-weight: 700; font-size: 15px; line-height: 46px; padding: 0; text-align: center; text-shadow: none; box-shadow: none; transition: background-color .15s, box-shadow .15s; }
+.ptsLib .ptsLibGo:hover, .ptsLib .ptsLibDone:hover { background: #0b6b73; color: #fff; }
+.ptsLib .ptsLibGo:active, .ptsLib .ptsLibDone:active { background: #095a61; color: #fff; }
 .ptsLib .ptsLibGo:focus, .ptsLib .ptsLibDone:focus { color: #fff; outline: none; }
-.ptsLib .ptsLibGo:focus-visible, .ptsLib .ptsLibDone:focus-visible { color: #fff; box-shadow: 0 0 0 3px var(--l-surf), 0 0 0 5px #4f46e5; }
-.ptsLib .ptsLibGo[disabled], .ptsLib .ptsLibGo[disabled]:hover { background: #4f46e5; color: #fff; opacity: .6; cursor: default; }
+.ptsLib .ptsLibGo:focus-visible, .ptsLib .ptsLibDone:focus-visible { color: #fff; box-shadow: 0 0 0 3px var(--l-surf), 0 0 0 5px #0b7f88; }
+.ptsLib .ptsLibGo[disabled], .ptsLib .ptsLibGo[disabled]:hover { background: #0b7f88; color: #fff; opacity: .6; cursor: default; }
 .ptsLib .ptsLibGo.get, .ptsLib .ptsLibGo.get:focus { background: linear-gradient(145deg, #26384c 0%, #1d2b3c 100%); color: #7ff8ef; }
 .ptsLib .ptsLibGo.get:hover, .ptsLib .ptsLibGo.get:active { background: linear-gradient(145deg, #2f4560 0%, #22344a 100%); color: #7ff8ef; }
 .ptsLib .ptsLibGo.get:focus-visible { box-shadow: 0 0 0 3px var(--l-surf), 0 0 0 5px #26384c; }
@@ -110,8 +110,8 @@
 .ptsLibDots { display: flex; flex-wrap: wrap; gap: 8px; }
 .ptsLibDots .ptsLibDot { width: 32px; height: 32px; margin: 0; padding: 3px; border: 2px solid transparent; border-radius: 50%; background: none; box-shadow: none; cursor: pointer; }
 .ptsLibDots .ptsLibDot:hover { border-color: var(--l-line, var(--line, #e1e6f0)); }
-.ptsLibDots .ptsLibDot.on { border-color: var(--l-acc, var(--acc, #4f46e5)); }
-.ptsLibDots .ptsLibDot:focus-visible { outline: 2px solid var(--l-acc, var(--acc, #4f46e5)); outline-offset: 2px; }
+.ptsLibDots .ptsLibDot.on { border-color: var(--l-acc, var(--acc, #0b7f88)); }
+.ptsLibDots .ptsLibDot:focus-visible { outline: 2px solid var(--l-acc, var(--acc, #0b7f88)); outline-offset: 2px; }
 .ptsLibDots .ptsLibDot span { display: block; width: 100%; height: 100%; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .14); }
 .ptsLibSim h4 { margin: 0 0 8px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--l-mut2); }
 .ptsLibSim .ptsLibSimRow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -127,6 +127,14 @@
 .ptsLibInline .ptsLibPv.open { position: relative; inset: auto; }
 .ptsLibInline .ptsLibView { overflow: visible; }
 .ptsLibInline .ptsLibInfo { align-self: start; }
+/* wider than a phone: the open preview fits the window under the bars of the page (--pts-lib-fit, set by the script);
+   the table and the info scroll inside it */
+@media (min-width: 761px) {
+  .ptsLibInline.ptsLibPvOn .ptsLibBox { height: var(--pts-lib-fit, auto); min-height: 0; }
+  .ptsLibInline .ptsLibPv.open { height: 100%; min-height: 0; }
+  .ptsLibInline .ptsLibPv.open .ptsLibView { overflow: auto; }
+  .ptsLibInline .ptsLibPv.open .ptsLibInfo { align-self: stretch; overflow: auto; }
+}
 .ptsLibInline .ptsLibCta { margin-top: 4px; }
 @media (max-width: 760px) {
   .ptsLibOverlay { padding: 0; }

@@ -1,0 +1,374 @@
+/*
+ * The dark look of the plugin pages, in the colors of the dark look of Photo Gallery and of the builder. The choice is
+ * one for the pages and the builder (localStorage ptsBuilderTheme): optionsAdminPage.php sets data-pts-theme on
+ * .supsystic-plugin and the class pts-ui-dark on <html> before the page is drawn. #wpbody is in every selector so these
+ * rules win over the old plugin-wide stylesheets and admin.css.
+ */
+html.pts-ui-dark,
+html.pts-ui-dark body,
+html.pts-ui-dark #wpwrap,
+html.pts-ui-dark #wpcontent,
+html.pts-ui-dark #wpbody,
+html.pts-ui-dark #wpbody-content,
+html.pts-ui-dark #wpfooter {
+  background: #0b1118;
+  color: #8fa0b3;
+}
+html.pts-ui-dark #wpfooter a {
+  color: #48c8d1;
+}
+
+#wpbody .supsystic-plugin[data-pts-theme='dark'],
+html.pts-ui-dark .ui-dialog,
+html.pts-ui-dark .pts-up {
+  --pts-ui-ink: #f2f6fa;
+  --pts-ui-text: #c9d4e0;
+  --pts-ui-muted: #8fa0b3;
+  --pts-ui-line: #223040;
+  --pts-ui-line-soft: #1b2734;
+  --pts-ui-field: #34465a;
+  --pts-ui-surface: #18232f;
+  --pts-ui-accent: #2bb3bd;
+  --pts-ui-accent-dark: #48c8d1;
+  --pts-ui-accent-soft: #11343a;
+  --pts-ui-navy: #0b7f88;
+  --pts-ui-navy-hover: #0e939d;
+  --pts-ui-shadow: none;
+  color-scheme: dark;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'],
+#wpbody .supsystic-plugin[data-pts-theme='dark'] #supsystic-breadcrumbs.supsystic-breadcrumbs,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .supsystic-content .supsystic-navigation,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .supsystic-content,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .supsystic-content .supsystic-container,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .supsystic-content .supsystic-container.supsystic-overview,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .supsystic-bar.sticky-padd-next {
+  background: #0f1720 !important;
+  color: var(--pts-ui-text);
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .supsystic-footer-wrapper {
+  background: #0b1118;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] h1:not(.pts-ov *),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] h2:not(.pts-ov *),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] h3:not(.pts-ov *),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] h4:not(.pts-ov *),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] strong:not(.pts-ov *),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] b:not(.pts-ov *),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] th:not(.pts-ov *),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] label:not(.pts-ov *) {
+  color: var(--pts-ui-ink);
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] p:not(.pts-ov *),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] td:not(.pts-ov *),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] li:not(.pts-ov *) {
+  color: var(--pts-ui-text);
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .description:not(.pts-ov *) {
+  color: var(--pts-ui-muted);
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .supsystic-container a:not(.button):not(.pts-ov *):not(:where(#ptsCanvas *)) {
+  color: #48c8d1;
+}
+
+/* ---------- fields, buttons, checkboxes ---------- */
+#wpbody .supsystic-plugin[data-pts-theme='dark'] input[type='text']:not(:where(#ptsCanvas *, .ptsLib *)),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] input[type='search']:not(:where(#ptsCanvas *, .ptsLib *)),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] input[type='number']:not(:where(#ptsCanvas *, .ptsLib *)),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] input[type='url']:not(:where(#ptsCanvas *, .ptsLib *)),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] input[type='email']:not(:where(#ptsCanvas *, .ptsLib *)),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] input[type='password']:not(:where(#ptsCanvas *, .ptsLib *)),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] textarea:not(:where(#ptsCanvas *, .ptsLib *)),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] select:not(:where(#ptsCanvas *, .ptsLib *)),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .chosen-container .chosen-single,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .chosen-container-multi .chosen-choices,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] input.ptsCopyTextCode,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] #ptsPagesTblSearchTxt,
+html.pts-ui-dark .ui-dialog input[type='text'],
+html.pts-ui-dark .ui-dialog textarea,
+html.pts-ui-dark .ui-dialog select {
+  border-color: var(--pts-ui-field) !important;
+  background-color: #0b1118 !important;
+  color: var(--pts-ui-ink) !important;
+  box-shadow: none !important;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] input::placeholder,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] textarea::placeholder {
+  color: #5f7186;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] input:focus:not(:where(.ptsLib *)),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] textarea:focus,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] select:focus:not(:where(.ptsLib *)) {
+  border-color: var(--pts-ui-accent) !important;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .chosen-container .chosen-drop,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .chosen-container .chosen-results li {
+  border-color: var(--pts-ui-line);
+  background: #121b25;
+  color: var(--pts-ui-text);
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .chosen-container .chosen-results li.highlighted {
+  background: #11343a;
+  color: #48c8d1;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .chosen-container-multi .chosen-choices li.search-choice {
+  border-color: #1d4a50;
+  background: #11343a;
+  color: #48c8d1;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .chosen-container-multi .chosen-choices li.search-field input[type='text'] {
+  border: 0 !important;
+  background: transparent !important;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .button:not(.button-primary):not(.wp-color-result),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] a.button:not(.button-primary),
+html.pts-ui-dark .ui-dialog .button:not(.button-primary):not(.wp-color-result),
+html.pts-ui-dark .ui-dialog .ui-dialog-buttonpane .ui-button:not(.pts-dlg-main) {
+  border-color: var(--pts-ui-line) !important;
+  background: #18232f !important;
+  color: var(--pts-ui-ink) !important;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .button:not(.button-primary):not(.wp-color-result):hover,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .button:not(.button-primary):not(.wp-color-result):focus,
+html.pts-ui-dark .ui-dialog .button:not(.button-primary):hover,
+html.pts-ui-dark .ui-dialog .ui-dialog-buttonpane .ui-button:not(.pts-dlg-main):hover {
+  border-color: var(--pts-ui-accent) !important;
+  color: #48c8d1 !important;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .button[disabled],
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .button:disabled {
+  opacity: 0.5;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid input[type='checkbox'],
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ptsUpdateConfigPanel input[type='checkbox'],
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ptsTableSettingsShell input[type='radio'] {
+  border-color: var(--pts-ui-field);
+  background-color: #0b1118;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid input[type='checkbox']:checked,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid input[type='checkbox']:indeterminate,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ptsUpdateConfigPanel input[type='checkbox']:checked {
+  border-color: var(--pts-ui-accent);
+  background-color: var(--pts-ui-accent);
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] #ptsSettingsForm input[type='checkbox'] {
+  background: #34465a;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] #ptsSettingsForm input[type='checkbox']:checked {
+  background: var(--pts-ui-navy);
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .supsystic-tooltip,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .fa-question {
+  border-color: var(--pts-ui-field);
+  color: var(--pts-ui-muted);
+}
+
+/* ---------- the top bar and the rail ---------- */
+#wpbody .supsystic-plugin[data-pts-theme='dark'] #supsystic-breadcrumbs > a:hover {
+  background: #18232f;
+  color: #48c8d1 !important;
+}
+
+/* ---------- lists (jqGrid): Tables and Import / Export ---------- */
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-jqgrid-view,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-jqgrid-bdiv,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-jqgrid-btable,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-jqgrid-btable tr.jqgrow,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-jqgrid-btable tr.jqgrow td,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-jqgrid-pager,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid tr.jqgfirstrow td {
+  border-color: var(--pts-ui-line) !important;
+  background: #121b25 !important;
+  color: var(--pts-ui-text);
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-jqgrid-hdiv,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-jqgrid-htable th {
+  border-color: var(--pts-ui-line) !important;
+  background: #18232f !important;
+  color: var(--pts-ui-muted) !important;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-jqgrid-btable tr.jqgrow:hover td,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-jqgrid-btable tr.ui-state-hover td,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-jqgrid-btable tr.ui-state-highlight td {
+  background: #18232f !important;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-jqgrid-btable td a:not(.button) {
+  color: var(--pts-ui-ink);
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-pg-table td,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-paging-info,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-pg-button span {
+  color: var(--pts-ui-muted) !important;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-pg-input,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-pg-selbox,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-pg-input,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-pg-selbox {
+  border-color: var(--pts-ui-field) !important;
+  background-color: #0b1118 !important;
+  color: var(--pts-ui-ink) !important;
+}
+/* the pages of the list (as in Photo Gallery) */
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-page-btn,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-page-number {
+  border-color: var(--pts-ui-line) !important;
+  background: #18232f !important;
+  color: var(--pts-ui-ink) !important;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-page-btn:hover:not(:disabled),
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-page-number:hover {
+  border-color: var(--pts-ui-accent) !important;
+  color: #48c8d1 !important;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-page-number.pts-page-active {
+  border-color: #0b7f88 !important;
+  background: #0b7f88 !important;
+  color: #fff !important;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-code code,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid code {
+  border-color: var(--pts-ui-line);
+  background: #0b1118;
+  color: var(--pts-ui-text);
+}
+/* the live previews of the tables stay on white: the tables are drawn as on the site */
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ptsThumb {
+  border-color: var(--pts-ui-line);
+  background: #0b1118;
+}
+
+/* ---------- Settings, backups, Import / Export ---------- */
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-set-card,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-lic-fact,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-lic-card,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .supsystic-panel.import-export-panel .supsystic-imex-tab-header {
+  border-color: var(--pts-ui-line) !important;
+  background: #121b25 !important;
+  box-shadow: none !important;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-set-card-head {
+  border-color: var(--pts-ui-line);
+  background: #18232f;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-set-card-icon {
+  background: #11343a;
+  color: #48c8d1;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-backup-keys,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-backup-item,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-backup-pick {
+  border-color: var(--pts-ui-line);
+  background: #18232f;
+  color: var(--pts-ui-text);
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-backup-note.is-ok {
+  border-color: #1d4a33;
+  background: #12301f;
+  color: #4ade80;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-backup-note.is-bad {
+  border-color: #5c2a2a;
+  background: #2a1414;
+  color: #f87171;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .supsystic-panel.import-export-panel .supsystic-imex-tab-header .supsystic-imex-tab-header-item {
+  color: var(--pts-ui-muted);
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .supsystic-panel.import-export-panel .supsystic-imex-tab-header .supsystic-imex-tab-header-item.active {
+  background: #11343a;
+  color: #48c8d1;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .supsystic-panel.import-export-panel .alert,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .supsystic-panel.import-export-panel .supsystic-imex-import-page .message,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .supsystic-panel.import-export-panel .description,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .supsystic-panel.import-export-panel [class*='info'] {
+  border-color: #1d4a50 !important;
+  background: #0f2a2f !important;
+  color: var(--pts-ui-text) !important;
+}
+
+/* ---------- License (PRO): its own colors on its own element ---------- */
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-license {
+  --pts-ink: #f2f6fa;
+  --pts-text: #c9d4e0;
+  --pts-muted: #8fa0b3;
+  --pts-line: #223040;
+  --pts-line-soft: #1b2734;
+  --pts-surface: #18232f;
+  --pts-icon-bg: #11343a;
+  --pts-icon-ink: #48c8d1;
+  --pts-shadow: none;
+}
+/* the days left keep the tone of the licence (teal, amber in a grace period, red when it ended) */
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-license .pts-lic-count strong {
+  color: var(--pts-lic-tone);
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-license .pts-lic-input input[type='text'] {
+  border-color: var(--pts-ui-field) !important;
+  background: #0b1118 !important;
+  color: var(--pts-ui-ink) !important;
+}
+
+/* ---------- Add new: the template library in the colors of the page ---------- */
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ptsLib {
+  --l-surf: #121b25;
+  --l-surf2: #18232f;
+  --l-line: #223040;
+  --l-txt: #f2f6fa;
+  --l-mut: #8fa0b3;
+  --l-mut2: #6b7d92;
+  --l-acc: #2bb3bd;
+  --l-acct: #fff;
+  --l-accs: #11343a;
+  --l-stage: #0b1118;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ptsLib .ptsLibBox {
+  box-shadow: none;
+}
+
+/* ---------- the old jQuery UI dialogs of the pages ---------- */
+html.pts-ui-dark body.wp-admin .ui-dialog.ui-widget,
+html.pts-ui-dark body.wp-admin .ui-dialog .ui-dialog-titlebar.ui-widget-header,
+html.pts-ui-dark body.wp-admin .ui-dialog .ui-dialog-content {
+  border-color: #223040 !important;
+  background: #121b25 !important;
+  color: #c9d4e0 !important;
+}
+html.pts-ui-dark body.wp-admin .ui-dialog .ui-dialog-title,
+html.pts-ui-dark body.wp-admin .ui-dialog .ui-dialog-content h3,
+html.pts-ui-dark body.wp-admin .ui-dialog .ui-dialog-content label {
+  color: #f2f6fa !important;
+}
+html.pts-ui-dark body.wp-admin .ui-dialog .ui-dialog-content p {
+  color: #c9d4e0 !important;
+}
+html.pts-ui-dark body.wp-admin .ui-dialog .ui-dialog-buttonpane {
+  border-color: #223040 !important;
+  background: #18232f !important;
+}
+html.pts-ui-dark body.wp-admin .ui-widget-overlay {
+  background: rgba(0, 0, 0, 0.6);
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-jqgrid .ui-jqgrid-htable,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ui-pg-table {
+  background: transparent !important;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .ptsThumbPh i {
+  background-color: #121b25;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .supsystic-panel.import-export-panel .imex-description {
+  border-color: #1d4a50 !important;
+  background: #0f2a2f !important;
+  color: #c9d4e0 !important;
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-code-copy {
+  border-color: var(--pts-ui-line);
+  background: #18232f;
+  color: var(--pts-ui-muted);
+}
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-code-copy:hover,
+#wpbody .supsystic-plugin[data-pts-theme='dark'] .pts-code-copy.is-done {
+  border-color: var(--pts-ui-accent);
+  color: #48c8d1;
+}

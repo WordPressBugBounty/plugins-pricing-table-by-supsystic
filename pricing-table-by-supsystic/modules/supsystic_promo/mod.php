@@ -1,11 +1,13 @@
 <?php
 class supsystic_promoPts extends modulePts
 {
+  /** The version whose What's new strip of the Overview the user closed (user meta) */
+  const NEWS_META = 'pts_news_closed';
+  /** When each table was saved last (id => time, the 20 latest): "Continue editing" of the Overview */
+  const TOUCHED = 'pts_tables_touched';
+  /** Set by the first install for a minute: the next admin page is the Overview */
+  const FIRST_RUN = 'pts_first_run_overview';
   private $_mainLink = '';
-  private $_specSymbols = [
-    'from' => ['?', '&'],
-    'to' => ['%', '^'],
-  ];
   public function __construct($d)
   {
     parent::__construct($d);
@@ -17,6 +19,12 @@ class supsystic_promoPts extends modulePts
     $this->registerDeactivationDialog();
     dispatcherPts::addFilter('mainAdminTabs', [$this, 'addAdminTab']);
     dispatcherPts::addFilter('showTplsList', [$this, 'checkProTpls']);
+    // Overview: the cross of the What's new strip, and the time of every save of a table
+    add_action('wp_ajax_pts_ov_news_close', [$this, 'ajaxCloseNews']);
+    add_action('admin_enqueue_scripts', [$this, 'enqueueOverviewAssets']);
+    // the first install opens the Overview (there is no welcome page and no tour)
+    add_action('admin_init', [$this, 'redirectAfterInstall']);
+    dispatcherPts::addAction('afterTableUpdate', [$this, 'touchTable']);
     // Pricing Tables is sold on its own (2026-12-25): no offer of Data Tables anywhere; the popup "Your Pricing Tables has
     // a bigger brother" of 1.12 and the banner of 1.13–1.14.2 are gone
   }
@@ -34,60 +42,73 @@ class supsystic_promoPts extends modulePts
   {
     return $this->getView()->getOverviewTabContent();
   }
-  private function _encodeSlug($slug)
+  /**
+   * Right after the first install (installerPts::init sets the mark for a minute), the next admin page is the
+   * Overview: only for a user who may manage the tables, not for a bulk activation, AJAX, cron or the network admin.
+   */
+  public function redirectAfterInstall()
   {
-    return str_replace($this->_specSymbols['from'], $this->_specSymbols['to'], $slug);
-  }
-  private function _decodeSlug($slug)
-  {
-    return str_replace($this->_specSymbols['to'], $this->_specSymbols['from'], $slug);
-  }
-  public function decodeSlug($slug)
-  {
-    return $this->_decodeSlug($slug);
-  }
-  public function modifyMainAdminSlug($mainSlug)
-  {
-    $firstTimeLookedToPlugin = !installerPts::isUsed();
-    if ($firstTimeLookedToPlugin) {
-      $mainSlug = $this->_getNewAdminMenuSlug($mainSlug);
+    if (!get_transient(self::FIRST_RUN)) {
+      return;
     }
-    return $mainSlug;
-  }
-  private function _getWelcomMessageMenuData($option, $modifySlug = true)
-  {
-    return array_merge($option, [
-      'page_title' => __('Welcome to Supsystic', 'pricing-table-by-supsystic'),
-      'menu_slug' => $modifySlug ? $this->_getNewAdminMenuSlug($option['menu_slug']) : $option['menu_slug'],
-      'function' => [$this, 'showWelcomePage'],
-    ]);
-  }
-  public function addWelcomePageToMenus($options)
-  {
-    $firstTimeLookedToPlugin = !installerPts::isUsed();
-    if ($firstTimeLookedToPlugin) {
-      foreach ($options as $i => $opt) {
-        $options[$i] = $this->_getWelcomMessageMenuData($options[$i]);
-      }
+    if (wp_doing_ajax() || wp_doing_cron() || is_network_admin()) {
+      return;
     }
-    return $options;
-  }
-  private function _getNewAdminMenuSlug($menuSlug)
-  {
-    $newSlug = $this->_encodeSlug(str_replace('admin.php?page=', '', $menuSlug));
-    return 'welcome-to-' . framePts::_()->getModule('adminmenu')->getMainSlug() . '|return=' . $newSlug;
-  }
-  public function addWelcomePageToMainMenu($option)
-  {
-    $firstTimeLookedToPlugin = !installerPts::isUsed();
-    if ($firstTimeLookedToPlugin) {
-      $option = $this->_getWelcomMessageMenuData($option, false);
+    delete_transient(self::FIRST_RUN);
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only read: WordPress's own flag of a bulk activation
+    if (isset($_GET['activate-multi'])) {
+      return;
     }
-    return $option;
+    $menu = framePts::_()->getModule('adminmenu');
+    $options = framePts::_()->getModule('options');
+    if (!$options || !current_user_can($menu ? $menu->getMainCap() : 'manage_options')) {
+      return;
+    }
+    wp_safe_redirect($options->getTabUrl('overview'));
+    exit;
   }
-  public function showWelcomePage()
+  /** The styles of the Overview in the head of its page, so it is never drawn without them */
+  public function enqueueOverviewAssets()
   {
-    $this->getView()->showWelcomePage();
+    $options = framePts::_()->getModule('options');
+    if (!framePts::_()->isAdminPlugOptsPage() || !$options || $options->getActiveTab() !== 'overview') {
+      return;
+    }
+    $this->getView()->enqueueOverviewAssets();
+  }
+  /**
+   * The What's new strip is closed for this version; the next version brings it back. Only for a user who may manage
+   * the tables, with the nonce of the Overview.
+   */
+  public function ajaxCloseNews()
+  {
+    $menu = framePts::_()->getModule('adminmenu');
+    $cap = $menu ? $menu->getMainCap() : 'manage_options';
+    if (!current_user_can($cap) || !check_ajax_referer('pts_ov_news', 'nonce', false)) {
+      wp_send_json_error(null, 403);
+    }
+    $version = isset($_POST['version']) ? sanitize_text_field(wp_unslash($_POST['version'])) : '';
+    if (!preg_match('/^\d+(?:\.\d+){1,3}$/', $version)) {
+      wp_send_json_error(null, 400);
+    }
+    update_user_meta(get_current_user_id(), self::NEWS_META, $version);
+    wp_send_json_success();
+  }
+  /**
+   * A table was saved: remember when, for "Continue editing" (the table has no column for it).
+   * @param array $d the saved data, with the id
+   */
+  public function touchTable($d)
+  {
+    $id = is_array($d) && !empty($d['id']) ? (int) $d['id'] : 0;
+    if (!$id) {
+      return;
+    }
+    $list = get_option(self::TOUCHED, []);
+    $list = is_array($list) ? $list : [];
+    $list[$id] = time();
+    arsort($list);
+    update_option(self::TOUCHED, array_slice($list, 0, 20, true), false);
   }
   private function _preparePromoLink($link, $ref = '')
   {

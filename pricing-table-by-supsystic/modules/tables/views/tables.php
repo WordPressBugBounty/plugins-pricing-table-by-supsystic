@@ -18,7 +18,7 @@ class tablesViewPts extends viewPts
     framePts::_()->getModule('templates')->loadJqGrid();
     framePts::_()->addStyle('admin.imex', $this->getModule()->getModPath() . 'css/admin.imex.css');
     framePts::_()->addScript('admin.imex', $this->getModule()->getModPath() . 'js/admin.imex.js');
-    framePts::_()->addScript('admin.tables.list', $this->getModule()->getModPath() . 'js/admin.tables.list.js');
+    framePts::_()->addScript('admin.tables.list', $this->getModule()->getModPath() . 'js/admin.tables.list.js', [], PTS_VERSION . '-list-6');
     framePts::_()->addJSVar('admin.tables.list', 'ptsTblDataUrl', uriPts::mod('tables', 'getListForTbl', ['reqType' => 'ajax', 'pts_nonce' => wp_create_nonce('pts_nonce')]));
     return parent::getContent('tablesImportExport');
   }
@@ -28,7 +28,7 @@ class tablesViewPts extends viewPts
     framePts::_()->getModule('templates')->loadJqGrid();
     framePts::_()->addStyle('admin.tables', $this->getModule()->getModPath() . 'css/admin.tables.css');
     framePts::_()->addScript('admin.tables', $this->getModule()->getModPath() . 'js/admin.tables.js');
-    framePts::_()->addScript('admin.tables.list', $this->getModule()->getModPath() . 'js/admin.tables.list.js');
+    framePts::_()->addScript('admin.tables.list', $this->getModule()->getModPath() . 'js/admin.tables.list.js', [], PTS_VERSION . '-list-6');
     framePts::_()->addJSVar(
       'admin.tables.list',
       'ptsTblDataUrl',

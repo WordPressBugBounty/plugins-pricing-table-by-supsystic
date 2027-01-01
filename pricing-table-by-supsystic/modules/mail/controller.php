@@ -6,7 +6,7 @@ class mailControllerPts extends controllerPts
     $res = new responsePts();
     $email = reqPts::getVar('test_email', 'post');
     if ($this->getModel()->testEmail($email)) {
-      $res->addMessage(__('Now check your email inbox / spam folders for test mail.'));
+      $res->addMessage(__('Now check your email inbox / spam folders for test mail.', 'pricing-table-by-supsystic'));
     } else {
       $res->pushError($this->getModel()->getErrors());
     }

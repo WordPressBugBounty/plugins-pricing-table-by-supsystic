@@ -57,7 +57,7 @@
 <!--Change tpl wnd-->
 <div id="ptsChangeTplWnd" title="<?php _e('Change Template', 'pricing-table-by-supsystic'); ?>" style="display: none;">
 	<form id="ptsChangeTplForm">
-		<?php _e('Are you sure want to change your current template - to '); ?><span id="ptsChangeTplNewLabel"></span>? <span style="color:red"><?php _e('All current changes will be permanently deleted including toggle mod.'); ?></span>
+		<?php _e('Are you sure want to change your current template - to ', 'pricing-table-by-supsystic'); ?><span id="ptsChangeTplNewLabel"></span>? <span style="color:red"><?php _e('All current changes will be permanently deleted including toggle mod.', 'pricing-table-by-supsystic'); ?></span>
 		<?php echo htmlPts::hidden('id'); ?>
 		<?php echo htmlPts::hidden('new_tpl_id'); ?>
 		<?php echo htmlPts::hidden('mod', ['value' => 'tables']); ?>

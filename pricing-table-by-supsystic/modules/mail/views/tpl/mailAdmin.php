@@ -1,6 +1,6 @@
 <form id="ptsMailTestForm">
 	<label>
-		<?php _e('Send test email to'); ?>
+		<?php _e('Send test email to', 'pricing-table-by-supsystic'); ?>
 		<?php echo htmlPts::text('test_email', ['value' => $this->testEmail]); ?>
 	</label>
 	<?php echo htmlPts::hidden('mod', ['value' => 'mail']); ?>

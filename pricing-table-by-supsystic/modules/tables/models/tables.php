@@ -699,23 +699,32 @@ class tablesModelPts extends modelPts
     }
     return $data;
   }
+  // The search of the list finds a table by its ID or by a part of its name (as the search of Photo Gallery)
   public function getTotalCountBySearch($search)
   {
     global $wpdb;
     if (!empty($search)) {
-      $count = (int) $wpdb->get_var("SELECT COUNT(*) AS total FROM {$wpdb->prefix}pts_tables WHERE original_id != 0 AND " . $wpdb->prepare('(id = %s OR label = %s)', $search, $search));
+      $count = (int) $wpdb->get_var("SELECT COUNT(*) AS total FROM {$wpdb->prefix}pts_tables WHERE original_id != 0 AND " . $wpdb->prepare('(id = %s OR label LIKE %s)', $search, '%' . $wpdb->esc_like($search) . '%'));
     } else {
       $count = (int) $wpdb->get_var("SELECT COUNT(*) AS total FROM {$wpdb->prefix}pts_tables WHERE original_id != 0");
     }
     return $count;
   }
-  public function getListForTblBySearch($search, $limitStart, $rowsLimit)
+  /**
+   * A page of the list of tables, sorted by a known column (id, label, date_created; the newest first by default), the
+   * id as the second key so tables of the same second keep one order.
+   */
+  public function getListForTblBySearch($search, $limitStart, $rowsLimit, $sortBy = 'date_created', $sortDir = 'desc')
   {
     global $wpdb;
+    $columns = ['id' => 'id', 'label' => 'label', 'date_created' => 'date_created'];
+    $col = isset($columns[$sortBy]) ? $columns[$sortBy] : 'date_created';
+    $dir = $sortDir === 'asc' ? 'ASC' : 'DESC';
+    $order = $col === 'id' ? "id {$dir}" : "{$col} {$dir}, id {$dir}";
     if (!empty($search)) {
-      $data = $wpdb->get_results("SELECT id, label, date_created FROM {$wpdb->prefix}pts_tables WHERE original_id != 0 AND " . $wpdb->prepare(' (id = %s OR label = %s) ORDER BY id ASC LIMIT %1s,%1s', $search, $search, (int) $limitStart, (int) $rowsLimit), ARRAY_A);
+      $data = $wpdb->get_results("SELECT id, label, date_created FROM {$wpdb->prefix}pts_tables WHERE original_id != 0 AND " . $wpdb->prepare(' (id = %s OR label LIKE %s)', $search, '%' . $wpdb->esc_like($search) . '%') . " ORDER BY {$order}" . $wpdb->prepare(' LIMIT %d, %d', (int) $limitStart, (int) $rowsLimit), ARRAY_A);
     } else {
-      $data = $wpdb->get_results("SELECT id, label, date_created FROM {$wpdb->prefix}pts_tables WHERE original_id != 0 " . $wpdb->prepare(' ORDER BY id ASC LIMIT %1s,%1s', (int) $limitStart, (int) $rowsLimit), ARRAY_A);
+      $data = $wpdb->get_results("SELECT id, label, date_created FROM {$wpdb->prefix}pts_tables WHERE original_id != 0 ORDER BY {$order}" . $wpdb->prepare(' LIMIT %d, %d', (int) $limitStart, (int) $rowsLimit), ARRAY_A);
     }
     return $data;
   }

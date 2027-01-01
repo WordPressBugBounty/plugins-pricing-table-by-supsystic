@@ -36,10 +36,10 @@ class modInstallerPts
           self::_installTables($module);
           return true;
         } else {
-          errorsPts::push(sprintf(__('Move files for %s failed'), $module['code']), errorsPts::MOD_INSTALL);
+          errorsPts::push(sprintf(__('Move files for %s failed', 'pricing-table-by-supsystic'), $module['code']), errorsPts::MOD_INSTALL);
         }
       } else {
-        errorsPts::push(sprintf(__('%s is not plugin module'), $module['code']), errorsPts::MOD_INSTALL);
+        errorsPts::push(sprintf(__('%s is not plugin module', 'pricing-table-by-supsystic'), $module['code']), errorsPts::MOD_INSTALL);
       }
     }
     return false;
@@ -154,7 +154,7 @@ class modInstallerPts
             self::activate($m);
           } else {
             if (!self::install($m, $locations['plugDir'])) {
-              errorsPts::push(sprintf(__('Install %s failed'), $m['code']), errorsPts::MOD_INSTALL);
+              errorsPts::push(sprintf(__('Install %s failed', 'pricing-table-by-supsystic'), $m['code']), errorsPts::MOD_INSTALL);
             } else {
               self::activate($m);
             }
